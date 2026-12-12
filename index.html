@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dc2626">
+<meta name="referrer" content="no-referrer">
+<title>สมุดภาพโปเกมอน ฉบับภาษาไทยสมบูรณ์</title>
+<style>
+:root{--bg:#0b0f19;--card:#151c2c;--line:#263149;--tx:#f1f5f9;--mut:#94a3b8;--red:#dc2626;--blue:#38bdf8;--gold:#fbbf24;--green:#4ade80}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+html{-webkit-text-size-adjust:100%}
+button,input,.btn{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;touch-action:manipulation;min-height:44px}
+button:active,.btn:active{transform:scale(.96)}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:linear-gradient(90deg,#b91c1c,#dc2626);border-bottom:4px solid #7f1d1d}
+h1{font-size:1.08rem;font-weight:800;display:flex;align-items:center;gap:10px}
+h1:before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 35%,#bae6fd,#0284c7);flex-shrink:0}
+h1 i{color:var(--gold);font-style:normal}
+header span{display:flex;gap:6px;flex-shrink:0}
+header button{background:#0006;border-color:#fff3;padding:6px 10px;min-height:40px}
+#kd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b0f19ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:6}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px 4px;font-size:.9rem;touch-action:manipulation;min-height:44px}
+nav .on{background:#38bdf822;color:var(--blue);font-weight:700}
+main{max-width:900px;margin:auto;padding:12px 14px 96px}
+input[type=text],input[list]{width:100%;padding:11px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);outline:0;font-size:16px!important}
+input:focus{border-color:var(--blue)}
+#q{padding:13px 16px;border-radius:99px}
+#cnt{font-size:.82rem;color:var(--mut);margin:8px 4px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.c{display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:.15s;content-visibility:auto;contain-intrinsic-size:98px 134px}
+.c:hover{border-color:var(--blue);transform:translateY(-2px)}
+.c img{width:80px;height:80px;image-rendering:pixelated;background:radial-gradient(#1e293b,transparent 70%)}
+.c small{color:var(--mut);font-size:.7rem}
+.c span{font-size:.78rem;font-weight:600;text-align:center;word-break:break-word;line-height:1.25}
+dialog{width:min(620px,94vw);max-height:92vh;background:#10172a;color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000b}
+.ld{text-align:center;padding:30px;color:var(--mut);line-height:1.6}
+.top{text-align:center}
+.top img{width:200px;height:200px;object-fit:contain}
+.top h2{font-size:1.55rem;margin:2px 0 4px}
+.top p{color:var(--mut);font-size:.86rem}
+.t{display:inline-block;padding:3px 11px;margin:2px;border-radius:99px;color:#fff;font-size:.78rem;font-weight:700;text-shadow:0 1px 2px #0006}
+.acts{position:sticky;top:-16px;z-index:2;background:#10172a;padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.box{background:var(--card);border:1px solid #1e293b;border-radius:14px;padding:13px;margin-top:11px}
+.box h3{font-size:.9rem;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{display:grid;grid-template-columns:104px 34px 1fr;gap:8px;align-items:center;font-size:.82rem;margin:5px 0}
+.sr em{font-style:normal;color:var(--mut)}
+.bar{height:9px;background:#0b1220;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.wr{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:4px 0}
+.wr b{width:78px;font-size:.8rem}
+.info{display:flex;justify-content:space-around;text-align:center;font-size:.85rem;gap:8px}
+.info small{display:block;color:var(--mut);margin-bottom:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fm{margin:3px;padding:6px 8px;display:inline-flex;flex-direction:column;align-items:center;font-size:.72rem;min-width:74px;max-width:104px}
+.fm img{width:54px;height:54px;object-fit:contain;background:radial-gradient(#1e293b,transparent 70%);border-radius:8px}
+.fm span{text-align:center;line-height:1.25;margin-top:3px;word-break:break-word}
+.fm.on{background:var(--blue);color:#001;font-weight:700}
+.evw{display:flex;align-items:center;overflow-x:auto;gap:6px;color:var(--tx);padding:4px 2px 6px}
+.ev{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.evc{display:flex;flex-direction:column;gap:6px}
+.ev-grid{display:grid;grid-template-columns:repeat(2,minmax(96px,1fr));gap:6px}
+.ev-branch{display:flex;align-items:center;gap:6px}
+.evw .c{width:102px;min-height:122px;padding:6px 5px;content-visibility:visible;flex-shrink:0}
+.evw .c small{font-size:.66rem;color:var(--gold);text-align:center;line-height:1.25;margin:2px 0}
+.evw .c img{width:64px;height:64px;object-fit:contain}
+.evw .c.ev-cur{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#16243d}
+.ev-arrow{color:var(--blue);font-size:1rem;flex-shrink:0;padding:0 1px}
+.vf{position:relative;aspect-ratio:4/3;background:#05080f;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;place-items:center}
+.vf video,.vf img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#pv{object-fit:contain}
+.vf .p{text-align:center;padding:20px}
+.br{position:absolute;width:30px;height:30px;border:4px solid var(--blue);pointer-events:none}
+.tl{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:10px 0 0}
+.tr{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.bl{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.bb{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 10px}
+#laser{position:absolute;left:6%;right:6%;height:3px;background:linear-gradient(90deg,transparent,var(--blue),#fff,var(--blue),transparent);box-shadow:0 0 14px 3px #38bdf8cc;animation:sl 2s ease-in-out infinite;z-index:3}
+@keyframes sl{0%,100%{top:8%}50%{top:90%}}
+.ctl{display:flex;justify-content:space-around;align-items:center;margin:18px 0 8px}
+.rb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;padding:0;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);padding:0;box-shadow:0 0 0 4px #fff3}
+.shutter.live{background:#fff;border-color:var(--red)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.kv em{font-style:normal;color:var(--mut);flex-shrink:0}
+.kv span{text-align:right}
+.de{padding:10px 0;border-bottom:1px solid var(--line)}
+.de:last-child,.kv:last-child{border-bottom:0}
+.de small{color:var(--gold);display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem}
+.de p{font-size:.86rem;line-height:1.68;margin:5px 0 0;color:#e2e8f0}
+.subh{font-size:.82rem;font-weight:700;color:var(--gold);margin:14px 0 6px;padding-bottom:4px;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:6px}
+.subh:first-child{margin-top:2px}
+.reg-tag{display:inline-block;padding:1px 7px;border-radius:6px;background:#38bdf822;color:var(--blue);font-size:.72rem;font-weight:700}
+.ab-tag{display:inline-block;padding:1px 7px;border-radius:6px;background:#fbbf2422;color:var(--gold);font-size:.72rem;font-weight:700}
+.ab-tag.hid{background:#f43f5e22;color:#fb7185}
+.bio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.bio-card{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem}
+.bio-card small{display:block;color:var(--mut);font-size:.72rem;margin-bottom:2px}
+.say-btn.playing{background:#0284c7;border-color:var(--blue);color:#fff;font-weight:700}
+.lore-lead{background:linear-gradient(135deg,#0f172a,#172036);border:1px solid #2b3a55;border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:.89rem;line-height:1.75;color:#f8fafc;margin-bottom:10px}
+.lore-card{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.lore-card:last-child{margin-bottom:0}
+.lore-card h4{font-size:.82rem;color:var(--gold);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.lore-card p{font-size:.85rem;line-height:1.72;color:#cbd5e1}
+.ai-badge{font-size:.7rem;padding:2px 8px;border-radius:99px;background:#38bdf822;color:var(--blue);font-weight:600}
+.mv-sel{width:100%;padding:10px 12px;border-radius:12px;background:#0b1220;color:var(--tx);border:1px solid var(--line);font-size:16px;outline:0;margin-bottom:8px;cursor:pointer}
+.mv-sel:focus{border-color:var(--blue)}
+.mv-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.mv-tab{padding:5px 10px;min-height:34px;font-size:.76rem;border-radius:99px;background:#0b1220;border:1px solid var(--line);color:var(--mut)}
+.mv-tab.on{background:var(--blue);color:#001;font-weight:700;border-color:var(--blue)}
+.mv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;max-height:290px;overflow-y:auto;padding-right:2px}
+.mv-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;min-height:38px;border-radius:10px;background:#0b1220;border:1px solid var(--line);font-size:.79rem;text-align:left}
+.mv-item:hover,.mv-item.on{border-color:var(--blue);background:#162238}
+.mv-item span{font-weight:600;line-height:1.25}
+.mv-lv{font-size:.69rem;padding:2px 6px;border-radius:6px;background:#fbbf2422;color:var(--gold);font-weight:700;white-space:nowrap;flex-shrink:0}
+.mv-detail{background:#0b1220;border:1px solid #2b3a55;border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:.82rem}
+.mv-dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.mv-dstats{display:flex;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.77rem;margin-bottom:5px}
+.mv-dstats b{color:var(--tx)}
+.cmp-banner{background:linear-gradient(135deg,#0f172a,#172036);border:1px solid #2b3a55;border-left:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.85rem;text-align:center;line-height:1.55}
+.cmp-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp-col{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.8rem}
+.cmp-col h4{font-size:.8rem;color:var(--blue);margin-bottom:6px;line-height:1.35}
+.cmp-mrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.cmp-mrow:last-child{border-bottom:0}
+.mult-pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#ffffff12}
+.cmp-mv-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:310px;overflow-y:auto}
+.cmp-mv-col{display:flex;flex-direction:column;gap:5px}
+.cmp-mv-head{font-size:.78rem;font-weight:700;color:var(--gold);padding:4px 2px;border-bottom:1px solid var(--line);margin-bottom:2px}
+@media(hover:none){.c:hover{transform:none;border-color:var(--line)}}
+@media(max-width:700px){
+h1{font-size:1rem;gap:8px}h1:before{width:24px;height:24px}
+header button{padding:6px 9px}
+main{padding:10px 10px calc(92px + env(safe-area-inset-bottom))}
+#g{grid-template-columns:repeat(3,1fr);gap:6px}
+.c img{width:72px;height:72px}.c span{font-size:.72rem}
+#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+#kdlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.acts{top:calc(-10px - env(safe-area-inset-top));padding-top:calc(8px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(3,1fr)}
+.acts button{padding:8px 4px;font-size:.79rem}
+.top img{width:min(70vw,240px);height:min(70vw,240px)}
+.top h2{font-size:1.35rem}
+.info{flex-wrap:wrap}
+.sr{grid-template-columns:82px 30px 1fr;font-size:.78rem}
+.wr b{width:64px;font-size:.74rem}
+.kv{flex-wrap:wrap;gap:2px 12px}
+.bio-grid{grid-template-columns:1fr 1fr}
+.cmpS{grid-template-columns:30px 1fr 68px 1fr 30px;gap:4px;font-size:.72rem}
+.vf{aspect-ratio:3/4;max-height:64dvh}
+.shutter{width:70px;height:70px}
+#toast{bottom:calc(86px + env(safe-area-inset-bottom));max-width:90vw;white-space:normal;text-align:center}
+.evw .c{width:88px;min-height:114px}.evw .c img{width:56px;height:56px}.fm{min-width:66px}
+nav button{font-size:.82rem;padding:8px 2px}
+}
+@media(max-width:360px){#g{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}.ev-grid{grid-template-columns:repeat(2,minmax(82px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>สมุดภาพโปเกมอน <i>ฉบับภาษาไทย</i></h1>
+<span><button id="bSaved" title="รายการโปเกมอนที่บันทึกไว้">⭐ <b id="nS">0</b></button><button id="bKey" title="ตั้งค่ารหัสเชื่อมต่อปัญญาประดิษฐ์">🔑<u id="kd"></u></button></span>
+</header>
+<nav><button data-t="grid" class="on">🗂️ หน้ารวม</button><button data-t="scan">📷 สแกนภาพ</button><button data-t="cmp">⚔️ เปรียบเทียบ</button></nav>
+<main>
+<section id="grid">
+<input id="q" type="text" placeholder="ค้นหาชื่อโปเกมอน หรือเลขลำดับ เช่น พิคาชู, ลิซาร์ดอน, 25" autocomplete="off">
+<div id="cnt"></div>
+<div id="g"></div>
+</section>
+<section id="scan" hidden>
+<div class="vf"><video id="vid" autoplay playsinline muted hidden></video><img id="pv" hidden alt=""><div id="ph" class="p">แตะปุ่มกลมสีแดงเพื่อเปิดกล้องสแกน<br>หรือกด 🖼️ เพื่อเลือกรูปภาพจากเครื่อง</div><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bb"></i><div id="laser" hidden></div></div>
+<div class="ctl"><label class="rb" title="เลือกรูปจากเครื่อง">🖼️<input id="f2" type="file" accept="image/*" hidden></label><button id="snap" class="shutter" title="เปิดกล้อง / ถ่ายภาพสแกน"></button><button id="sw" class="rb" title="สลับกล้องหน้าหรือหลัง">🔄</button></div>
+<input id="f1" type="file" accept="image/*" capture="environment" hidden>
+<div id="sr" class="p" style="text-align:center"></div>
+</section>
+<section id="cmp" hidden>
+<div class="row2"><input id="c0" list="nl" placeholder="โปเกมอนตัวที่ 1 (ชื่อหรือเลขลำดับ)" autocomplete="off"><input id="c1" list="nl" placeholder="โปเกมอนตัวที่ 2 (ชื่อหรือเลขลำดับ)" autocomplete="off"></div>
+<datalist id="nl"></datalist>
+<button id="go" style="width:100%">เปรียบเทียบค่าพลัง</button>
+<div id="cr"></div>
+</section>
+</main>
+<dialog id="dlg"></dialog>
+<dialog id="kdlg">
+<h3 style="margin-bottom:8px">รหัสเชื่อมต่อปัญญาประดิษฐ์เจมินี (ไม่บังคับ)</h3>
+<p class="p">ใช้สำหรับระบบสแกนโปเกมอนจากภาพถ่ายและการเรียบเรียงเนื้อเรื่องสมุดภาพเชิงลึก ข้อมูลรหัสจะถูกบันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
+<input id="ki" type="text" placeholder="กรอกรหัสเชื่อมต่อ เช่น AIza..." autocomplete="off">
+<div class="row2"><button id="ks">บันทึก</button><button id="kc">ล้างค่า</button></div>
+</dialog>
+<div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const A='https://pokeapi.co/api/v2',SP='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/',MAX=1025;
+
+// ธาตุทั้ง 18 ชนิดในภาษาไทย
+const TY={
+  normal:['ปกติ','#a8a77a'],fire:['ไฟ','#ee8130'],water:['น้ำ','#6390f0'],electric:['ไฟฟ้า','#d4a90f'],
+  grass:['หญ้า','#5fa83a'],ice:['น้ำแข็ง','#5bb5b1'],fighting:['ต่อสู้','#c22e28'],poison:['พิษ','#a33ea1'],
+  ground:['ดิน','#b8933a'],flying:['บิน','#8a72e0'],psychic:['พลังจิต','#f95587'],bug:['แมลง','#a6b91a'],
+  rock:['หิน','#9c8a2a'],ghost:['ผี','#735797'],dragon:['มังกร','#6f35fc'],dark:['ความมืด','#705746'],
+  steel:['เหล็ก','#8a8aa8'],fairy:['ภูต','#d685ad']
+};
+
+// ตารางแพ้ทางธาตุ [โจมตีแล้วได้ x2, x0.5, x0]
+const CH={
+  normal:['','rock steel','ghost'],fire:['grass ice bug steel','fire water rock dragon',''],
+  water:['fire ground rock','water grass dragon',''],electric:['water flying','electric grass dragon','ground'],
+  grass:['water ground rock','fire grass poison flying bug dragon steel',''],ice:['grass ground flying dragon','fire water ice steel',''],
+  fighting:['normal ice rock dark steel','poison flying psychic bug fairy','ghost'],poison:['grass fairy','poison ground rock ghost','steel'],
+  ground:['fire electric poison rock steel','grass bug','flying'],flying:['grass fighting bug','electric rock steel',''],
+  psychic:['fighting poison','psychic steel','dark'],bug:['grass psychic dark','fire fighting poison flying ghost steel fairy',''],
+  rock:['fire ice flying bug','fighting ground steel',''],ghost:['psychic ghost','dark','normal'],
+  dragon:['dragon','steel','fairy'],dark:['psychic ghost','fighting dark fairy',''],
+  steel:['ice rock fairy','fire water electric steel',''],fairy:['fighting dragon dark','fire poison steel','']
+};
+
+// ชื่อค่าพลังภาษาไทยล้วน
+const SN={
+  hp:'พลังชีวิต',
+  attack:'โจมตี',
+  defense:'ป้องกัน',
+  'special-attack':'โจมตีพิเศษ',
+  'special-defense':'ป้องกันพิเศษ',
+  speed:'ความเร็ว'
+};
+
+// พจนานุกรมชื่อโปเกมอนภาษาไทยอย่างเป็นทางการ (ครอบคลุมทุกเจเนอเรชัน)
+const TH_PK={
+bulbasaur:'ฟุชิกิดาเนะ',ivysaur:'ฟุชิกิโซ',venusaur:'ฟุชิกิบานะ',charmander:'ฮิโตคาเงะ',charmeleon:'ลิซาร์โดะ',charizard:'ลิซาร์ดอน',squirtle:'เซนิกาเมะ',wartortle:'คาเมล',blastoise:'คาเม็กซ์',
+caterpie:'คาเตอร์ปี',metapod:'ทรานเซล',butterfree:'บัตเตอร์ฟรี',weedle:'บีเดิล',kakuna:'โคคูน',beedrill:'สเปียร์',pidgey:'ป็อปโปะ',pidgeotto:'พีเจียน',pidgeot:'พีเจียต',
+rattata:'โครัตตา',raticate:'รัตตา',spearow:'โอนิสึซึเมะ',fearow:'โอนิดริล',ekans:'อาร์โบ',arbok:'อาร์บ็อก',pikachu:'พิคาชู',raichu:'ไรชู',sandshrew:'แซนด์',sandslash:'แซนด์แพน',
+'nidoran-f':'นิโดรันเพศเมีย',nidorina:'นิโดรีนา',nidoqueen:'นิโดควีน','nidoran-m':'นิโดรันเพศผู้',nidorino:'นิโดรีโน',nidoking:'นิโดคิง',clefairy:'ปิปปี',clefable:'ปิกซี',vulpix:'โรคอน',ninetales:'คิวคอน',
+jigglypuff:'พูริน',wigglytuff:'พูคูริน',zubat:'ซูแบท',golbat:'โกลแบท',oddish:'นาโซโนะคุสะ',gloom:'คุไซฮานะ',vileplume:'รัฟเฟรเซีย',paras:'พารัส',parasect:'พาราเซ็คท์',venonat:'คองปัง',venomoth:'มอร์ฟอน',
+diglett:'ดิกดา',dugtrio:'ดักทริโอ',meowth:'เนียส',persian:'เปอร์เซียน',psyduck:'โคดัก',golduck:'โกลดัก',mankey:'แมนคี',primeape:'โอโคริซารุ',growlithe:'การ์ดี',arcanine:'วินดี',
+poliwag:'เนียวโรโมะ',poliwhirl:'เนียวโรโซ',poliwrath:'เนียวโรบอน',abra:'เคซี',kadabra:'ยุนเกเรอร์',alakazam:'ฟูดิน',machop:'วันริกี',machoke:'โกริกี',machamp:'ไคริกี',
+bellsprout:'มาดาซึโบมิ',weepinbell:'อุซึด้ง',victreebel:'อุซึบ็อท',tentacool:'เมโนคุราเงะ',tentacruel:'โดคุคุราเงะ',geodude:'อิชิซึบุเตะ',graveler:'โกโลน',golem:'โกโลเนีย',ponyta:'โพนีตะ',rapidash:'แกลล็อป',
+slowpoke:'ยาดง',slowbro:'ยาโดรัน',magnemite:'คอยล์',magneton:'แรคอยล์',farfetchd:'คาโมเนกิ',doduo:'โดโด',dodrio:'โดโดริโอ',seel:'เพาเวา',dewgong:'จูกอน',grimer:'เบโตเบเตอร์',muk:'เบโตเบตอน',
+shellder:'เชลเดอร์',cloyster:'พาร์เชน',gastly:'โกส',haunter:'โกสท์',gengar:'เก็งการ์',onix:'อิวาร์ค',drowzee:'สลีป',hypno:'สลีปเปอร์',krabby:'แครบ',kingler:'คิงเลอร์',
+voltorb:'บิริริดามา',electrode:'มารุมายน์',exeggcute:'ทามาทามะ',exeggutor:'นัชชี',cubone:'คาราคาระ',marowak:'การะการะ',hitmonlee:'ซาวามูลาร์',hitmonchan:'เอบิวาลาร์',lickitung:'เบโรริงกา',
+koffing:'โดกาซ',weezing:'มาตาโดกัซ',rhyhorn:'ไซฮอร์น',rhydon:'ไซดอน',chansey:'ลัคกี',tangela:'มอนจารา',kangaskhan:'การูรา',horsea:'ทัตทู',seadra:'ซีดรา',goldeen:'โทซาคินโตะ',seaking:'อากูมาโอ',
+staryu:'ฮิโตเดมัน',starmie:'สตาร์มี','mr-mime':'บาร์เรียด',scyther:'สไตรค์',jynx:'รูจูลา',electabuzz:'เอเลบู',magmar:'บูเบอร์',pinsir:'ไคลอส',tauros:'เคนทารอส',magikarp:'คอยคิง',gyarados:'เกียราดอส',
+lapras:'ลาพลาซ',ditto:'เมตามอน',eevee:'อีวุย',vaporeon:'ชาวเวอร์ส',jolteon:'ธันเดอร์ส',flareon:'บูสเตอร์',porygon:'โพรีกอน',omanyte:'ออมไนท์',omastar:'ออมสตาร์',kabuto:'คาบูโตะ',kabutops:'คาบูท็อปส์',
+aerodactyl:'พเทอรา',snorlax:'คาบิกอน',articuno:'ฟรีเซอร์',zapdos:'ธันเดอร์',moltres:'ไฟเยอร์',dratini:'มินิริว',dragonair:'ฮาคุริว',dragonite:'ไคริว',mewtwo:'มิวทู',mew:'มิว',
+chikorita:'จิโคริตา',bayleef:'เบย์ลีฟ',meganium:'เมกาเนียม',cyndaquil:'ฮิโนอาราชิ',quilava:'แม็กมาราชิ',typhlosion:'บาคุฟูน',totodile:'วานิโนโกะ',croconaw:'อัลลิเกตส์',feraligatr:'ออไดล์',
+sentret:'โอตาจิ',furret:'โอโอตาจิ',hoothoot:'โฮโฮ',noctowl:'โยรุโนะซึคุ',ledyba:'เรดีบา',ledian:'เรเดียน',spinarak:'อิโตมารุ',ariados:'อาเรียโดส',crobat:'โครแบท',chinchou:'ชอนชี',lanturn:'แลนเทิร์น',
+pichu:'พิชู',cleffa:'ปี',igglybuff:'พูพูริน',togepi:'โทเกปี',togetic:'โทเกชิก',natu:'เนที',xatu:'เนทีโอ',mareep:'เมรีป',flaaffy:'โมโคโค',ampharos:'เด็นริว',bellossom:'คิเรอิฮานะ',marill:'มาริล',azumarill:'มาริลลี',sudowoodo:'อุซกกี',politoed:'เนียวโรโทโนะ',
+hoppip:'ฮาเน็กโกะ',skiploom:'โปป็อกโกะ',jumpluff:'วาตัคโกะ',aipom:'เอย์ปาม',sunkern:'ฮิมานัทส์',sunflora:'คิมาวาริ',yanma:'ยันยันมา',wooper:'อูปา',quagsire:'นูโอ',espeon:'เอฟี',umbreon:'แบล็กกี',murkrow:'ยามิคาราซึ',slowking:'ยาโดคิง',
+misdreavus:'มูมา',unown:'อันโนน',wobbuffet:'โซนานส์',girafarig:'คิรินริกิ',pineco:'คุนุกิดามะ',forretress:'ฟอเรทอส',dunsparce:'โนก็อจจิ',gligar:'ไกลเกอร์',steelix:'ฮากาเนล',snubbull:'บลู',granbull:'แกรนบูล',qwilfish:'ฮารีเซ็น',scizor:'ฮัซซัม',
+shuckle:'สึโบสึโบะ',heracross:'เฮราครอส',sneasel:'นิวลา',teddiursa:'ฮิเมกุมะ',ursaring:'ริงกุมะ',slugma:'มักมัก',magcargo:'มักคาร์โก',swinub:'อุริมู',piloswine:'อิโนมู',corsola:'ซานีโกะ',remoraid:'เทปโปโอ',octillery:'โอคุตัน',delibird:'เดลิเบิร์ด',mantine:'แมนไทน์',skarmory:'แอร์มุโด',
+houndour:'เดลวิล',houndoom:'เฮลการ์',kingdra:'คิงดรา',phanpy:'โกมาโซ',donphan:'ดอนแฟน',porygon2:'โพรีกอน 2',stantler:'โอโดชิชิ',smeargle:'โดเบิล',tyrogue:'บัลกี',hitmontop:'คาโปเอร่า',smoochum:'มุจูล',elekid:'เอเลคิด',magby:'บูบี',miltank:'มิลแทงก์',blissey:'แฮปปีนัส',
+raikou:'ไรโค',entei:'เอ็นเต',suicune:'ซุยคูน',larvitar:'โยกิราส',pupitar:'ซานากิราส',tyranitar:'บันกิราส',lugia:'ลูเกีย','ho-oh':'โฮโอ',celebi:'เซเลบี',
+treecko:'คิโมริ',grovyle:'จุปไทล์',sceptile:'จูไคน์',torchic:'อาชาโมะ',combusken:'วาคาชาโมะ',blaziken:'บาชาโมะ',mudkip:'มิซึโกโร',marshtomp:'นูมาโคร',swampert:'ลากูลาร์จ',
+poochyena:'โปชิเอนา',mightyena:'กราเอนา',zigzagoon:'จิกุซากุมะ',linoone:'มัสซุกุมะ',wurmple:'เคมุสโสะ',silcoon:'คาราซาริส',beautifly:'อาเกฮันท์',cascoon:'มายูลด์',dustox:'โดคุเคิล',lotad:'ฮาสึโบ',lombre:'ฮาสึเบรโร',ludicolo:'รุนปัปปา',seedot:'ทาเนโบ',nuzleaf:'โคโนฮานะ',shiftry:'ดาเทนกุ',
+taillow:'สึบาเมะ',swellow:'โอโอสึบาเมะ',wingull:'คาโมเมะ',pelipper:'เพลิปเปอร์',ralts:'ราลท์ซ',kirlia:'เคอร์เลีย',gardevoir:'เซอร์ไนท์',surskit:'อาเมทามะ',masquerain:'อาเมมอธ',shroomish:'คิโนโคโคะ',breloom:'คิโนกัซซา',slakoth:'นามาเคโร',vigoroth:'ยารุคิโมโน',slaking:'เค็คคิง',
+nincada:'สึจินิน',ninjask:'เท็คคานิน',shedinja:'นูเคนิน',whismur:'โกเนียวเนียว',loudred:'โดโกม',exploud:'บาคุองก์',makuhita:'มาคุโนชิตะ',hariyama:'ฮาริเทยามะ',azurill:'รูริริ',nosepass:'โนสพาส',skitty:'เอเนโค',delcatty:'เอเนโคโรโระ',
+sableye:'ยามิรามิ',mawile:'คูชีต',aron:'โคโคโดรา',lairon:'โคโดรา',aggron:'บอสโกโดรา',meditite:'อาซานัน',medicham:'ชาเรม',electrike:'ราคุไร',manectric:'ไลโวลท์',plusle:'พลาเซิล',minun:'ไมนัน',volbeat:'บารุบีท',illumise:'อิลูมิเซ',roselia:'โรเซเลีย',
+gulpin:'โกคุลิน',swalot:'มัลโนน',carvanha:'คิบาเนีย',sharpedo:'ซาเมฮาเดอร์',wailmer:'โฮเอลโกะ',wailord:'โฮเอลโอ',numel:'ดอนเมล',camerupt:'บาคูดา',torkoal:'โคทอยส์',spoink:'บาเนบู',grumpig:'บูพิกก์',spinda:'พัทชีล',trapinch:'นัคครา',vibrava:'วิบราบา',flygon:'ฟลายกอน',
+cacnea:'ซาโบเนีย',cacturne:'น็อคตัส',swablu:'ทิลท์โท',altaria:'ทิลทาลิส',zangoose:'แซงกูส',seviper:'ฮาบูเนค',lunatone:'ลูนาโทน',solrock:'โซลร็อก',barboach:'โดโจช',whiscash:'นามาซูน',corphish:'เฮกานิ',crawdaunt:'ชิซาริเกอร์',baltoy:'ยาจิลอน',claydol:'เนนดอล',
+lileep:'ลิลีลา',cradily:'ยูเรดอล',anorith:'อาโนปส์',armaldo:'อาร์มัลโด',feebas:'ฮินบาส',milotic:'มิโลคารอส',castform:'โพวาลุน',kecleon:'คาคุเลออน',shuppet:'คาเงโบซึ',banette:'จุปเป็ตตะ',duskull:'โยมาวารุ',dusclops:'ซามาโยรุ',tropius:'โทรพิอุส',chimecho:'จิรีน',absol:'แอบโซล',
+wynaut:'โซนาโน',snorunt:'ยูกิวาราชิ',glalie:'โอนิโกริ',spheal:'ทามาซาราชิ',sealeo:'โทด็อกเกลอร์',walrein:'โทด็อกซา',clamperl:'พาร์ลูล',huntail:'ฮันเทล',gorebyss:'ซากุราบิส',relicanth:'จีแรนธ์',luvdisc:'เลิฟคัส',bagon:'ทัตสึเบ',shelgon:'โคโมรู',salamence:'โบมันเดอร์',
+beldum:'ดันบัล',metang:'เมแทง',metagross:'เมทากรอส',regirock:'เรจิร็อก',regice:'เรจิไอซ์',registeel:'เรจิสตีล',latias:'ลาติอาส',latios:'ลาติโอส',kyogre:'ไคออกา',groudon:'กราดอน',rayquaza:'เรควอซา',jirachi:'จิราชิ',deoxys:'ดีอ็อกซิส',
+turtwig:'นาเอเติล',grotle:'ฮายาชิกาเมะ',torterra:'โดไดโทส',chimchar:'ฮิโกซารุ',monferno:'โมคาซารุ',infernape:'โกคาซารุ',piplup:'โพจจามะ',prinplup:'โพจไทชิ',empoleon:'เอ็มเพลท์',
+starly:'มุคคุรุ',staravia:'มุคคุเบิร์ด',staraptor:'มุคคุฮอว์ก',bidoof:'บิปปา',bibarel:'บีดัล',kricketot:'โคโรโบชิ',kricketune:'โคโรท็อก',shinx:'โคลิงก์',luxio:'ลุคซิโอ',luxray:'เร็นโทราร์',budew:'สึโบมี',roserade:'โรสเรด',cranidos:'ซึไกโดส',rampardos:'แรมพาร์ด',shieldon:'ทาเทท็อปส์',bastiodon:'โทริเดปส์',
+burmy:'มิโนมุจจิ',wormadam:'มิโนมาดาม',mothim:'การ์เมล',combee:'มิทซึฮันนี',vespiquen:'บีควิน',pachirisu:'พาจิริสึ',buizel:'บุยเซล',floatzel:'โฟลเซล',cherubi:'เชอรินโบ',cherrim:'เชอริม',shellos:'คารานาคุชิ',gastrodon:'ไทรโทดอน',ambipom:'เอเทโบธ',drifloon:'ฟูวันเต',drifblim:'ฟูวาไรด์',
+buneary:'มิมิโรล',lopunny:'มิมิล็อป',mismagius:'มูมาจิ',honchkrow:'ดอนคาราซึ',glameow:'เนียรมาร์',purugly:'บูเนียตโตะ',chingling:'รีชาน',stunky:'สกั๊งพู',skuntank:'สกั๊งแทงก์',bronzor:'โดมิเรอร์',bronzong:'โดทาคุน',bonsly:'อุโซฮาจิ','mime-jr':'มาเนเน',happiny:'พินพูคุ',chatot:'เพแรป',spiritomb:'มิคารูเงะ',
+gible:'ฟุคามารุ',gabite:'กาไบต์',garchomp:'กาเบรียส',munchlax:'กอนเบ',riolu:'ริโอลุ',lucario:'ลูคาริโอ',hippopotas:'ฮิปโปโปตัส',hippowdon:'คาบัลดอน',skorupi:'สกอร์ปี',drapion:'โดราเปียน',croagunk:'กูเรกกรู',toxicroak:'โดคูร็อก',carnivine:'มัสคิปปา',finneon:'เคโคอุโอะ',lumineon:'เนโอแลนท์',mantyke:'ทาแมนทา',
+snover:'ยูกิคาบูริ',abomasnow:'ยูกิโนโอ',weavile:'มานิวลา',magnezone:'จิบะคอยล์',lickilicky:'เบโรเบลท์',rhyperior:'โดไซดอน',tangrowth:'โมจัมโบ',electivire:'เอเลคิเบิล',magmortar:'บูเบิร์น',togekiss:'โทเกคิส',yanmega:'เมกะยันมา',leafeon:'ลีเฟีย',glaceon:'กราเซีย',gliscor:'ไกลออน',mamoswine:'แมมมู','porygon-z':'โพรีกอน-แซด',gallade:'เอรูเรโด',probopass:'ไดโนส',dusknoir:'โยโนวาร์',froslass:'ยูกิเมโนโกะ',rotom:'โรตอม',
+uxie:'ยุกซี',mesprit:'เอ็มริต',azelf:'อักนอม',dialga:'ดีอัลกา',palkia:'พัลเกีย',heatran:'ฮีทรัน',regigigas:'เรจิกิกัส',giratina:'กิราตินา',cresselia:'เครสเซเลีย',phione:'ฟีโอเน',manaphy:'มานาฟี',darkrai:'ดาร์กไร',shaymin:'เชมิน',arceus:'อาร์เซอุส',
+victini:'วิคทินี',snivy:'สึทาจะ',servine:'จาโนวี',serperior:'จาโรดา',tepig:'โพคาบู',pignite:'จาโอบู',emboar:'เอ็นบูโอ',oshawott:'มิจูมารุ',dewott:'ฟุตาจิมารุ',samurott:'ไดเคนคิ',
+patrat:'มิเนซึมิ',watchog:'มิลฮ็อก',lillipup:'โยเทอรี',herdier:'ฮาเดอเรีย',stoutland:'มูแลนด์',purrloin:'โจโรเนโกะ',liepard:'เลพัลดัส',pansage:'ยานัปปุ',simisage:'ยานักกี',pansear:'บาอัปปุ',simisear:'บาอักกี',panpour:'ฮิยัปปุ',simipour:'ฮิยักกี',munna:'มุนนา',musharna:'มุชาร์นา',pidove:'มาเมพาโตะ',tranquill:'ฮาโตโบ',unfezant:'เคนโฮโร',
+blitzle:'ชิมามา',zebstrika:'เซไบรกา',roggenrola:'ดันโกโร',boldore:'กันเทิล',gigalith:'กิไกอัส',woobat:'โคโรโมริ',swoobat:'โคโคโรโมริ',drilbur:'โมกูริว',excadrill:'โดริวซึ',audino:'ทาบุนเนะ',timburr:'ด็อกโคเลอร์',gurdurr:'โดเท็คคตสึ',conkeldurr:'โรบูชิน',tympole:'โอทามาโร',palpitoad:'กามาการุ',seismitoad:'กามาเกโรเกะ',
+throh:'นาเกคิ',sawk:'ดาเกคิ',sewaddle:'คุรุมิรุ',swadloon:'คุรุมายุ',leavanny:'ฮาฮาโคโมริ',venipede:'ฟุชิเดะ',whirlipede:'โฮอีกา',scolipede:'เพนดรา',cottonee:'โมเมน',whimsicott:'เอลฟูน',petilil:'จูริเนะ',lilligant:'โดเรเดีย',basculin:'บัสราโอ',sandile:'เมกุโรโกะ',krokorok:'วารุวิล',krookodile:'วารุเวียล',
+darumaka:'ดารุมักกะ',darmanitan:'ฮิฮิดารุมะ',maractus:'มาราคัจจิ',dwebble:'อิชิซึไม',crustle:'อิวาพาเลซ',scraggy:'ซึรุกกุ',scrafty:'ซึรุซึคิน',sigilyph:'ชินโบรา',yamask:'เดธมาส',cofagrigus:'เดธคาน',tirtouga:'โปรโตกา',carracosta:'อาบากอรา',archen:'อาเคน',archeops:'อาเคออส',trubbish:'ยาบุคุรอน',garbodor:'ดัสต์ดาส',
+zorua:'โซรัว',zoroark:'โซโรอาร์ค',minccino:'ชิลลามี',cinccino:'ชิลาชิโน',gothita:'โกธิมู',gothorita:'โกธิมิล',gothitelle:'โกธิเซล',solosis:'ยูนิรัน',duosion:'ดาบุรัน',reuniclus:'รันคูลัส',ducklett:'โคอะรุฮี',swanna:'สวอนนา',vanillite:'วานิปุจจิ',vanillish:'วานิริช',vanilluxe:'ไบวานิลา',deerling:'ชิกิจิกะ',sawsbuck:'เมบูคิจิกะ',emolga:'เอมอนกา',
+karrablast:'คาบุรุโมะ',escavalier:'ชูวาลโก',foongus:'ทามาเกตาเกะ',amoonguss:'โมโรบาเรรุ',frillish:'พูรุริล',jellicent:'บุรุนเจล',alomomola:'มามันโบ',joltik:'บาชูรุ',galvantula:'เด็นทูลา',ferroseed:'เทสซีด',ferrothorn:'นัทเทรย์',klink:'เกียร์',klang:'กิกิแอร์',klinklang:'กิกิกิแอร์',tynamo:'ชิบิชิราสึ',eelektrik:'ชิบิบีล',eelektross:'ชิบิบีรูดอน',
+elgyem:'ริเกรย์',beheeyem:'โอเบม',litwick:'ฮิโตโมชิ',lampent:'แลมพูลา',chandelure:'แชนเดลา',axew:'คิบาโกะ',fraxure:'โอโนนโดะ',haxorus:'โอโนโนคุส',cubchoo:'คุมะชุน',beartic:'ซึนแบร์',cryogonal:'ฟรีจิโอ',shelmet:'โชโบมากิ',accelgor:'อากิลเดอร์',stunfisk:'มักเกียว',mienfoo:'โคโจฟู',mienshao:'โคโจโด',druddigon:'คริมแกน',golett:'โกบิต',golurk:'โกลูก',
+pawniard:'โคมาทานา',bisharp:'คิริคิซัน',bouffalant:'บัฟฟรอน',rufflet:'วาชิบอน',braviary:'วอร์เกิล',vullaby:'วัลไช',mandibuzz:'วัลจีนา',heatmor:'คุยทาแรน',durant:'ไอแอนท์',deino:'โมโนซึ',zweilous:'จิเฮด',hydreigon:'ซาซันดรา',larvesta:'เมรัลบา',volcarona:'อุลกามอธ',
+cobalion:'โคบาลออน',terrakion:'เทราคิออน',virizion:'วิริซิออน',tornadus:'ทอร์เนลอส',thundurus:'โวลทูลอส',reshiram:'เรชิรัม',zekrom:'เซครอม',landorus:'แลนโดลอส',kyurem:'คิวเรม',keldeo:'เคลดิโอ',meloetta:'เมโลเอตตา',genesect:'เกโนเซ็กท์',
+chespin:'ฮาริมารอน',quilladin:'ฮาริโบ้ก',chesnaught:'บริการอน',fennekin:'ฟ็อกโกะ',braixen:'เทลนาร์',delphox:'มาฟ็อกซี',froakie:'เคโระมัตสึ',frogadier:'เกโคกาชิระ',greninja:'เก็กโคงะ',
+bunnelby:'โฮรุบี',diggersby:'โฮรุโดะ',fletchling:'ยายาโคมะ',fletchinder:'ฮิโนยาโคมะ',talonflame:'ไฟร์แอโรว์',scatterbug:'โคฟูคิมูชิ',spewpa:'โคฟูไร',vivillon:'วิวิยอง',litleo:'ชิชิโกะ',pyroar:'คาเอ็นจิชิ',flabebe:'ฟลาเบเบ',floette:'ฟลาเอตเต',florges:'ฟลอร์เจส',skiddo:'เมเอเคิล',gogoat:'โกโกท',pancham:'ยันชัม',pangoro:'โกรอนดา',furfrou:'ทริมเมียน',espurr:'เนียสเปอร์',meowstic:'เนียโอนิกซ์',
+honedge:'ฮิโตสึคิ',doublade:'นิดังกิล',aegislash:'กิลการ์ด',spritzee:'ชูชูป',aromatisse:'เฟรฟูวัน',swirlix:'เพรอปพัฟ',slurpuff:'เพโรรีม',inkay:'มาอีกะ',malamar:'คารามาเนโร',binacle:'คาเมเทเทะ',barbaracle:'กาเมโนเดส',skrelp:'คุซึโมะ',dragalge:'ดรามิดโร',clauncher:'อุเด็ปโป',clawitzer:'บลอสเตอร์',helioptile:'เอลิคิเทล',heliolisk:'เอเลซาร์ด',
+tyrunt:'ชิโกะรัส',tyrantrum:'กาจิโกรัส',amaura:'อามารัส',aurorus:'อามารูรูกา',sylveon:'นิมเฟีย',hawlucha:'ลูชาบูล',dedenne:'เดเด็นเนะ',carbink:'เมเลซี',goomy:'นูเมรา',sliggoo:'นูเมล',goodra:'นูเมลกอน',klefki:'เคลฟฟี',phantump:'โบคุเร',trevenant:'โอร็อต',pumpkaboo:'บาเค็จฉะ',gourgeist:'พัมป์จิน',bergmite:'คาจิโคจิ',avalugg:'เครเบส',noibat:'ออนแบท',noivern:'ออนเวิร์น',
+xerneas:'เซอเนียส',yveltal:'อิเวลทอล',zygarde:'ซีการ์ด',diancie:'ดีแอนซี',hoopa:'ฮูปา',volcanion:'โวลเคเนียน',
+rowlet:'โมคุโร',dartrix:'ฟุคุซึโร',decidueye:'จูไนเปอร์',litten:'เนียบี',torracat:'เนียฮีท',incineroar:'กาโอกาเอ็น',popplio:'อาชิมาริ',brionne:'โอชามาริ',primarina:'อาชิเรเน',
+pikipek:'สึสึเคระ',trumbeak:'เคระรัปปา',toucannon:'โดเดคาบาชิ',yungoos:'ยังกูส',gumshoos:'เดคากูส',grubbin:'อาโกจิมูชิ',charjabug:'เด็นจิมูชิ',vikavolt:'คุวากานอน',crabrawler:'มาเคนคานิ',crabominable:'เคเคนคานิ',oricorio:'โอโดริโดริ',cutiefly:'อาบูรี',ribombee:'อาบูริบอน',rockruff:'อิวังโค',lycanroc:'ลูกาลูกัน',wishiwashi:'โยวาชิ',mareanie:'ฮิโดอิเดะ',toxapex:'โดฮิโดอิเดะ',
+mudbray:'โดโรบังโค',mudsdale:'บันบาโดโร',dewpider:'ชิซึคุโมะ',araquanid:'โอนิชิซึคุโมะ',fomantis:'คาริคิริ',lurantis:'รารันเทส',morelull:'เนมาชู',shiinotic:'มาเชด',salandit:'ยาโทโมริ',salazzle:'เอ็นนิวท์',stufful:'นุยโคกุมะ',bewear:'คิเทรุกุมะ',bounsweet:'อามาคาจิ',steenee:'อามาไมโกะ',tsareena:'อามาโจ',comfey:'คิวาวา',oranguru:'ยาเรยูตัน',passimian:'นาเก็ตสึเคซารุ',
+wimpod:'โคโซคุมูชิ',golisopod:'กูโซคุมูฉะ',sandygast:'ซึนาบา',palossand:'ชิโรเดสนา',pyukumuku:'นามาโคบุชิ','type-null':'ไทป์นัล',silvally:'ซิลแวลลี',minior:'เมเทโอนอ',komala:'เน็คโคอาลา',turtonator:'บาคุกาเมส',togedemaru:'โทเกเดมารุ',mimikyu:'มิมิคคิว',bruxish:'ฮากิกิชิริ',drampa:'จิจีลอน',dhelmise:'ดาดาริน',
+'jangmo-o':'จาราโค','hakamo-o':'จารังโก','kommo-o':'จารารังกา','tapu-koko':'คาปู โคเคโค','tapu-lele':'คาปู เทเทฟู','tapu-bulu':'คาปู บูลูลู','tapu-fini':'คาปู เรฮิเร',
+cosmog:'คอสม็อก',cosmoem:'คอสโมม',solgaleo:'โซลกาเลโอ',lunala:'ลูนาอาลา',nihilego:'อุซึรอยด์',buzzwole:'แมสซีบูน',pheromosa:'เฟโรเช',xurkitree:'เด็นจูโมคุ',celesteela:'เท็คคากูยะ',kartana:'คามิสึรุงิ',guzzlord:'อาคุจิคิง',necrozma:'เนครอสมา',magearna:'มาเกียนา',marshadow:'มาร์ชาโดว์',poipole:'เบเบนอม',naganadel:'อาโกยอน',stakataka:'สึนเดสึนเดะ',blacephalon:'ซูกาโดน',zeraora:'เซราโอรา',meltan:'เมลตัน',melmetal:'เมลเมทัล',
+grookey:'ซารุโนริ',thwackey:'บาจินคี',rillaboom:'กอริลแลนเดอร์',scorbunny:'ฮิบานี',raboot:'แรบบิฟุต',cinderace:'เอสเบิร์น',sobble:'เมซซอน',drizzile:'จิเมเลียน',inteleon:'อินเทเลียน',
+skwovet:'โฮชิกะริสึ',greedent:'โยคุบะริสึ',rookidee:'โคโคการะ',corvisquire:'อาโอกาลาสึ',corviknight:'อาร์เมอร์กา',blipbug:'ซัจจิมูชิ',dottler:'เรโดมูชิ',orbeetle:'อิออร์บ',nickit:'คุซึเนะ',thievul:'ฟ็อกสไล',gossifleur:'ฮิเม็งกะ',eldegoss:'วาตาชิรากะ',wooloo:'อูลู',dubwool:'ไบอูลู',chewtle:'คามุคาเมะ',drednaw:'คาจิริกาเมะ',yamper:'วันปาจิ',boltund:'พัลส์วัน',rolycoly:'ทันด้ง',carkol:'โทร็อกกอน',coalossal:'เซคิทันซัน',applin:'คาจิชชู',flapple:'แอปปลิว',appletun:'ทารัปเปิล',
+silicobra:'ซึนาเฮบิ',sandaconda:'ซาไดจะ',cramorant:'อุอุ',arrokuda:'ซาชิคามาสึ',barraskewda:'คามาสึโจ',toxel:'เอเลซัน',toxtricity:'สตรินเดอร์',sizzlipede:'ยาคุเดะ',centiskorch:'มารุยาคุเดะ',clobbopus:'ทาทักโกะ',grapploct:'โอโตสพัส',sinistea:'ยาบาฉะ',polteageist:'พอตเดธ',hatenna:'มิบริม',hattrem:'เทบริม',hatterene:'บริมออน',impidimp:'เบโรบาร์',morgrem:'กิโม',grimmsnarl:'โอร็องเก',
+obstagoon:'ทาจิฟุซากุมะ',perrserker:'เนียคิง',cursola:'ซานิกอน',sirfetchd:'เนกิกาไนท์','mr-rime':'บาร์รีคอร์',runerigus:'เดธบาร์น',milcery:'มาโฮมิล',alcremie:'มาฮอยป์',falinks:'ไทเรสึ',pincurchin:'บาจินอูนิ',snom:'ยูกิฮามิ',frosmoth:'มอธโนว์',stonjourner:'อิชิเฮนจิน',eiscue:'โคโอริปโปะ',indeedee:'อิเอซัน',morpeko:'โมรุเปโกะ',cufant:'โซโด',copperajah:'ไดโอโด',dracozolt:'พัจจิรากอน',arctozolt:'พัจจิลดอน',dracovish:'อุโอโนรากอน',arctovish:'อุโอนิลดอน',duraludon:'ดูราลูดอน',
+dreepy:'โดราเมชิยะ',drakloak:'โดรอนจิ',dragapult:'โดราพัลท์',zacian:'ซาเชียน',zamazenta:'ซามาเซนตา',eternatus:'มุเก็นไดนา',kubfu:'ดาคุมะ',urshifu:'วูลาโอส',zarude:'ซารูด',regieleki:'เรจิเอเลคิ',regidrago:'เรจิดราโก',glastrier:'บริซาพอส',spectrier:'เรย์สพอส',calyrex:'บัดเดร็กซ์',
+wyrdeer:'อายาชิชิ',kleavor:'บาซากิริ',ursaluna:'กาจิกุมะ',basculegion:'อิดะเท็น',sneasler:'โอนิวลา',overqwil:'ฮารีแมน',enamorus:'เลิฟโทรอส',
+sprigatito:'เนียวฮะ',floragato:'เนียโรเต',meowscarada:'มาสเคอร์เนีย',fuecoco:'โฮเกเตอร์',crocalor:'อาจิเกเตอร์',skeledirge:'ลาวด์โบน',quaxly:'แคว็กซ์',quaxwell:'เวลคาโมะ',quaquaval:'เวนิวัล',
+lechonk:'กูร์ตง',oinkologne:'เพอร์ฟูตง',tarountula:'ทามันทูลา',spidops:'วาไนเดอร์',nymble:'มาเมะบัตตะ',lokix:'เอ็กซ์เลก',pawmi:'ปาโมะ',pawmo:'ปาม็อต',pawmot:'ปาม็อตโตะ',tandemaus:'วักกะเนซึมิ',maushold:'อิกกะเนซึมิ',fidough:'ปาปิม็อตจิ',dachsbun:'บาวท์เซล',smoliv:'มินีฟ',dolliv:'โอลีเนียว',arboliva:'โอลีวา',squawkabilly:'อิคิริงโกะ',nacli:'โคจิโอ',naclstack:'จิโอซึมุ',garganacl:'เคียวจิโอน',
+charcadet:'คาร์โบ',armarouge:'กูเร็นอาร์มา',ceruledge:'โซเบลดส์',tadbulb:'ซุบิกะ',bellibolt:'ฮาราบารี',wattrel:'ไคเด็น',kilowattrel:'ไทไคเด็น',maschiff:'โอราทิฟ',mabosstiff:'มาฟีทิฟ',shroodle:'ชิรุชูรู',grafaiai:'ทากิงกูรู',bramblin:'อาโนะคุสะ',brambleghast:'อาโนะโฮรากุสะ',toedscool:'โนโนะคุราเงะ',toedscruel:'ริคุคุราเงะ',klawf:'กาเคกานิ',capsakid:'คาปไซจิ',scovillain:'สโกวิลแลน',rellor:'ชิกาโรโกะ',rabsca:'เบราคัส',flittle:'ฮิราฮินะ',espathra:'เควสพัตรา',
+tinkatink:'คานุจัง',tinkatuff:'คานุทัง',tinkaton:'เดคานุจัง',wiglett:'อุมิดิกดา',wugtrio:'อุมิทริโอ',bombirdier:'โอโตชิโดริ',finizen:'นามิอิรุกะ',palafin:'อิรุกะแมน',varoom:'บุโรรอน',revavroom:'บุโรโรโรม',cyclizar:'โมโตโทคาเงะ',orthworm:'มิมิมิซึ',glimmet:'คิราเมะ',glimmora:'คิราฟลอร์',greavard:'โบจิ',houndstone:'ฮากาด็อก',flamigo:'คารามิงโกะ',cetoddle:'อารุคุจิระ',cetitan:'ฮัลคุจิระ',veluza:'มิกาลูซา',dondozo:'เฮย์รัชชา',tatsugiri:'ชาริทัตสึ',annihilape:'โคโนะโยซารุ',clodsire:'โดโอ',farigiraf:'ริกิคิริน',dudunsparce:'โนโคก็อจจิ',kingambit:'โดโดเกซัน',
+'great-tusk':'งายักษ์','scream-tail':'หางกรีดร้อง','brute-bonnet':'เห็ดคลุ้มคลั่ง','flutter-mane':'แผงคอกระพือ','slither-wing':'ปีกเลื้อยคลาน','sandy-shocks':'ขนทรายช็อต',
+'iron-treads':'ล้อเหล็ก','iron-bundle':'ห่อเหล็ก','iron-hands':'มือเหล็ก','iron-jugulis':'คอเหล็ก','iron-moth':'ผีเสื้อเหล็ก','iron-thorns':'หนามเหล็ก',
+frigibax:'เซบิเอะ',arctibax:'เซโกรุ',baxcalibur:'เซเกรฟ',gimmighoul:'คอลเลคเรย์',gholdengo:'ซาร์ฟโก',
+'wo-chien':'ฉงเจี่ยน','chien-pao':'เป้าเจี้ยน','ting-lu':'ติ่งลู่','chi-yu':'อวี๋จู',
+'roaring-moon':'จันทร์คำราม','iron-valiant':'นักรบเหล็ก',koraidon:'โคไรดอน',miraidon:'มิไรดอน',
+'walking-wake':'คลื่นเดินดิน','iron-leaves':'ใบไม้เหล็ก',dipplin:'คามิจชู',poltchageist:'ชาเดธ',sinistcha:'ยาบาโซฉะ',
+okidogi:'อีนีเนะ','munkidori':'มาชิมาชิระ',fezandipiti:'คิจิคิกิส',ogerpon:'ออกาปอง',archaludon:'บริจูรัส',hydrapple:'คามิสึโอโรจิ',
+'gouging-fire':'ไฟทะลวง','raging-bolt':'สายฟ้าคำราม','iron-boulder':'ศิลาเหล็ก','iron-crown':'มงกุฎเหล็ก',terapagos:'เทราปากอส',pecharunt:'โมโมวาโร'
+};
+
+// ระบบถอดเสียงภาษาอังกฤษเป็นคำอ่านภาษาไทยที่ถูกต้องตามอักขรวิธี (รองรับสระนำหน้า เ แ โ ไ)
+const PC={};
+function enToThPhonetic(en){
+  if(!en)return'';
+  const k=en.toLowerCase().trim();
+  if(TH_PK[k])return TH_PK[k];
+  if(PC[k]!=null)return PC[k];
+  return PC[k]=enToThPhonetic0(k);
+}
+function enToThPhonetic0(k){
+  let s=k.replace(/[-_]+/g,' ').trim();
+  const prefixRules=[
+    [/^mega\s+/,'เมก้า'],[/^gigantamax\s+/,'กิกันตะแมกซ์'],[/^alolan\s+/,'อโลลา'],
+    [/^galarian\s+/,'กาลาร์'],[/^hisuian\s+/,'ฮิซุย'],[/^paldean\s+/,'พาลเดีย']
+  ];
+  for(const [re,rep] of prefixRules)s=s.replace(re,rep);
+  const sylRules=[
+    [/tion/g,'ชัน'],[/sion/g,'ชัน'],[/ous/g,'อัส'],[/ious/g,'เอียส'],
+    [/sh/g,'ช'],[/ch/g,'ช'],[/th/g,'ธ'],[/ph/g,'ฟ'],[/qu/g,'คว'],[/ck/g,'ค'],[/gh/g,''],
+    [/ee/g,'อี'],[/oo/g,'อู'],[/ea/g,'อี'],[/ai/g,'เอ'],[/ay/g,'เอ'],[/ei/g,'เอ'],[/ey/g,'เอย์'],
+    [/ou/g,'เอา'],[/ow/g,'าว'],[/au/g,'ออ'],[/aw/g,'ออ'],[/oa/g,'โอ'],[/oi/g,'อย'],[/oy/g,'อย'],
+    [/ia/g,'เอีย'],[/io/g,'อิโอ'],[/eo/g,'อีโอ'],[/ur/g,'เออร์'],[/er/g,'เออร์'],[/ir/g,'เออร์'],[/or/g,'ออร์'],[/ar/g,'อาร์'],
+    [/a/g,'า'],[/e/g,'เ'],[/i/g,'ิ'],[/o/g,'โ'],[/u/g,'ุ'],[/y/g,'ี'],
+    [/b/g,'บ'],[/c/g,'ค'],[/d/g,'ด'],[/f/g,'ฟ'],[/g/g,'ก'],[/h/g,'ฮ'],[/j/g,'จ'],[/k/g,'ค'],
+    [/l/g,'ล'],[/m/g,'ม'],[/n/g,'น'],[/p/g,'พ'],[/r/g,'ร'],[/s/g,'ซ'],[/t/g,'ท'],[/v/g,'ว'],[/w/g,'ว'],[/x/g,'กซ์'],[/z/g,'ซ']
+  ];
+  for(const [re,rep] of sylRules)s=s.replace(re,rep);
+  // สลับตำแหน่งสระหน้า (เ แ โ ไ ใ) ให้มาอยู่หน้าพยัญชนะต้นอย่างถูกต้อง
+  s=s.replace(/([ก-ฮ])([เแโไใ])/g,'$2$1');
+  // แก้สระลอยที่ไม่มีพยัญชนะต้นให้มี อ นำหน้า
+  s=s.replace(/(^|\s|[เแโไใ])([าิีึืุู])/g,'$1อ$2');
+  s=s.replace(/\s+/g,' ').trim();
+  return s;
+}
+
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const cap=s=>s.replace(/(^|-)\w/g,m=>m.toUpperCase().replace('-',' ')).trim();
+const chip=t=>`<span class="t" style="background:${TY[t][1]}">${TY[t][0]}</span>`;
+let N=ld('pk_names',[]),saved=ld('pk_saved',[]),onlySaved=false,cur=0,shiny=false,cards=[];
+const mem={};
+const J=u=>mem[u]||(mem[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete mem[u];throw e}));
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2000)};
+
+// คืนค่าชื่อภาษาไทยของโปเกมอนจากลำดับหรือชื่ออังกฤษ
+const thNameByEn=en=>en?enToThPhonetic(en):'';
+const nm=i=>N[i-1]?thNameByEn(N[i-1]):'#'+i;
+
+// ---------- หน้ารวม: แสดงโปเกมอนทั้งหมด ----------
+$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span></span></button>`}).join('');
+cards=[...document.querySelectorAll('.c')];
+function names(){cards.forEach((c,k)=>c.lastChild.textContent=N[k]?thNameByEn(N[k]):'');filt()}
+function filt(){
+  const q=$('#q').value.trim().toLowerCase().replace('#','');
+  let n=0;
+  cards.forEach((c,k)=>{
+    const i=k+1;
+    const en=(N[k]||'').toLowerCase();
+    const th=thNameByEn(en).toLowerCase();
+    const ok=(!q||th.includes(q)||en.includes(q)||String(i)===q)&&(!onlySaved||saved.includes(i));
+    c.hidden=!ok;
+    if(ok)n++;
+  });
+  $('#cnt').textContent=`แสดง ${n} จาก ${MAX} ตัว${onlySaved?' (เฉพาะที่บันทึกไว้)':''}`;
+}
+$('#q').addEventListener('input',filt);
+$('#g').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)show(+c.dataset.i)});
+$('#bSaved').onclick=()=>{onlySaved=!onlySaved;$('#bSaved').style.background=onlySaved?'#b45309':'';tab('grid');filt()};
+function cnt(){$('#nS').textContent=saved.length}
+(async()=>{names();if(N.length<MAX){try{const r=await J(`${A}/pokemon?limit=${MAX}`);N=r.results.map(x=>x.name);sv('pk_names',N);names()}catch(e){toast('โหลดรายชื่อไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต')}}})();
+cnt();
+
+// ---------- แถบเมนู ----------
+function tab(t){
+  if(t!='scan')stopCam();
+  ['grid','scan','cmp'].forEach(x=>$('#'+x).hidden=x!=t);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+  if(t=='cmp'&&!$('#nl').children.length){
+    $('#nl').innerHTML=N.map((n,idx)=>`<option value="${thNameByEn(n)} (${idx+1})">`).join('');
+  }
+}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+
+// ---------- พจนานุกรมคำศัพท์ภาษาไทยในเกมทั้งหมด ----------
+const FT={
+  mega:'เมก้า',gmax:'กิกันตะแมกซ์',alola:'อโลลา',galar:'กาลาร์',hisui:'ฮิซุย',paldea:'พาลเดีย',primal:'ไพรมัล',
+  x:'เอ็กซ์',y:'วาย',origin:'ออริจิน',therian:'สัตว์ศักดิ์สิทธิ์',incarnate:'ร่างอวตาร',
+  black:'แบล็ก',white:'ไวท์',resolute:'มุ่งมั่น',aria:'อาเรีย',pirouette:'พิรูเอ็ต',
+  blade:'ดาบ',shield:'โล่',small:'ขนาดเล็ก',average:'ขนาดกลาง',large:'ขนาดใหญ่',super:'ขนาดยักษ์',
+  unbound:'ปลดปล่อยพลัง',pom:'ปอมปอม',pau:'เปา',sensu:'เซนซุ',baile:'ไบเล',
+  midday:'กลางวัน',midnight:'เที่ยงคืน',dusk:'พลบค่ำ',dawn:'รุ่งอรุณ',school:'รวมฝูง',solo:'เดี่ยว',
+  busted:'หัวตก',disguised:'ปลอมตัว',amped:'ไฮป์',low:'โลว์คีย์',ice:'น้ำแข็ง',noice:'ไร้หน้ากาก',
+  hangry:'หิวโซ',full:'อิ่มท้อง',belly:'',crowned:'สวมมงกุฎ',eternamax:'อีเทอร์นาแมกซ์',
+  single:'จู่โจมเดี่ยว',rapid:'จู่โจมต่อเนื่อง',strike:'สไตล์',male:'เพศผู้',female:'เพศเมีย',
+  totem:'เจ้าถิ่น',starter:'คู่หู',partner:'คู่หู',cap:'สวมหมวก',original:'ดั้งเดิม',
+  hoenn:'โฮเอ็น',sinnoh:'ชินโอ',unova:'อิชชู',kalos:'คาลอส',world:'เวิลด์',
+  attack:'โจมตี',defense:'ป้องกัน',speed:'ความเร็ว',plant:'พืช',sandy:'ทราย',trash:'ขยะ',
+  overcast:'หุบดอก',sunshine:'เบิกบาน',east:'ตะวันออก',west:'ตะวันตก',
+  heat:'เตาอบ',wash:'เครื่องซักผ้า',frost:'ตู้เย็น',fan:'พัดลม',mow:'เครื่องตัดหญ้า',
+  altered:'ดัดแปลง',land:'ภาคพื้น',sky:'นภา',red:'แดง',blue:'น้ำเงิน',yellow:'เหลือง',
+  green:'เขียว',orange:'ส้ม',indigo:'คราม',violet:'ม่วง',meteor:'อุกกาบาต',core:'แก่นกลาง',
+  dada:'ดาด้า',bloodmoon:'พระจันทร์สีเลือด',wellspring:'บ่อน้ำ',hearthflame:'เตาไฟ',
+  cornerstone:'ศิลาฐานราก',teal:'หน้ากากเขียว',mask:'',terastal:'เทรัสตัล',stellar:'สเตลลาร์',
+  ultra:'อัลตรา',complete:'สมบูรณ์',power:'พลัง',construct:'ตื่นรู้',standard:'ปกติ',zen:'เซน',
+  ordinary:'ปกติ',striped:'แถบสี',zero:'ซีโร',hero:'ฮีโร',chest:'หีบสมบัติ',roaming:'เร่ร่อน',
+  curly:'โค้งงอ',droopy:'ห้อยตก',stretchy:'เหยียดตรง',plumage:'ขน',
+  family:'ครอบครัว',of:'',four:'4 ตัว',three:'3 ตัว',two:'2 ข้อ',segment:'ปล้อง',
+  gulping:'คาบปลา',gorging:'คาบพิคาชู',key:'กุญแจ',mode:'โหมด',build:'รูปแบบ',
+  sprinting:'วิ่งเต็มฝีเท้า',swimming:'ว่ายน้ำ',gliding:'ร่อนเวหา',limited:'จำกัดพลัง',low:'ประหยัดพลังงาน',
+  apex:'จ้าวเวหา',ultimate:'ขั้นสุดยอด',combat:'ต่อสู้',blaze:'เปลวเพลิง',aqua:'สายน้ำ'
+};
+const fname=(n,sp)=>{const r=n.replace(sp,'').replace(/^-/,'');const out=r?r.split('-').map(w=>FT[w]!=null?FT[w]:enToThPhonetic(w)).filter(Boolean).join(' '):'';return out||'ร่างปกติ'};
+
+const VER_TH={
+  red:'ภาคแดง',blue:'ภาคน้ำเงิน',yellow:'ภาคเหลือง',
+  gold:'ภาคทอง',silver:'ภาคเงิน',crystal:'ภาคคริสตัล',
+  ruby:'ภาครูบี้',sapphire:'ภาคแซฟไฟร์',emerald:'ภาคมรกต',
+  firered:'ภาคไฟร์เรด',leafgreen:'ภาคลีฟกรีน',
+  diamond:'ภาคไดมอนด์',pearl:'ภาคเพิร์ล',platinum:'ภาคแพลทินัม',
+  heartgold:'ภาคฮาร์ทโกลด์',soulsilver:'ภาคโซลซิลเวอร์',
+  black:'ภาคแบล็ก',white:'ภาคไวท์','black-2':'ภาคแบล็ก 2','white-2':'ภาคไวท์ 2',
+  x:'ภาคเอกซ์',y:'ภาควาย','omega-ruby':'ภาคโอเมการูบี้','alpha-sapphire':'ภาคอัลฟาแซฟไฟร์',
+  sun:'ภาคซัน',moon:'ภาคมูน','ultra-sun':'ภาคอัลตราซัน','ultra-moon':'ภาคอัลตรามูน',
+  'lets-go-pikachu':'ภาคเล็ตส์โก พิคาชู','lets-go-eevee':'ภาคเล็ตส์โก อีวุย',
+  sword:'ภาคซอร์ด',shield:'ภาคชิลด์','the-isle-of-armor':'ภาคเกาะแห่งเกราะ','the-crown-tundra':'ภาคทุ่งหิมะมงกุฎ',
+  'brilliant-diamond':'ภาคบริลเลียนต์ไดมอนด์','shining-pearl':'ภาคไชนิงเพิร์ล',
+  'legends-arceus':'ภาคตำนานอาร์เซอุส',scarlet:'ภาคสการ์เล็ต',violet:'ภาคไวโอเล็ต'
+};
+const verTh=v=>VER_TH[v]||'ภาค'+enToThPhonetic(v);
+
+const ITEM_TH={
+  'fire-stone':'หินไฟ','water-stone':'หินน้ำ','thunder-stone':'หินสายฟ้า','leaf-stone':'หินใบไม้',
+  'moon-stone':'หินพระจันทร์','sun-stone':'หินพระอาทิตย์','shiny-stone':'หินแสง','dusk-stone':'หินมืด',
+  'dawn-stone':'หินรุ่งอรุณ','ice-stone':'หินน้ำแข็ง','oval-stone':'หินวงรี','everstone':'หินนิรันดร์',
+  'kings-rock':'มงกุฎราชา','metal-coat':'เสื้อคลุมเหล็ก','dragon-scale':'เกล็ดมังกร','upgrade':'อัปเกรด',
+  'dubious-disc':'แผ่นดิสก์ต้องสงสัย','protector':'เกราะป้องกัน','electirizer':'เครื่องชาร์จไฟฟ้า','magmarizer':'เครื่องเพิ่มความร้อน',
+  'razor-fang':'เขี้ยวคม','razor-claw':'กรงเล็บคม','reaper-cloth':'ผ้าคลุมยมทูต','deep-sea-tooth':'เขี้ยวทะเลลึก',
+  'deep-sea-scale':'เกล็ดทะเลลึก','prism-scale':'เกล็ดปริซึม','sachet':'ถุงหอม','whipped-dream':'วิปครีมฝันหวาน',
+  'tart-apple':'แอปเปิลเปรี้ยว','sweet-apple':'แอปเปิลหวาน','cracked-pot':'กาน้ำร้าว','chipped-pot':'กาน้ำบิ่น',
+  'galarica-cuff':'กำไลกาลาริกา','galarica-wreath':'พวงมาลัยกาลาริกา','black-augurite':'หินแร่ดำ','peat-block':'ก้อนพรุ',
+  'auspicious-armor':'ชุดเกราะมงคล','malicious-armor':'ชุดเกราะอาฆาต','syrupy-apple':'แอปเปิลน้ำเชื่อม',
+  'unremarkable-teacup':'ถ้วยชาธรรมดา','masterpiece-teacup':'ถ้วยชาชั้นเลิศ','metal-alloy':'โลหะผสม',
+  'leftovers':'ของเหลือ','light-ball':'ลูกบอลแสง','thick-club':'กระบองกระดูก','leek':'ต้นหอม',
+  'lucky-egg':'ไข่นำโชค','quick-claw':'กรงเล็บว่องไว','poison-barb':'เข็มพิษ','silver-powder':'ผงเงิน',
+  'soft-sand':'ทรายนุ่ม','hard-stone':'หินแข็ง','miracle-seed':'เมล็ดพันธุ์มหัศจรรย์','black-glasses':'แว่นดำ',
+  'black-belt':'สายดำ','magnet':'แม่เหล็ก','mystic-water':'น้ำศักดิ์สิทธิ์','sharp-beak':'จะงอยปากแหลม',
+  'never-melt-ice':'น้ำแข็งไม่ละลาย','spell-tag':'ยันต์อาคม','twisted-spoon':'ช้อนบิดงอ','charcoal':'ถ่านไม้',
+  'dragon-fang':'เขี้ยวมังกร','silk-scarf':'ผ้าพันคอไหม','berry':'ผลเบอร์รี','oran-berry':'ผลออแรน','sitrus-berry':'ผลซิทรัส'
+};
+const itemTh=n=>ITEM_TH[n]||enToThPhonetic(n);
+
+// พจนานุกรมภาคเกม (Version Group) วิธีเรียนรู้ท่า และชื่อท่าโจมตีภาษาไทย
+const VER_GROUP_ORDER=[
+  'scarlet-violet','the-teal-mask','the-indigo-disk',
+  'legends-arceus','brilliant-diamond-and-shining-pearl',
+  'sword-shield','the-isle-of-armor','the-crown-tundra',
+  'lets-go-pikachu-lets-go-eevee','ultra-sun-ultra-moon','sun-moon',
+  'omega-ruby-alpha-sapphire','x-y',
+  'black-2-white-2','black-white',
+  'heartgold-soulsilver','platinum','diamond-pearl',
+  'firered-leafgreen','emerald','ruby-sapphire','xd','colosseum',
+  'crystal','gold-silver','yellow','red-blue'
+];
+const VER_GROUP_TH={
+  'red-blue':'ภาคแดง / น้ำเงิน (รุ่นที่ 1)',
+  'yellow':'ภาคเหลือง (รุ่นที่ 1)',
+  'gold-silver':'ภาคทอง / เงิน (รุ่นที่ 2)',
+  'crystal':'ภาคคริสตัล (รุ่นที่ 2)',
+  'ruby-sapphire':'ภาครูบี้ / แซฟไฟร์ (รุ่นที่ 3)',
+  'emerald':'ภาคมรกต (รุ่นที่ 3)',
+  'firered-leafgreen':'ภาคไฟร์เรด / ลีฟกรีน (รุ่นที่ 3)',
+  'colosseum':'ภาคโคลอสเซียม (รุ่นที่ 3)',
+  'xd':'ภาคเอกซ์ดี (รุ่นที่ 3)',
+  'diamond-pearl':'ภาคไดมอนด์ / เพิร์ล (รุ่นที่ 4)',
+  'platinum':'ภาคแพลทินัม (รุ่นที่ 4)',
+  'heartgold-soulsilver':'ภาคฮาร์ทโกลด์ / โซลซิลเวอร์ (รุ่นที่ 4)',
+  'black-white':'ภาคแบล็ก / ไวท์ (รุ่นที่ 5)',
+  'black-2-white-2':'ภาคแบล็ก 2 / ไวท์ 2 (รุ่นที่ 5)',
+  'x-y':'ภาคเอกซ์ / วาย (รุ่นที่ 6)',
+  'omega-ruby-alpha-sapphire':'ภาคโอเมการูบี้ / อัลฟาแซฟไฟร์ (รุ่นที่ 6)',
+  'sun-moon':'ภาคซัน / มูน (รุ่นที่ 7)',
+  'ultra-sun-ultra-moon':'ภาคอัลตราซัน / อัลตรามูน (รุ่นที่ 7)',
+  'lets-go-pikachu-lets-go-eevee':'ภาคเล็ตส์โก พิคาชู / อีวุย (รุ่นที่ 7)',
+  'sword-shield':'ภาคซอร์ด / ชิลด์ (รุ่นที่ 8)',
+  'the-isle-of-armor':'ภาคเกาะแห่งเกราะ (รุ่นที่ 8)',
+  'the-crown-tundra':'ภาคทุ่งหิมะมงกุฎ (รุ่นที่ 8)',
+  'brilliant-diamond-and-shining-pearl':'ภาคบริลเลียนต์ไดมอนด์ / ไชนิงเพิร์ล (รุ่นที่ 8)',
+  'legends-arceus':'ภาคตำนานอาร์เซอุส (รุ่นที่ 8)',
+  'scarlet-violet':'ภาคสการ์เล็ต / ไวโอเล็ต (รุ่นที่ 9)',
+  'the-teal-mask':'ภาคหน้ากากสีเขียว (รุ่นที่ 9)',
+  'the-indigo-disk':'ภาคจานคราม (รุ่นที่ 9)'
+};
+const verGroupTh=v=>VER_GROUP_TH[v]||'ภาค'+enToThPhonetic(v);
+
+const LEARN_METHOD_TH={
+  'level-up':'อัปเลเวล',
+  'machine':'แผ่นบันทึกท่า',
+  'egg':'ท่าไข่',
+  'tutor':'ผู้สอนท่า',
+  'form-change':'เปลี่ยนฟอร์ม',
+  'light-ball-egg':'ท่าไข่พิเศษ',
+  'stadium-surfing-pikachu':'ท่าพิเศษสเตเดียม',
+  'colosseum-purification':'ชำระล้างเงา',
+  'xd-purification':'ชำระล้างเงา',
+  'xd-shadow':'ท่าเงา'
+};
+const DMG_CLASS_TH={physical:'กายภาพ',special:'พิเศษ',status:'สถานะ'};
+
+const MOVE_TH={
+  tackle:'พุ่งชน',growl:'คำรามขู่',scratch:'ข่วน','tail-whip':'สะบัดหาง',leer:'จ้องเขม็ง',
+  'vine-whip':'แส้เถาวัลย์','razor-leaf':'ใบมีดโกน','solar-beam':'ลำแสงสุริยะ','sleep-powder':'ผงนิทรา',
+  'poison-powder':'ผงพิษ','stun-spore':'สปอร์อัมพาต','leech-seed':'เมล็ดกาฝาก','giga-drain':'ดูดพลังมหาศาล',
+  'energy-ball':'บอลพลังงาน','leaf-blade':'ดาบใบไม้','leaf-storm':'พายุใบไม้','frenzy-plant':'พฤกษาคลุ้มคลั่ง',
+  ember:'ลูกไฟเล็ก',flamethrower:'พ่นไฟ','fire-blast':'เพลิงเผาผลาญ','fire-spin':'วงล้อเพลิง',
+  'fire-punch':'หมัดอัคคี','flare-blitz':'พุ่งชนเปลวเพลิง','heat-wave':'คลื่นความร้อน','overheat':'ความร้อนสูงสุด',
+  'will-o-wisp':'ลูกไฟวิญญาณ','blast-burn':'ระเบิดเพลิงเผาผลาญ','sunny-day':'แสงแดดจ้า',
+  'water-gun':'ปืนฉีดน้ำ','bubble-beam':'ลำแสงฟองสบู่',surf:'โต้คลื่น','hydro-pump':'ปืนฉีดน้ำแรงดันสูง',
+  waterfall:'ปีนน้ำตก','aqua-tail':'หางวารี','aqua-jet':'พุ่งชนความเร็วแสงน้ำ','scald':'น้ำเดือดลวก',
+  'hydro-cannon':'ปืนใหญ่พลังน้ำ','rain-dance':'เรียกฝน',
+  'thunder-shock':'ช็อตไฟฟ้า',thunderbolt:'ไฟฟ้าแสนโวลต์',thunder:'ฟ้าผ่า','thunder-wave':'คลื่นแม่เหล็กไฟฟ้า',
+  'quick-attack':'โจมตีความเร็วสูง','iron-tail':'หางเหล็ก','volt-tackle':'พุ่งชนสายฟ้า','electro-ball':'บอลไฟฟ้า',
+  discharge:'ปล่อยกระแสไฟฟ้า','wild-charge':'พุ่งชนบ้าคลั่ง',spark:'ประกายไฟ','volt-switch':'สลับตัวสายฟ้า',
+  'thunder-punch':'หมัดสายฟ้า',agility:'เคลื่อนที่ความเร็วสูง','double-team':'แยกเงา',
+  'ice-beam':'ลำแสงเยือกแข็ง',blizzard:'พายุหิมะ','ice-punch':'หมัดเยือกแข็ง','ice-shard':'เศษน้ำแข็งความเร็วสูง',
+  'icy-wind':'ลมเยือกแข็ง',hail:'พายุลูกเห็บ',
+  bite:'กัด',crunch:'ขย้ำ','knock-off':'ปัดของหลุด','dark-pulse':'คลื่นความมืด','sucker-punch':'ลอบโจมตี',
+  'foul-play':'เล่นสกปรก','nasty-plot':'แผนร้าย','night-slash':'ฟันความมืด',
+  confusion:'สับสน',psychic:'พลังจิต',psybeam:'ลำแสงพลังจิต',psyshock:'คลื่นกระแทกจิต',
+  'calm-mind':'ทำสมาธิ','shadow-ball':'บอลเงา','shadow-claw':'กรงเล็บเงา','shadow-sneak':'เงาลอบโจมตี',
+  hypnosis:'สะกดจิต','dream-eater':'กลืนกินความฝัน',teleport:'เคลื่อนย้ายพริบตา',recover:'ฟื้นฟูตัวเอง',
+  'hyper-beam':'ลำแสงทำลายล้าง','giga-impact':'พุ่งชนทำลายล้าง',slash:'ฟันฉับ','body-slam':'ทับร่าง',
+  'double-edge':'พุ่งชนสุดกำลัง',protect:'ป้องกัน',substitute:'ตัวแทน',rest:'หลับพักผ่อน',
+  snore:'กรน','sleep-talk':'ละเมอ','swords-dance':'ระบำดาบ',roar:'คำรามไล่',whirlwind:'พายุหมุน',
+  sing:'ร้องเพลงกล่อม',metronome:'กระดิกนิ้วเสี่ยงทาย',splash:'ดิ้นกระแด่ว',
+  'karate-chop':'สับคาราเต้','seismic-toss':'ทุ่มสะเทือนพิภพ','brick-break':'ผ่าอิฐ','close-combat':'ประชิดตัว',
+  'aura-sphere':'คลื่นพลังออร่า','focus-blast':'ระเบิดพลังจิตต่อสู้','bulk-up':'เบ่งกล้าม','mach-punch':'หมัดความเร็วเสียง',
+  'drain-punch':'หมัดดูดพลัง',
+  'wing-attack':'ปีกจู่โจม',fly:'บิน','aerial-ace':'โฉบเฉี่ยวกลางเวหา','air-slash':'เฉือนอากาศ',
+  'brave-bird':'ปักษาผู้กล้าหาญ',roost:'เกาะพักฟื้น',hurricane:'พายุเฮอริเคน',tailwind:'ลมส่งท้าย',
+  earthquake:'แผ่นดินไหว',dig:'ขุดดิน','earth-power':'พลังปฐพี','mud-slap':'สาดโคลน','bulldoze':'บดขยี้พื้นดิน',
+  'rock-throw':'ขว้างหิน','rock-slide':'หินถล่ม','stone-edge':'คมศิลา','stealth-rock':'กับดักหินล่องหน','ancient-power':'พลังโบราณ',
+  'sludge-bomb':'ระเบิดโคลนพิษ','poison-jab':'แทงพิษ',toxic:'พิษร้ายแรง','acid-spray':'พ่นกรด',
+  'x-scissor':'กรรไกรกากบาท','bug-buzz':'เสียงหึ่งแมลง','u-turn':'วนกลับ','leech-life':'ดูดเลือด',
+  'dragon-claw':'กรงเล็บมังกร','dragon-pulse':'คลื่นมังกร','draco-meteor':'ดาวตกมังกร','dragon-dance':'ระบำมังกร',
+  outrage:'มังกรคลั่ง','dragon-tail':'หางมังกร',
+  'iron-head':'หัวเหล็ก','flash-cannon':'ปืนใหญ่แสงโลหะ','bullet-punch':'หมัดกระสุนเหล็ก','meteor-mash':'หมัดอุกกาบาต',
+  moonblast:'ลำแสงจันทรา','dazzling-gleam':'แสงเจิดจรัส','play-rough':'เล่นแรง','draining-kiss':'จุมพิตดูดพลัง',
+  cut:'ตัด',strength:'พละกำลัง',flash:'แสงสว่าง','rock-smash':'ทำลายหิน',dive:'ดำน้ำ'
+};
+const moveTh=en=>MOVE_TH[en]||enToThPhonetic(en);
+
+// พจนานุกรมความสามารถพิเศษยอดนิยมภาษาไทย
+const AB_TH={
+  overgrow:'เติบโตเร็ว',blaze:'ไฟลุกโชน',torrent:'กระแสน้ำเชี่ยว',swarm:'ฝูงแมลงรวมพลัง',
+  keeneye:'สายตาเฉียบคม',tangledfeet:'เท้าพันกัน',bigpecks:'อกผายไหล่ผึ่ง',
+  static:'ไฟฟ้าสถิต',lightningrod:'สายล่อฟ้า',intimidate:'ข่มขู่',levitate:'ลอยตัว',
+  synchronize:'เชื่อมจิต',innerfocus:'สมาธิแน่วแน่',pressure:'แรงกดดัน',
+  sturdy:'แข็งแกร่งทนทาน',rockhead:'หัวแข็ง',sandveil:'ม่านทราย',sandstream:'พายุทราย',
+  chlorophyll:'สังเคราะห์แสง',solarpower:'พลังแสงอาทิตย์',drizzle:'เรียกฝน',drought:'เรียกแดด',
+  swiftswim:'ว่ายน้ำความเร็วสูง',raindish:'รับน้ำฝน',hydration:'ชุ่มชื้น',
+  guts:'ใจสู้',marvelscale:'เกล็ดมหัศจรรย์',multiscale:'เกล็ดซ้อนทับ',
+  technician:'ช่างเทคนิค',adaptability:'ปรับตัวเก่ง',protean:'เปลี่ยนธาตุ',libero:'ลิเบอโร',
+  disguise:'ปลอมตัว',illusion:'ภาพลวงตา',imposter:'แปลงกาย',prankster:'จอมซน',
+  hugepower:'พลังมหาศาล',purepower:'พลังบริสุทธิ์',speedboost:'เร่งความเร็ว',
+  magicguard:'เกราะเวทมนตร์',magicbounce:'สะท้อนเวทมนตร์',unaware:'ไม่แยแส',
+  regenerator:'ฟื้นฟูตัวเอง',naturalcure:'รักษาตามธรรมชาติ',serenegrace:'พรอันสงบ',
+  flashfire:'ดูดซับไฟ',waterabsorb:'ดูดซับน้ำ',voltabsorb:'ดูดซับไฟฟ้า',
+  moldbreaker:'ทำลายเกราะ',teravolt:'เทราโวลต์',turboblaze:'เทอร์โบเบลซ',
+  pixilate:'เปลี่ยนเป็นธาตุภูต',aerilate:'เปลี่ยนเป็นธาตุบิน',refrigerate:'เปลี่ยนเป็นธาตุน้ำแข็ง',galvanize:'เปลี่ยนเป็นธาตุไฟฟ้า'
+};
+const abTh=en=>AB_TH[en.toLowerCase().replace(/[^a-z]/g,'')]||enToThPhonetic(en);
+
+// ระบบแปลภาษาอัตโนมัติ (MyMemory API + แคชในเครื่อง)
+const TC=ld('pk_tr',{});
+async function tr(t){
+  if(!t)return t;
+  if(TC[t])return TC[t];
+  try{
+    const r=await J('https://api.mymemory.translated.net/get?langpair=en|th&q='+encodeURIComponent(t.slice(0,480)));
+    const x=r.responseData.translatedText;
+    if(!x||/MYMEMORY|QUERY LENGTH/i.test(x))return t;
+    TC[t]=x;
+    const k=Object.keys(TC);
+    if(k.length>800)k.slice(0,150).forEach(q=>delete TC[q]);
+    sv('pk_tr',TC);
+    return x;
+  }catch(e){return t}
+}
+async function thEl(el){
+  if(el.dataset.th=='1')return;
+  const en=el.dataset.en||el.textContent;
+  el.dataset.en=en;
+  el.style.opacity=.55;
+  const x=await tr(en);
+  el.style.opacity=1;
+  el.textContent=x;
+  el.dataset.th='1';
+}
+async function trAll(sel){
+  const els=[...document.querySelectorAll(sel)].filter(e=>e.dataset.th!='1');
+  for(let i=0;i<els.length;i+=3)await Promise.all(els.slice(i,i+3).map(thEl));
+}
+
+// ---------- ระบบเรียกใช้ Gemini API พร้อม Exponential Backoff ----------
+const getKey=()=>{try{return localStorage.getItem('pk_key')||''}catch(e){return ''}};
+async function fetchWithBackoff(url,options,maxRetries=3){
+  let delay=1000;
+  for(let attempt=0;attempt<=maxRetries;attempt++){
+    const res=await fetch(url,options);
+    if(res.ok)return res;
+    if((res.status===429||res.status>=500)&&attempt<maxRetries){
+      await new Promise(r=>setTimeout(r,delay));
+      delay*=2;
+      continue;
+    }
+    return res;
+  }
+}
+
+// ---------- ระบบเสียงพากย์สมุดภาพภาษาไทย ----------
+let curAudio=null;
+let vTok=0,VOICES=[];
+function loadVoices(){if('speechSynthesis' in window)VOICES=speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang))}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function setBtn(on,txt){const b=$('#btnSay');if(b){b.classList.toggle('playing',on);b.textContent=txt||(on?'⏹️ หยุดเสียงพากย์':'🎙️ เสียงพากย์สมุดภาพ')}}
+function stopVoice(){vTok++;if(curAudio){curAudio.pause();curAudio=null}if('speechSynthesis' in window)speechSynthesis.cancel();setBtn(false)}
+
+function chunks(t,n=120){
+  const o=[];let s=t.replace(/\s+/g,' ').trim();
+  while(s.length>n){let k=s.lastIndexOf(' ',n);if(k<n/2)k=n;o.push(s.slice(0,k));s=s.slice(k).trim()}
+  if(s)o.push(s);return o;
+}
+function speakBrowser(script,tok){
+  if(!('speechSynthesis' in window)){setBtn(false);return toast('เบราว์เซอร์นี้ไม่รองรับเสียงพากย์')}
+  const v=VOICES.find(x=>/google|neural|natural|premwadee|niwat|kanya/i.test(x.name))||VOICES[0];
+  const parts=chunks(script,140);
+  parts.forEach((t,i)=>{
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang='th-TH';if(v)u.voice=v;u.rate=1.18;u.pitch=1.02;
+    if(i==parts.length-1)u.onend=u.onerror=()=>{if(tok==vTok)setBtn(false)};
+    speechSynthesis.speak(u);
+  });
+}
+const ttsUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t);
+let preAudio=null;
+function playChain(parts,tok,i){
+  if(tok!=vTok)return;
+  if(i>=parts.length){curAudio=null;preAudio=null;setBtn(false);return}
+  const a=(i>0&&preAudio&&preAudio.dataset?.idx==String(i))?preAudio:new Audio(ttsUrl(parts[i]));
+  a.playbackRate=1.2;
+  curAudio=a;
+  if(parts[i+1]){
+    preAudio=new Audio(ttsUrl(parts[i+1]));
+    preAudio.dataset.idx=String(i+1);
+    preAudio.preload='auto';
+  }else{preAudio=null}
+  let done=false;const to=setTimeout(()=>fail(),7000);
+  const fail=()=>{if(done||tok!=vTok)return;done=true;clearTimeout(to);a.onended=a.onerror=null;a.pause();
+    if(i==0)speakBrowser(parts.join(' '),tok);else playChain(parts,tok,i+1)};
+  a.onplaying=()=>{clearTimeout(to);a.playbackRate=1.2};
+  a.onended=()=>{if(done)return;done=true;clearTimeout(to);playChain(parts,tok,i+1)};
+  a.onerror=fail;
+  a.play().catch(()=>{if(done||tok!=vTok)return;done=true;clearTimeout(to);speakBrowser(parts.slice(i).join(' '),tok)});
+}
+function playNaturalNarration(p,s){
+  const btn=$('#btnSay');
+  if(btn&&btn.classList.contains('playing'))return stopVoice();
+  stopVoice();const tok=vTok;setBtn(true);
+  const thTitle=thNameByEn(s.name);
+  const formLabel=p.name!==s.name?' '+fname(p.name,s.name):'';
+  const gnEl=$('#gn');
+  const gnText=(gnEl&&!/กำลังวิเคราะห์|กำลังแปล|ไม่ระบุ/.test(gnEl.textContent))?gnEl.textContent:'';
+  const typesText=p.types.map(t=>TY[t.type.name][0]).join(' และธาตุ');
+  const leadEl=$('#loreLead');
+  const originEl=$('#loreOrigin');
+  const ecoEl=$('#loreEco');
+  const loreText=[leadEl?.textContent,originEl?.textContent,ecoEl?.textContent]
+    .filter(x=>x&&!/กำลังเรียบเรียง|กำลังวิเคราะห์/.test(x)).join(' ');
+  const script=`หมายเลข ${s.id} ${thTitle}${formLabel} ${gnText} ธาตุ${typesText} ส่วนสูง ${p.height/10} เมตร น้ำหนัก ${p.weight/10} กิโลกรัม ${loreText}`.replace(/[()]/g,' ');
+  playChain(chunks(script,165),tok,0);
+}
+
+// ---------- หน้าต่างรายละเอียดโปเกมอน ----------
+const bars=p=>p.stats.map(x=>`<div class="sr"><em>${SN[x.stat.name]}</em><b>${x.base_stat}</b><div class="bar"><i style="width:${x.base_stat/2.55}%;background:hsl(${Math.min(x.base_stat,160)*.9},75%,50%)"></i></div></div>`).join('')+`<div class="sr"><em>รวมทั้งหมด</em><b>${p.stats.reduce((a,x)=>a+x.base_stat,0)}</b><span></span></div>`;
+
+function weak(ts){
+  const g={};
+  for(const a in CH){
+    let m=1;const c=CH[a];
+    ts.forEach(d=>{
+      if(c[0].split(' ').includes(d))m*=2;
+      else if(c[1].split(' ').includes(d))m*=.5;
+      else if(c[2].split(' ').includes(d))m=0;
+    });
+    if(m!=1)(g[m]=g[m]||[]).push(a);
+  }
+  return [[4,'แพ้ ×4'],[2,'แพ้ ×2'],[.5,'ต้าน ×½'],[.25,'ต้าน ×¼'],[0,'ไร้ผล ×0']].filter(([k])=>g[k]).map(([k,l])=>`<div class="wr"><b>${l}</b>${g[k].map(chip).join('')}</div>`).join('');
+}
+
+async function show(id){
+  stopVoice();
+  cur=id;shiny=false;
+  const d=$('#dlg');
+  d.innerHTML='<p class="ld">กำลังโหลดข้อมูลสมุดภาพโปเกมอน...</p>';
+  if(!d.open)d.showModal();
+  try{
+    const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
+    if(cur!=id)return;
+    draw(p,s);
+  }catch(e){
+    d.innerHTML=`<p class="ld">โหลดข้อมูลไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อ<br><br><button data-a="retry">ลองใหม่</button> <button data-a="close">ปิด</button></p>`;
+  }
+}
+
+let S=null,P=null,pid=0;
+function draw(p,s){
+  stopVoice();
+  S=s;P=p;pid=p.id;
+  const ts=p.types.map(t=>t.type.name),id=s.id;
+  const thTitle=thNameByEn(s.name);
+  const formLabel=p.name!==s.name?` (${fname(p.name,s.name)})`:'';
+  const gn=(s.genera.find(g=>g.language.name=='en')||{}).genus||'';
+  const ab=p.abilities.map((a,idx)=>`<span class="abn" data-idx="${idx}" data-en="${cap(a.ability.name)}">${abTh(a.ability.name)}</span>${a.is_hidden?' (ความสามารถซ่อน)':''}`).join(', ');
+  const artSrc=p.sprites?.other?.['official-artwork']?.front_default||`${SP}other/official-artwork/${pid}.png`;
+  const artHome=p.sprites?.other?.home?.front_default||`${SP}${pid}.png`;
+  const artBase=`${SP}other/official-artwork/${id}.png`;
+  const fm=s.varieties.length>1?`<div class="box"><h3>✨ ร่างอื่นๆ และร่างพิเศษ (${s.varieties.length} ร่าง)</h3>${s.varieties.map(v=>{
+    const vid=v.pokemon.url.split('/').filter(Boolean).pop();
+    return `<button class="fm${v.pokemon.name==p.name?' on':''}" data-a="form" data-n="${v.pokemon.name}"><img src="${SP}other/official-artwork/${vid}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${SP}${vid}.png'}else{this.onerror=null;this.src='${artBase}'}" alt=""><span>${fname(v.pokemon.name,s.name)}</span></button>`;
+  }).join('')}</div>`:'';
+
+  $('#dlg').innerHTML=`<div class="top"><img id="art" src="${artSrc}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${artHome}'}else{this.onerror=null;this.src='${artBase}'}" alt=""><p>#${String(id).padStart(4,'0')} · <span id="gn">${gn?'กำลังแปลสายพันธุ์...':'ไม่ระบุสายพันธุ์'}</span></p><h2>${thTitle}${formLabel}</h2><div>${ts.map(chip).join('')}</div></div>
+<div class="acts"><button data-a="save">${saved.includes(id)?'⭐ บันทึกแล้ว':'☆ บันทึก'}</button><button id="btnSay" class="say-btn" data-a="say">🎙️ เสียงพากย์สมุดภาพ</button><button data-a="shiny">✨ สีแตกต่าง</button><button data-a="c0">เทียบตัวที่ 1</button><button data-a="c1">เทียบตัวที่ 2</button><button data-a="close">ปิด</button></div>
+
+${fm}<div id="cf"></div>
+
+<div class="box">
+  <h3><span>📖 เนื้อเรื่องและประวัติเชิงลึกในสมุดภาพ</span><span id="loreBadge" class="ai-badge">สมุดภาพฉบับสมบูรณ์</span></h3>
+  <div id="loreBox">
+    <div class="lore-lead" id="loreLead">กำลังเรียบเรียงคำอธิบายและเนื้อเรื่องเชิงลึกของ ${thTitle}...</div>
+    <div class="lore-card"><h4>🏛️ ตำนานและประวัติความเป็นมา</h4><p id="loreOrigin">กำลังวิเคราะห์ข้อมูล...</p></div>
+    <div class="lore-card"><h4>🌿 พฤติกรรม นิสัย และระบบนิเวศ</h4><p id="loreEco">กำลังวิเคราะห์ข้อมูล...</p></div>
+    <div class="lore-card"><h4>⚡ สรีรวิทยาและกลไกพลังพิเศษ</h4><p id="lorePhys">กำลังวิเคราะห์ข้อมูล...</p></div>
+    <div class="lore-card"><h4>🤝 ความสัมพันธ์กับมนุษย์และเทรนเนอร์</h4><p id="loreHuman">กำลังวิเคราะห์ข้อมูล...</p></div>
+  </div>
+</div>
+
+<div class="box info"><div><small>ส่วนสูง</small>${p.height/10} ม.</div><div><small>น้ำหนัก</small>${p.weight/10} กก.</div><div><small>ความสามารถพิเศษ</small>${ab}</div></div>
+<div class="box"><h3>📊 ค่าพลังพื้นฐาน</h3>${bars(p)}</div>
+<div class="box"><h3>🛡️ ตารางธาตุ: เมื่อโดนโจมตีด้วยธาตุ</h3>${weak(ts)}</div>
+<div class="box"><h3>🧬 สายวิวัฒนาการ</h3><div id="evo" class="p">กำลังโหลดสายวิวัฒนาการ...</div></div>
+<div class="box"><h3><span>⚔️ ท่าโจมตีในแต่ละภาคเกม</span><span id="mvCount" class="ai-badge">0 ท่า</span></h3><div id="mvBox"></div></div>
+<div class="box"><h3>📜 บันทึกสมุดภาพแยกตามภาคเกม</h3><div id="dx"></div></div>
+<div class="box"><h3>💡 ข้อมูลเชิงลึก เกร็ดน่ารู้ และการเพาะพันธุ์</h3><div id="tv" class="p">กำลังโหลดข้อมูลเชิงลึก...</div></div>`;
+
+  evo(s);
+  renderMoves(p);
+  dexAndLore(s,p);
+  trivia(p,s);
+
+  if(p.forms.length>1)Promise.all(p.forms.map(x=>J(x.url))).then(fs=>{
+    fs=fs.filter(x=>x.sprites.front_default);
+    if(pid==p.id&&$('#cf')&&fs.length>1){
+      $('#cf').innerHTML=`<div class="box"><h3>ลวดลายและฟอร์มย่อย (${fs.length} แบบ) แตะเพื่อดูรูป</h3>${fs.map(x=>`<button class="fm" data-s="${x.sprites.front_default}"><img src="${x.sprites.front_default}" alt=""><span>${fname(x.form_name||x.name,s.name)}</span></button>`).join('')}</div>`;
+    }
+  }).catch(()=>{});
+}
+
+// ---------- คลังคำศัพท์ชีววิทยาและภูมิภาคภาษาไทย ----------
+const HB={cave:'ถ้ำลึกและอุโมงค์ใต้ดิน',forest:'ป่าไม้และพุ่มไม้หนาทึบ',grassland:'ทุ่งหญ้าเปิดโล่งและเนินเขา',mountain:'ภูเขาสูงชันและหน้าผาหิน',rare:'สถานที่ลึกลับหายาก','rough-terrain':'พื้นที่ทุรกันดารและทะเลทราย',sea:'ท้องทะเลลึกและมหาสมุทร',urban:'เขตเมือง ชุมชน และสิ่งก่อสร้างของมนุษย์','waters-edge':'ริมแม่น้ำ ทะเลสาบ และชายฝั่ง'};
+const CL={black:'สีดำ',blue:'สีน้ำเงิน',brown:'สีน้ำตาล',gray:'สีเทา',green:'สีเขียว',pink:'สีชมพู',purple:'สีม่วง',red:'สีแดง',white:'สีขาว',yellow:'สีเหลือง'};
+const EG={monster:'มอนสเตอร์',water1:'สัตว์น้ำกลุ่ม 1',water2:'สัตว์น้ำกลุ่ม 2',water3:'สัตว์น้ำกลุ่ม 3',bug:'แมลง',flying:'สัตว์ปีก',field:'สัตว์บก',fairy:'ภูต',plant:'พืช','human-like':'คล้ายมนุษย์',mineral:'แร่ธาตุ',amorphous:'ไร้รูปทรง',ditto:'เมตามอน',dragon:'มังกร','no-eggs':'ไม่สามารถเพาะพันธุ์ได้'};
+const GR={slow:'ช้า (1,250,000 แต้มประสบการณ์ที่เลเวล 100)','medium-slow':'ค่อนข้างช้า (1,059,860 แต้มประสบการณ์ที่เลเวล 100)',medium:'ปานกลาง (1,000,000 แต้มประสบการณ์ที่เลเวล 100)',fast:'เร็ว (800,000 แต้มประสบการณ์ที่เลเวล 100)','slow-then-very-fast':'ไม่แน่นอน (600,000 แต้มประสบการณ์ที่เลเวล 100)','fast-then-very-slow':'ผันผวน (1,640,000 แต้มประสบการณ์ที่เลเวล 100)'};
+const SHAPE_TH={ball:'ทรงกลม (มีเฉพาะส่วนหัว)',squiggle:'ลำตัวยาวคดเคี้ยวคล้ายงู',fish:'ลำตัวมีครีบสำหรับว่ายน้ำ',arms:'มีส่วนหัวและแขนยื่นออก',blob:'ก้อนทรงกลมมีฐานขา',upright:'ยืนสองขาและมีหาง',legs:'มีเฉพาะหัวและขาสองข้าง',quadruped:'เดินสี่ขาบนพื้นดิน',wings:'มีปีกคู่สำหรับบิน',tentacles:'มีหนวดหรือระยางค์หลายเส้น',heads:'ประกอบด้วยหลายส่วนหรือหลายหัว',humanoid:'รูปร่างสองขาคล้ายมนุษย์','bug-wings':'ลำตัวแมลงมีปีกหลายคู่',armor:'ลำตัวมีปล้องเกราะแข็ง'};
+const VER_ORDER=['red','blue','yellow','gold','silver','crystal','ruby','sapphire','emerald','firered','leafgreen','diamond','pearl','platinum','heartgold','soulsilver','black','white','black-2','white-2','x','y','omega-ruby','alpha-sapphire','sun','moon','ultra-sun','ultra-moon','lets-go-pikachu','lets-go-eevee','sword','shield','the-isle-of-armor','the-crown-tundra','brilliant-diamond','shining-pearl','legends-arceus','scarlet','violet'];
+const VER_REGION={red:'คันโต',blue:'คันโต',yellow:'คันโต',gold:'โจโตะ',silver:'โจโตะ',crystal:'โจโตะ',ruby:'โฮเอ็น',sapphire:'โฮเอ็น',emerald:'โฮเอ็น',firered:'คันโต',leafgreen:'คันโต',diamond:'ชินโอ',pearl:'ชินโอ',platinum:'ชินโอ',heartgold:'โจโตะ',soulsilver:'โจโตะ',black:'อิชชู',white:'อิชชู','black-2':'อิชชู','white-2':'อิชชู',x:'คาลอส',y:'คาลอส','omega-ruby':'โฮเอ็น','alpha-sapphire':'โฮเอ็น',sun:'อโลลา',moon:'อโลลา','ultra-sun':'อโลลา','ultra-moon':'อโลลา','lets-go-pikachu':'คันโต','lets-go-eevee':'คันโต',sword:'กาลาร์',shield:'กาลาร์','the-isle-of-armor':'กาลาร์','the-crown-tundra':'กาลาร์','brilliant-diamond':'ชินโอ','shining-pearl':'ชินโอ','legends-arceus':'ฮิซุย',scarlet:'พาลเดีย',violet:'พาลเดีย'};
+const GEN_REGION={i:'คันโต',ii:'โจโตะ',iii:'โฮเอ็น',iv:'ชินโอ',v:'อิชชู',vi:'คาลอส',vii:'อโลลา',viii:'กาลาร์ และ ฮิซุย',ix:'พาลเดีย'};
+
+// สร้างคำอธิบายเนื้อเรื่องภาษาไทยที่ละเอียดจากข้อมูลฐานข้อมูลทันที (ใช้แสดงก่อนและเป็นระบบสำรอง)
+function buildFallbackLore(p,s,thEntries){
+  const thTitle=thNameByEn(s.name);
+  const ts=p.types.map(t=>TY[t.type.name][0]);
+  const typeDesc=ts.length>1?`ธาตุ${ts[0]}และธาตุ${ts[1]}`:`ธาตุ${ts[0]}`;
+  const genCode=(s.generation?.name||'').split('-')[1]||'';
+  const region=GEN_REGION[genCode]||'โลกโปเกมอน';
+  const hab=s.habitat?HB[s.habitat.name]||enToThPhonetic(s.habitat.name):'พื้นที่หลากหลายตามภูมิภาค';
+  const shape=s.shape?SHAPE_TH[s.shape.name]||enToThPhonetic(s.shape.name):'โครงสร้างเฉพาะตัว';
+  const specClass=getSpecialClass(s);
+  const bst=p.stats.reduce((a,b)=>a+b.base_stat,0);
+  const mx=p.stats.reduce((a,b)=>b.base_stat>a.base_stat?b:a);
+  const abNames=p.abilities.map(a=>abTh(a.ability.name)).join(' และ ');
+
+  const summary=thEntries.length
+    ?`${thTitle} เป็น${specClass}${typeDesc}ที่ถูกค้นพบครั้งแรกในภูมิภาค${region} ${thEntries.slice(0,2).join(' ')}`
+    :`${thTitle} เป็น${specClass}${typeDesc}ที่มีเอกลักษณ์โดดเด่นจากภูมิภาค${region} มีความสูงเฉลี่ย ${p.height/10} เมตร และน้ำหนัก ${p.weight/10} กิโลกรัม`;
+
+  const originLore=`ตามบันทึกสมุดภาพจากภูมิภาค${region} ${thTitle} ถูกจัดอยู่ในกลุ่ม${specClass} มีวิวัฒนาการและปรับตัวให้เข้ากับสภาพแวดล้อมมาอย่างยาวนาน ${s.evolves_from_species?`โดยพัฒนาร่างมาจาก ${thNameByEn(s.evolves_from_species.name)} เพื่อยกระดับขีดความสามารถในการดำรงชีวิต`:'เป็นร่างเริ่มต้นของสายพันธุ์ที่มีศักยภาพแฝงอยู่ภายในตัวตั้งแต่กำเนิด'} ${thEntries[2]||''}`;
+
+  const ecologyBehavior=`ในธรรมชาติมักพบ ${thTitle} อาศัยอยู่บริเวณ${hab} มีพฤติกรรมระมัดระวังตัวตามสัญชาตญาณของ${typeDesc} ${s.base_happiness>=70?'โดยทั่วไปมีอุปนิสัยค่อนข้างเป็นมิตรและสามารถปรับตัวเข้ากับสภาพแวดล้อมใหม่ได้ดี':'มักหวงถิ่นอาศัยและจะแสดงพลังเต็มที่เมื่อรู้สึกถึงภัยคุกคาม'} ${thEntries[3]||''}`;
+
+  const physiologyPower=`โครงสร้างทางกายภาพมีลักษณะเด่นคือ${shape} ผสานกับพลังงาน${typeDesc}ที่ไหลเวียนอยู่ทั่วร่างกาย โดยมีจุดเด่นด้าน${SN[mx.stat.name]} (ค่าพลังพื้นฐาน ${mx.base_stat} แต้ม จากพลังรวม ${bst} แต้ม) พร้อมความสามารถพิเศษอย่าง${abNames}ที่ช่วยเสริมศักยภาพในการเอาตัวรอดและการต่อสู้`;
+
+  const humanBond=STARTER_IDS.has(s.id)
+    ?`${thTitle} ได้รับการยกย่องให้เป็นโปเกมอนคู่หูเริ่มต้นที่ศาสตราจารย์ประจำภูมิภาค${region}มอบให้แก่เทรนเนอร์หน้าใหม่ มีความซื่อสัตย์และผูกพันกับผู้ฝึกฝนอย่างลึกซึ้ง`
+    :s.is_legendary||s.is_mythical
+      ?`เนื่องจากเป็น${specClass}ที่หาพบได้ยากยิ่ง ผู้คนในภูมิภาค${region}จึงมักเล่าขานถึง ${thTitle} ในฐานะตัวตนผู้พิทักษ์หรือสัญลักษณ์แห่งปรากฏการณ์ธรรมชาติอันยิ่งใหญ่`
+      :`เทรนเนอร์ในภูมิภาค${region}นิยมฝึกฝน ${thTitle} ร่วมเดินทางและต่อสู้ ด้วยความสามารถด้าน${typeDesc}ที่ช่วยเกื้อหนุนทีมได้อย่างยอดเยี่ยม หากได้รับการดูแลอย่างเข้าใจจะกลายเป็นคู่หูที่ไว้วางใจได้เสมอ`;
+
+  return{summary,originLore,ecologyBehavior,physiologyPower,humanBond};
+}
+
+function applyLoreToDOM(lore){
+  if($('#loreLead'))$('#loreLead').textContent=lore.summary;
+  if($('#loreOrigin'))$('#loreOrigin').textContent=lore.originLore;
+  if($('#loreEco'))$('#loreEco').textContent=lore.ecologyBehavior;
+  if($('#lorePhys'))$('#lorePhys').textContent=lore.physiologyPower;
+  if($('#loreHuman'))$('#loreHuman').textContent=lore.humanBond;
+}
+
+// ---------- โหลดบันทึกสมุดภาพทุกภาค + เรียบเรียงเนื้อเรื่องเชิงลึก ----------
+const LORE_CACHE=ld('pk_lore_v2',{});
+
+async function dexAndLore(s,p){
+  const entries=s.flavor_text_entries.filter(e=>e.language.name=='en').slice().sort((a,b)=>{
+    const ia=VER_ORDER.indexOf(a.version.name),ib=VER_ORDER.indexOf(b.version.name);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  const m=new Map();
+  entries.forEach(e=>{
+    const t=e.flavor_text.replace(/[\n\f\u00ad]/g,' ').replace(/\s+/g,' ').trim();
+    if(!m.has(t))m.set(t,{vers:[],regs:new Set()});
+    m.get(t).vers.push(verTh(e.version.name));
+    if(VER_REGION[e.version.name])m.get(t).regs.add(VER_REGION[e.version.name]);
+  });
+
+  const gn=(s.genera.find(g=>g.language.name=='en')||{}).genus||'';
+  const shapeTxt=s.shape?SHAPE_TH[s.shape.name]||enToThPhonetic(s.shape.name):'ไม่ระบุ';
+  const cryBtns=[];
+  if(p?.cries?.latest)cryBtns.push(`<button data-a="cry" data-u="${p.cries.latest}" style="padding:3px 9px;font-size:.75rem">▶ เสียงร้องปัจจุบัน</button>`);
+  if(p?.cries?.legacy)cryBtns.push(`<button data-a="cry" data-u="${p.cries.legacy}" style="padding:3px 9px;font-size:.75rem">▶ เสียงร้องคลาสสิก</button>`);
+
+  const bioHtml=`<div class="bio-grid">
+    <div class="bio-card"><small>สายพันธุ์ในสมุดภาพ</small><b id="gn2">${gn?'กำลังแปล...':'ไม่ระบุ'}</b></div>
+    <div class="bio-card"><small>ลักษณะทางกายภาพ</small><b>${shapeTxt}</b></div>
+    <div class="bio-card"><small>สัดส่วนร่างกาย</small><b>สูง ${p.height/10} ม. · หนัก ${p.weight/10} กก.</b></div>
+    <div class="bio-card"><small>บันทึกเสียงร้อง</small>${cryBtns.length?cryBtns.join(' '):'<b>ไม่มีไฟล์เสียง</b>'}</div>
+  </div>`;
+
+  const uniqueEntries=[...m];
+  $('#dx').innerHTML=bioHtml+(uniqueEntries.length
+    ?`<div class="subh">📚 บันทึกข้อมูลสมุดภาพแยกตามภาค (${uniqueEntries.length} บันทึก จาก ${entries.length} ภาค)</div>`+uniqueEntries.map(([t,info],idx)=>{
+      const regBadges=[...info.regs].map(r=>`<span class="reg-tag">ภูมิภาค${r}</span>`).join('');
+      return `<div class="de"><small>${regBadges} ${info.vers.join(' · ')}</small><p class="tx" data-idx="${idx}">${t}</p></div>`;
+    }).join('')
+    :'<p class="p">ไม่มีบันทึกสมุดภาพสำหรับโปเกมอนตัวนี้</p>');
+
+  // ตรวจสอบแคชเนื้อเรื่องเชิงลึกในเครื่องก่อน
+  const cacheKey=`${p.name}_${s.id}`;
+  if(LORE_CACHE[cacheKey]){
+    const c=LORE_CACHE[cacheKey];
+    if($('#gn')&&c.genusTh)$('#gn').textContent=c.genusTh;
+    if($('#gn2')&&c.genusTh)$('#gn2').textContent=c.genusTh;
+    applyLoreToDOM(c);
+    if(c.entriesTh&&c.entriesTh.length){
+      document.querySelectorAll('#dx .tx').forEach((el,idx)=>{
+        if(c.entriesTh[idx]){el.textContent=c.entriesTh[idx];el.dataset.th='1'}
+      });
+    }
+    if(c.abilitiesTh&&c.abilitiesTh.length){
+      document.querySelectorAll('.abn').forEach((el,idx)=>{
+        if(c.abilitiesTh[idx]?.nameTh)el.textContent=c.abilitiesTh[idx].nameTh;
+      });
+    }
+    if($('#loreBadge'))$('#loreBadge').textContent='สมุดภาพฉบับสมบูรณ์';
+    return;
+  }
+
+  // แสดงเนื้อเรื่องภาษาไทยเบื้องต้นทันทีระหว่างรอระบบเรียบเรียงเชิงลึก
+  const initialLore=buildFallbackLore(p,s,[]);
+  applyLoreToDOM(initialLore);
+
+  // เรียกใช้ Gemini API (gemini-3-flash-preview) เพื่อเรียบเรียงเนื้อเรื่องเชิงลึกและแปลสมุดภาพทุกภาคเป็นภาษาไทยสละสลวย
+  const thTitle=thNameByEn(s.name);
+  const typesTh=p.types.map(t=>TY[t.type.name][0]).join(' และ ');
+  const key=getKey();
+  const apiUrl=`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
+  const rawList=uniqueEntries.slice(0,12).map(([t,info],i)=>`${i+1}. [${info.vers[0]}] ${t}`).join('\n');
+  const abList=p.abilities.map(a=>cap(a.ability.name)).join(', ');
+
+  const prompt=`คุณคือสารานุกรมสมุดภาพโปเกมอนฉบับภาษาไทยอย่างเป็นทางการ จงเขียนคำอธิบายและเนื้อเรื่องเชิงลึกของโปเกมอน "${thTitle}" (หมายเลข #${s.id}, ธาตุ: ${typesTh}, สายพันธุ์ภาษาอังกฤษ: ${gn}, ความสามารถพิเศษ: ${abList}) โดยอ้างอิงข้อมูลสมุดภาพต้นฉบับต่อไปนี้:
+${rawList||'ไม่มีบันทึกต้นฉบับ'}
+
+คำสั่งสำคัญ:
+1. เขียนเป็นภาษาไทยล้วนที่สละสลวย อ่านสนุก น่าติดตาม เหมือนสารานุกรมสัตว์วิเศษและอนิเมะโปเกมอน ห้ามใส่คำภาษาอังกฤษปนในเนื้อหา
+2. อธิบายแต่ละหัวข้อให้ละเอียด มีความยาวหัวข้อละ 3-4 ประโยค:
+   - genusTh: คำแปลสายพันธุ์ภาษาไทย (เช่น โปเกมอนหนูไฟฟ้า, โปเกมอนเปลวไฟ)
+   - summary: บทสรุปเอกลักษณ์และภาพรวมของโปเกมอนสายพันธุ์นี้อย่างละเอียด
+   - originLore: ตำนานความเชื่อ เรื่องเล่าพื้นบ้าน หรือที่มาของการถือกำเนิดสายพันธุ์
+   - ecologyBehavior: นิสัยใจคอ พฤติกรรมการหาอาหาร การดำรงชีวิต และการปรับตัวในระบบนิเวศ
+   - physiologyPower: โครงสร้างร่างกาย อวัยวะพิเศษ และกลไกการสร้างพลังธาตุ
+   - humanBond: ความสัมพันธ์กับมนุษย์ บทบาทในประวัติศาสตร์ และคำแนะนำสำหรับเทรนเนอร์
+   - abilitiesTh: รายชื่อความสามารถพิเศษ (${abList}) แปลเป็นชื่อไทยและคำอธิบายสั้นๆ ตามลำดับ
+   - entriesTh: คำแปลภาษาไทยที่สละสลวยและถูกต้องของบันทึกสมุดภาพทั้ง ${Math.min(uniqueEntries.length,12)} ข้อตามลำดับ`;
+
+  try{
+    const res=await fetchWithBackoff(apiUrl,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt}]}],
+        generationConfig:{
+          responseMimeType:'application/json',
+          responseSchema:{
+            type:'OBJECT',
+            properties:{
+              genusTh:{type:'STRING'},
+              summary:{type:'STRING'},
+              originLore:{type:'STRING'},
+              ecologyBehavior:{type:'STRING'},
+              physiologyPower:{type:'STRING'},
+              humanBond:{type:'STRING'},
+              abilitiesTh:{
+                type:'ARRAY',
+                items:{
+                  type:'OBJECT',
+                  properties:{nameTh:{type:'STRING'},descTh:{type:'STRING'}},
+                  required:['nameTh','descTh']
+                }
+              },
+              entriesTh:{type:'ARRAY',items:{type:'STRING'}}
+            },
+            required:['genusTh','summary','originLore','ecologyBehavior','physiologyPower','humanBond','abilitiesTh','entriesTh']
+          }
+        }
+      })
+    });
+
+    if(res&&res.ok){
+      const data=await res.json();
+      const rawJson=data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(rawJson){
+        const parsed=JSON.parse(rawJson);
+        LORE_CACHE[cacheKey]=parsed;
+        const keys=Object.keys(LORE_CACHE);
+        if(keys.length>120)keys.slice(0,25).forEach(k=>delete LORE_CACHE[k]);
+        sv('pk_lore_v2',LORE_CACHE);
+
+        if(pid==p.id){
+          if($('#gn')&&parsed.genusTh)$('#gn').textContent=parsed.genusTh;
+          if($('#gn2')&&parsed.genusTh)$('#gn2').textContent=parsed.genusTh;
+          applyLoreToDOM(parsed);
+          if($('#loreBadge'))$('#loreBadge').textContent='เรียบเรียงเชิงลึกแล้ว';
+          if(parsed.entriesTh&&parsed.entriesTh.length){
+            document.querySelectorAll('#dx .tx').forEach((el,idx)=>{
+              if(parsed.entriesTh[idx]){el.textContent=parsed.entriesTh[idx];el.dataset.th='1'}
+            });
+          }
+          if(parsed.abilitiesTh&&parsed.abilitiesTh.length){
+            document.querySelectorAll('.abn').forEach((el,idx)=>{
+              if(parsed.abilitiesTh[idx]?.nameTh)el.textContent=parsed.abilitiesTh[idx].nameTh;
+            });
+            document.querySelectorAll('#abl .de').forEach((el,idx)=>{
+              if(parsed.abilitiesTh[idx]){
+                const tEl=el.querySelector('.ab-title');
+                const pEl=el.querySelector('.tx');
+                if(tEl)tEl.textContent=parsed.abilitiesTh[idx].nameTh;
+                if(pEl){pEl.textContent=parsed.abilitiesTh[idx].descTh;pEl.dataset.th='1'}
+              }
+            });
+          }
+        }
+        // แปลรายการที่เกิน 12 ข้อ (ถ้ามี) ด้วยตัวแปลสำรอง
+        if(uniqueEntries.length>12)trAll('#dx .tx');
+        return;
+      }
+    }
+  }catch(e){}
+
+  // ระบบสำรองอัตโนมัติ: แปลสายพันธุ์และบันทึกสมุดภาพทีละรายการ แล้วนำมาประกอบเป็นเนื้อเรื่องละเอียด
+  if(gn)tr(gn).then(x=>{
+    if(pid==p.id){
+      if($('#gn'))$('#gn').textContent=x;
+      if($('#gn2'))$('#gn2').textContent=x;
+    }
+  });
+  if(uniqueEntries.length){
+    await trAll('#dx .tx');
+    if(pid==p.id){
+      const translatedList=[...document.querySelectorAll('#dx .tx')].map(el=>el.textContent);
+      applyLoreToDOM(buildFallbackLore(p,s,translatedList));
+    }
+  }
+}
+
+const STARTER_IDS=new Set([1,4,7,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912]);
+const FOSSIL_IDS=new Set([138,139,140,141,142,345,346,347,348,408,409,410,411,564,565,566,567,696,697,698,699,880,881,882,883]);
+const ULTRA_BEAST_IDS=new Set([793,794,795,796,797,798,799,803,804,805,806]);
+const PARADOX_IDS=new Set([984,985,986,987,988,989,990,991,992,993,994,995,1005,1006,1009,1010,1020,1021,1022,1023]);
+const PSEUDO_IDS=new Set([147,148,149,246,247,248,371,372,373,374,375,376,443,444,445,633,634,635,704,705,706,782,783,784,885,886,887,996,997,998]);
+
+function getSpecialClass(s){
+  if(s.is_mythical)return'โปเกมอนมายา';
+  if(s.is_legendary)return'โปเกมอนในตำนาน';
+  if(PARADOX_IDS.has(s.id))return'โปเกมอนพาราด็อกซ์';
+  if(ULTRA_BEAST_IDS.has(s.id))return'อัลตราบีสต์';
+  if(PSEUDO_IDS.has(s.id))return'โปเกมอนกึ่งตำนาน';
+  if(STARTER_IDS.has(s.id))return'โปเกมอนเริ่มต้น';
+  if(FOSSIL_IDS.has(s.id))return'โปเกมอนฟอสซิลโบราณ';
+  if(s.is_baby)return'โปเกมอนทารก';
+  return'โปเกมอนทั่วไป';
+}
+
+function getBattleRole(p){
+  const st={};p.stats.forEach(x=>st[x.stat.name]=x.base_stat);
+  const atk=st.attack||0,spa=st['special-attack']||0,def=st.defense||0,spd=st['special-defense']||0,spe=st.speed||0,hp=st.hp||0;
+  if(spe>=100&&(atk>=100||spa>=100))return atk>spa?'สายโจมตีกายภาพความเร็วสูง':'สายโจมตีพิเศษความเร็วสูง';
+  if(hp+def>=200&&def>spd+15)return'สายแทงก์ป้องกันกายภาพ';
+  if(hp+spd>=200&&spd>def+15)return'สายแทงก์ป้องกันพิเศษ';
+  if(hp+def+spd>=290)return'สายป้องกันรอบด้านสุดแกร่ง';
+  if(atk>=spa+25)return'สายโจมตีกายภาพหลัก';
+  if(spa>=atk+25)return'สายโจมตีพิเศษหลัก';
+  return'สายสมดุลรอบด้าน';
+}
+
+async function trivia(p,s){
+  const row=(k,v)=>(v!==''&&v!=null)?`<div class="kv"><em>${k}</em><span>${v}</span></div>`:'';
+  const nn=l=>(s.names.find(x=>x.language.name==l)||{}).name;
+  const mx=p.stats.reduce((a,b)=>b.base_stat>a.base_stat?b:a);
+  const mn=p.stats.reduce((a,b)=>b.base_stat<a.base_stat?b:a);
+  const bst=p.stats.reduce((a,b)=>a+b.base_stat,0);
+  const bstRank=bst>=670?'ระดับเทพเจ้าและตำนานสูงสุด':bst>=600?'ระดับกึ่งตำนานและพลังสูงมาก':bst>=500?'ระดับแข็งแกร่งกว่ามาตรฐาน':bst>=400?'ระดับปานกลาง':'ระดับร่างเริ่มต้น';
+
+  const genCode=(s.generation?.name||'').split('-')[1]||'';
+  const genReg=GEN_REGION[genCode]?` · ภูมิภาค${GEN_REGION[genCode]}`:'';
+
+  const evList=p.stats.filter(x=>x.effort>0).map(x=>`${SN[x.stat.name]} +${x.effort}`);
+
+  const learnCounts={level:0,machine:0,egg:0,tutor:0};
+  p.moves.forEach(m=>{
+    const methods=new Set(m.version_group_details.map(d=>d.move_learn_method.name));
+    if(methods.has('level-up'))learnCounts.level++;
+    if(methods.has('machine'))learnCounts.machine++;
+    if(methods.has('egg'))learnCounts.egg++;
+    if(methods.has('tutor'))learnCounts.tutor++;
+  });
+
+  const cr=s.capture_rate||0;
+  const estBallPct=Math.min(100,Math.max(0.4,((cr/(3*255))**0.75)*100)).toFixed(1);
+  const catchDiff=cr>=200?'จับง่ายมาก':cr>=120?'จับได้ไม่ยาก':cr>=60?'ระดับปานกลาง':cr>=25?'จับค่อนข้างยาก':'จับยากมาก ควรทำให้ติดสถานะหรือลดพลังชีวิตก่อน';
+
+  const happyNote=s.base_happiness>=100?' (เป็นมิตรกับเทรนเนอร์สูงมาก)':s.base_happiness>=70?' (เป็นมิตรตามมาตรฐาน)':s.base_happiness>=35?' (ค่อนข้างระวังตัว)':' (ดุร้ายหรือระแวงมนุษย์สูง)';
+
+  const heldTxt=p.held_items.length
+    ?p.held_items.map(i=>{
+      const r=(i.version_details[0]||{}).rarity;
+      return `${itemTh(i.item.name)}${r?` (โอกาส ${r}%)`:''}`;
+    }).join(', ')
+    :'ไม่มีไอเทมติดตัวตามธรรมชาติ';
+
+  const sec1=[
+    row('เจเนอเรชันต้นกำเนิด',genCode?`รุ่นที่ ${genCode.toUpperCase()}${genReg}`:'ไม่ระบุ'),
+    row('การจัดหมวดหมู่พิเศษ',getSpecialClass(s)),
+    row('สายวิวัฒนาการ',s.evolves_from_species?`พัฒนามาจาก ${thNameByEn(s.evolves_from_species.name)}`:'ร่างเริ่มต้น (ไม่ได้พัฒนามาจากร่างอื่น)'),
+    row('ถิ่นที่อยู่อาศัยตามธรรมชาติ',s.habitat?HB[s.habitat.name]||enToThPhonetic(s.habitat.name):'ไม่ระบุ / หลากหลายพื้นที่'),
+    row('สีประจำตัวในสมุดภาพ',s.color?CL[s.color.name]||enToThPhonetic(s.color.name):'ไม่ระบุ'),
+    row('ความแตกต่างระหว่างเพศ',s.has_gender_differences?'ตัวผู้และตัวเมียมีรูปลักษณ์ต่างกัน':'รูปลักษณ์เหมือนกันทั้งสองเพศ'),
+    row('ความสามารถในการเปลี่ยนฟอร์ม',s.forms_switchable?'สามารถเปลี่ยนฟอร์มได้':'ฟอร์มคงที่')
+  ].join('');
+
+  const sec2=[
+    row('บทบาทการต่อสู้ที่แนะนำ',getBattleRole(p)),
+    row('ค่าพลังรวม',`${bst} แต้ม (${bstRank})`),
+    row('จุดเด่น / จุดด้อยค่าพลัง',`สูงสุด: ${SN[mx.stat.name]} (${mx.base_stat}) · ต่ำสุด: ${SN[mn.stat.name]} (${mn.base_stat})`),
+    row('ค่าความพยายามที่ได้รับเมื่อชนะ',evList.length?evList.join(', '):'ไม่มี'),
+    row('จำนวนท่าที่เรียนได้ทั้งหมด',`${p.moves.length} ท่า (อัปเลเวล ${learnCounts.level} · แผ่นบันทึกท่า ${learnCounts.machine} · ท่าไข่ ${learnCounts.egg} · ผู้สอนท่า ${learnCounts.tutor})`),
+    row('ไอเทมที่อาจถือติดตัวในป่า',heldTxt),
+    `<div class="kv"><em>แหล่งที่พบในธรรมชาติ</em><span id="enc">กำลังค้นหาพิกัดในเกม...</span></div>`
+  ].join('');
+
+  const sec3=[
+    row('อัตราการจับสำเร็จ',`${cr} / 255 (${catchDiff})`),
+    row('โอกาสจับด้วยมอนสเตอร์บอล (พลังชีวิตเต็ม)',`ประมาณ ${estBallPct}%`),
+    row('กลุ่มไข่',s.egg_groups.map(g=>EG[g.name]||enToThPhonetic(g.name)).join(', ')),
+    row('อัตราส่วนเพศ',s.gender_rate<0?'ไม่มีเพศ':`ตัวผู้ ${100-s.gender_rate*12.5}% · ตัวเมีย ${s.gender_rate*12.5}%`),
+    row('ระยะเวลาฟักไข่',`${s.hatch_counter+1} รอบไข่ (ประมาณ ${(s.hatch_counter+1)*257} ก้าว)`),
+    row('ค่าความสนิทเริ่มต้น',`${s.base_happiness} / 255${happyNote}`),
+    row('อัตราการเติบโตเลเวล',s.growth_rate?GR[s.growth_rate.name]||enToThPhonetic(s.growth_rate.name):'ไม่ระบุ'),
+    row('ค่าประสบการณ์พื้นฐานเมื่อชนะ',p.base_experience!=null?`${p.base_experience} แต้ม`:'ไม่ระบุ'),
+    row('โอกาสพบสีแตกต่าง','ประมาณ 1 ใน 4,096 (หรือสูงขึ้นเมื่อใช้อุปกรณ์เสริม)')
+  ].join('');
+
+  const sec4=[
+    row('ภาษาญี่ปุ่น',[nn('ja'),nn('roomaji')].filter(Boolean).join(' · ')),
+    row('ภาษาอังกฤษ',cap(s.name)),
+    row('ภาษาเกาหลี',nn('ko')),
+    row('ภาษาจีน (ตัวย่อ / ตัวเต็ม)',[nn('zh-Hans'),nn('zh-Hant')].filter(Boolean).join(' / ')),
+    row('ภาษายุโรป (ฝรั่งเศส / เยอรมัน / สเปน)',[nn('fr'),nn('de'),nn('es')].filter(Boolean).join(' / '))
+  ].join('');
+
+  if(pid!=p.id||!$('#tv'))return;
+  $('#tv').className='';
+  $('#tv').innerHTML=`
+    <div class="subh">🧬 ข้อมูลสายพันธุ์และสถานะพิเศษ</div>${sec1}
+    <div class="subh">⚔️ ข้อมูลเชิงลึกสำหรับการต่อสู้และการฝึกฝน</div>${sec2}
+    <div class="subh">🥚 การเพาะพันธุ์ อัตราการจับ และการเติบโต</div>${sec3}
+    <div class="subh">🌏 ชื่อเรียกในภาษาต่างๆ ทั่วโลก</div>${sec4}
+    <div id="abl"></div>`;
+
+  // โหลดแหล่งที่พบในธรรมชาติ
+  if(p.location_area_encounters){
+    J(p.location_area_encounters).then(locs=>{
+      if(pid!=p.id||!$('#enc'))return;
+      if(!locs||!locs.length){
+        $('#enc').textContent='ไม่พบตามธรรมชาติ (ได้จากการวิวัฒนาการ แลกเปลี่ยน หรืออีเวนต์พิเศษ)';
+        return;
+      }
+      const areas=[...new Set(locs.map(l=>l.location_area.name.replace(/-area$/,'').replace(/-/g,' ')))].slice(0,5);
+      const vers=[...new Set(locs.flatMap(l=>l.version_details.map(v=>verTh(v.version.name))))].slice(0,4);
+      $('#enc').textContent=`พบใน ${locs.length} พื้นที่ เช่น ${areas.map(enToThPhonetic).join(', ')} (${vers.join(', ')})`;
+    }).catch(()=>{if(pid==p.id&&$('#enc'))$('#enc').textContent='ไม่สามารถดึงข้อมูลพิกัดได้'});
+  }
+
+  try{
+    const ab=await Promise.all(p.abilities.map(a=>J(a.ability.url)));
+    if(pid!=p.id||!$('#abl'))return;
+    $('#abl').innerHTML='<div class="subh">✨ รายละเอียดความสามารถพิเศษ</div>'+ab.map((a,k)=>{
+      const e=a.effect_entries.find(x=>x.language.name=='en');
+      const isHid=p.abilities[k].is_hidden;
+      const badge=isHid?'<span class="ab-tag hid">ความสามารถซ่อน</span>':'<span class="ab-tag">ความสามารถปกติ</span>';
+      return `<div class="de"><small><b class="ab-title" data-en="${cap(a.name)}">${abTh(a.name)}</b> ${badge}</small><p class="tx">${e?e.short_effect:'ไม่มีคำอธิบาย'}</p></div>`;
+    }).join('');
+    document.querySelectorAll('.ab-title').forEach(el=>{
+      tr(el.dataset.en).then(x=>{if(pid==p.id&&x&&x!==el.dataset.en)el.textContent=x});
+    });
+    trAll('#abl .tx');
+  }catch(e){}
+}
+
+// ร่างวิวัฒนาการเฉพาะภูมิภาค
+const REGIONAL_EVO_TAG={
+  perrserker:'ร่างกาลาร์',obstagoon:'ร่างกาลาร์',sirfetchd:'ร่างกาลาร์',cursola:'ร่างกาลาร์',
+  'mr-rime':'ร่างกาลาร์',runerigus:'ร่างกาลาร์',clodsire:'ร่างพาลเดีย',
+  sneasler:'ร่างฮิซุย',overqwil:'ร่างฮิซุย',basculegion:'ร่างฮิซุย',
+  kleavor:'ร่างฮิซุย',ursaluna:'ร่างฮิซุย',wyrdeer:'ร่างฮิซุย'
+};
+
+function formatSingleEvoDetail(d){
+  if(!d)return'';
+  const r=[];
+  const trig=d.trigger?.name||'';
+  if(d.min_level)r.push('เลเวล '+d.min_level);
+  if(d.item)r.push('ใช้'+itemTh(d.item.name));
+  if(d.held_item)r.push('ถือ'+itemTh(d.held_item.name));
+  if(trig=='trade'){
+    r.push(d.trade_species?`แลกเปลี่ยนกับ ${thNameByEn(d.trade_species.name)}`:'แลกเปลี่ยน');
+  }else if(trig=='shed'){
+    r.push('มีที่ว่างในทีม + มอนสเตอร์บอล');
+  }else if(trig=='spin'){
+    r.push('ถือขนมหวานแล้วหมุนตัว');
+  }else if(trig=='tower-of-darkness'){
+    r.push('ฝึกที่หอคอยแห่งความมืด');
+  }else if(trig=='tower-of-waters'){
+    r.push('ฝึกที่หอคอยแห่งสายน้ำ');
+  }else if(trig=='three-critical-hits'){
+    r.push('ติดคริติคอล 3 ครั้งใน 1 ศึก');
+  }else if(trig=='take-damage'){
+    r.push('รับดาเมจสะสมแล้วลอดซุ้มหิน');
+  }else if(trig=='recoil-damage'){
+    r.push('รับดาเมจสะท้อนกลับสะสม');
+  }else if(trig=='agile-style-move'){
+    r.push('ใช้ท่าสไตล์ว่องไวครบกำหนด');
+  }else if(trig=='strong-style-move'){
+    r.push('ใช้ท่าสไตล์ทรงพลังครบกำหนด');
+  }else if(trig=='use-move'){
+    r.push('ใช้ท่าเฉพาะครบตามกำหนด');
+  }
+  if(d.min_happiness)r.push('ค่าความสนิทสูง');
+  if(d.min_affection)r.push('ค่าความรักสูง');
+  if(d.min_beauty)r.push('ค่าความสวยงามสูง');
+  if(d.known_move)r.push('เรียนรู้ท่า '+moveTh(d.known_move.name));
+  if(d.known_move_type&&TY[d.known_move_type.name])r.push('มีท่าธาตุ'+TY[d.known_move_type.name][0]);
+  if(d.party_species)r.push(`มี${thNameByEn(d.party_species.name)}ในทีม`);
+  if(d.party_type&&TY[d.party_type.name])r.push('มีธาตุ'+TY[d.party_type.name][0]+'ในทีม');
+  if(d.relative_physical_stats===1)r.push('โจมตี > ป้องกัน');
+  else if(d.relative_physical_stats===-1)r.push('โจมตี < ป้องกัน');
+  else if(d.relative_physical_stats===0)r.push('โจมตี = ป้องกัน');
+  if(d.gender===1)r.push('เพศเมีย');
+  else if(d.gender===2)r.push('เพศผู้');
+  if(d.time_of_day)r.push(d.time_of_day=='day'?'กลางวัน':d.time_of_day=='night'?'กลางคืน':'พลบค่ำ');
+  if(d.needs_overworld_rain)r.push('ขณะฝนตก');
+  if(d.turn_upside_down)r.push('คว่ำเครื่องเล่น');
+  return r.join(' + ');
+}
+
+function formatEvoDetails(details,spName){
+  const regTag=REGIONAL_EVO_TAG[spName]?` (${REGIONAL_EVO_TAG[spName]})`:'';
+  if(!details||!details.length)return regTag.trim();
+  // เลือกเงื่อนไขที่ชัดเจนที่สุด (เช่น ใช้ไอเทม หรือ อัปเลเวล) จากรายการเงื่อนไขทั้งหมด
+  const texts=details.map(formatSingleEvoDetail).filter(Boolean);
+  const best=texts.find(t=>/^ใช้|^เลเวล|^แลกเปลี่ยน|^ค่าความสนิท|^เรียนรู้ท่า/.test(t))||texts[0]||'เงื่อนไขพิเศษ';
+  return best+regTag;
+}
+
+async function evo(s){
+  const el=()=>$('#evo');
+  if(!s.evolution_chain?.url){
+    if(el())el().textContent='โปเกมอนตัวนี้ไม่มีการวิวัฒนาการ';
+    return;
+  }
+  try{
+    let c;
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        c=await J(s.evolution_chain.url);
+        break;
+      }catch(err){
+        if(attempt===1)throw err;
+        await new Promise(r=>setTimeout(r,500));
+      }
+    }
+    if(cur!=s.id||!el())return;
+    if(!c?.chain?.evolves_to?.length){
+      el().textContent='โปเกมอนตัวนี้ไม่มีการวิวัฒนาการ';
+      return;
+    }
+
+    const sid=n=>+n.species.url.split('/').filter(Boolean).pop();
+    const cardHtml=(n,isRoot)=>{
+      const i=sid(n);
+      const spName=n.species.name;
+      const cond=isRoot?'ร่างเริ่มต้น':formatEvoDetails(n.evolution_details,spName);
+      const isCur=i===s.id;
+      return `<button class="c${isCur?' ev-cur':''}" data-e="${i}"><img src="${SP}other/official-artwork/${i}.png" onerror="this.onerror=null;this.src='${SP}${i}.png'" alt=""><small>${cond}</small><span>${thNameByEn(spName)}</span></button>`;
+    };
+
+    // แสดงสายวิวัฒนาการแบบต้นไม้แตกแขนงจริง รองรับทั้งวิวัฒนาการหลายขั้นและแตกสายหลายร่างพร้อมกัน
+    const renderNode=(node,isRoot)=>{
+      const kids=node.evolves_to||[];
+      if(!kids.length)return cardHtml(node,isRoot);
+      const allLeaves=kids.every(k=>!(k.evolves_to&&k.evolves_to.length));
+      const useGrid=allLeaves&&kids.length>=4;
+      const childrenHtml=useGrid
+        ?`<div class="ev-grid">${kids.map(k=>cardHtml(k,false)).join('')}</div>`
+        :`<div class="evc">${kids.map(k=>renderNode(k,false)).join('')}</div>`;
+      return `<div class="ev-branch">${cardHtml(node,isRoot)}<b class="ev-arrow">➜</b>${childrenHtml}</div>`;
+    };
+
+    el().className='evw';
+    el().innerHTML=renderNode(c.chain,true);
+  }catch(e){
+    // ระบบสำรองกรณีโหลดสายวิวัฒนาการไม่สำเร็จ: แสดงร่างก่อนหน้าหากมี
+    if(cur!=s.id||!el())return;
+    if(s.evolves_from_species){
+      const prevId=+s.evolves_from_species.url.split('/').filter(Boolean).pop();
+      el().className='evw';
+      el().innerHTML=`<div class="ev-branch"><button class="c" data-e="${prevId}"><img src="${SP}other/official-artwork/${prevId}.png" onerror="this.onerror=null;this.src='${SP}${prevId}.png'" alt=""><small>ร่างก่อนหน้า</small><span>${thNameByEn(s.evolves_from_species.name)}</span></button><b class="ev-arrow">➜</b><button class="c ev-cur" data-e="${s.id}"><img src="${SP}other/official-artwork/${s.id}.png" onerror="this.onerror=null;this.src='${SP}${s.id}.png'" alt=""><small>ร่างปัจจุบัน</small><span>${thNameByEn(s.name)}</span></button></div>`;
+    }else{
+      el().innerHTML='โหลดสายวิวัฒนาการไม่สำเร็จ <button type="button" data-a="reEvo" style="padding:4px 10px;min-height:32px;font-size:.78rem;margin-left:6px">🔄 ลองใหม่</button>';
+    }
+  }
+}
+
+// ---------- แสดงท่าโจมตีแยกตามภาคเกมและวิธีเรียนรู้ ----------
+function renderMoves(p){
+  const box=$('#mvBox');
+  if(!box)return;
+  if(!p.moves||!p.moves.length){
+    box.innerHTML='<p class="p">ไม่พบข้อมูลท่าโจมตีสำหรับโปเกมอนตัวนี้</p>';
+    return;
+  }
+
+  // จัดกลุ่มท่าโจมตีตามภาคเกม (version_group)
+  const byVer=new Map();
+  p.moves.forEach(m=>{
+    const mName=m.move.name;
+    const mUrl=m.move.url;
+    m.version_group_details.forEach(d=>{
+      const vg=d.version_group.name;
+      if(!byVer.has(vg))byVer.set(vg,[]);
+      byVer.get(vg).push({
+        name:mName,
+        url:mUrl,
+        method:d.move_learn_method.name,
+        level:d.level_learned_at||0
+      });
+    });
+  });
+
+  const versions=[...byVer.keys()].sort((a,b)=>{
+    const ia=VER_GROUP_ORDER.indexOf(a),ib=VER_GROUP_ORDER.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+
+  if(!versions.length){
+    box.innerHTML='<p class="p">ไม่พบข้อมูลท่าโจมตีแยกตามภาคเกม</p>';
+    return;
+  }
+
+  let curVer=versions[0];
+  let curMethod='all';
+
+  box.innerHTML=`
+    <select id="mvVer" class="mv-sel" aria-label="เลือกภาคเกม">${versions.map(v=>`<option value="${v}">${verGroupTh(v)}</option>`).join('')}</select>
+    <div id="mvTabs" class="mv-tabs"></div>
+    <div id="mvDetail" class="mv-detail" hidden></div>
+    <div id="mvList" class="mv-grid"></div>
+  `;
+
+  const updateList=()=>{
+    const allItems=byVer.get(curVer)||[];
+    const counts={all:allItems.length,'level-up':0,machine:0,egg:0,tutor:0};
+    allItems.forEach(x=>{if(counts[x.method]!=null)counts[x.method]++});
+
+    const tabDefs=[
+      ['all',`ทั้งหมด (${counts.all})`],
+      ['level-up',`อัปเลเวล (${counts['level-up']})`],
+      ['machine',`แผ่นบันทึกท่า (${counts.machine})`],
+      ['egg',`ท่าไข่ (${counts.egg})`],
+      ['tutor',`ผู้สอนท่า (${counts.tutor})`]
+    ].filter(([k])=>k==='all'||counts[k]>0);
+
+    if(curMethod!=='all'&&!counts[curMethod])curMethod='all';
+    $('#mvTabs').innerHTML=tabDefs.map(([k,lbl])=>`<button type="button" class="mv-tab${curMethod===k?' on':''}" data-m="${k}">${lbl}</button>`).join('');
+
+    let filtered=curMethod==='all'?allItems.slice():allItems.filter(x=>x.method===curMethod);
+    // เรียงตามเลเวลหากเป็นท่าอัปเลเวล มิฉะนั้นเรียงตามชื่อภาษาไทย
+    filtered.sort((a,b)=>{
+      if(a.method==='level-up'&&b.method==='level-up')return a.level-b.level||moveTh(a.name).localeCompare(moveTh(b.name),'th');
+      if(a.method==='level-up')return -1;
+      if(b.method==='level-up')return 1;
+      return moveTh(a.name).localeCompare(moveTh(b.name),'th');
+    });
+
+    if($('#mvCount'))$('#mvCount').textContent=`${filtered.length} ท่า`;
+    $('#mvList').innerHTML=filtered.map(item=>{
+      const badge=item.method==='level-up'
+        ?(item.level>0?`เลเวล ${item.level}`:'เริ่มต้น')
+        :(LEARN_METHOD_TH[item.method]||enToThPhonetic(item.method));
+      return `<button type="button" class="mv-item" data-mv="${item.name}" data-url="${item.url}"><span>${moveTh(item.name)}</span><em class="mv-lv" style="font-style:normal">${badge}</em></button>`;
+    }).join('');
+  };
+
+  $('#mvVer').onchange=e=>{
+    curVer=e.target.value;
+    $('#mvDetail').hidden=true;
+    updateList();
+  };
+  $('#mvTabs').onclick=e=>{
+    const b=e.target.closest('.mv-tab');
+    if(!b)return;
+    curMethod=b.dataset.m;
+    updateList();
+  };
+  $('#mvList').onclick=e=>{
+    const item=e.target.closest('.mv-item');
+    if(!item)return;
+    document.querySelectorAll('.mv-item').forEach(el=>el.classList.toggle('on',el===item));
+    showMoveDetail(item.dataset.mv,item.dataset.url);
+  };
+
+  updateList();
+}
+
+async function showMoveDetail(mName,mUrl){
+  const box=$('#mvDetail');
+  if(!box)return;
+  box.hidden=false;
+  box.innerHTML=`<span style="color:var(--mut)">กำลังโหลดรายละเอียดท่า ${moveTh(mName)}...</span>`;
+  try{
+    const m=await J(mUrl);
+    if(!$('#mvDetail'))return;
+    const tChip=m.type?.name&&TY[m.type.name]?chip(m.type.name):'';
+    const cls=DMG_CLASS_TH[m.damage_class?.name]||'ไม่ระบุ';
+    const pwr=m.power!=null?m.power:'-';
+    const acc=m.accuracy!=null?m.accuracy+'%':'-';
+    const pp=m.pp!=null?m.pp:'-';
+    const rawDesc=((m.flavor_text_entries||[]).filter(e=>e.language.name==='en').pop()||{}).flavor_text
+      ||((m.effect_entries||[]).find(e=>e.language.name==='en')||{}).short_effect||'';
+    const cleanDesc=rawDesc.replace(/[\n\f\u00ad]/g,' ').replace(/\$effect_chance/g,m.effect_chance||'').trim();
+
+    box.innerHTML=`
+      <div class="mv-dhead"><b>⚡ ${moveTh(mName)}</b><div>${tChip} <span class="ab-tag">${cls}</span></div></div>
+      <div class="mv-dstats"><span>ความรุนแรง: <b>${pwr}</b></span><span>ความแม่นยำ: <b>${acc}</b></span><span>จำนวนใช้: <b>${pp} ครั้ง</b></span></div>
+      <p id="mvDescTxt" style="color:#e2e8f0;line-height:1.55">${cleanDesc?'กำลังแปลคำอธิบายท่า...':'ไม่มีคำอธิบายเพิ่มเติม'}</p>
+    `;
+    if(cleanDesc){
+      const thDesc=await tr(cleanDesc);
+      if($('#mvDescTxt'))$('#mvDescTxt').textContent=thDesc;
+    }
+  }catch(e){
+    if($('#mvDetail'))$('#mvDetail').innerHTML='<span style="color:var(--mut)">ไม่สามารถโหลดรายละเอียดท่าโจมตีนี้ได้</span>';
+  }
+}
+
+$('#dlg').addEventListener('close',()=>{stopVoice();cur=0;document.body.style.overflow='';document.documentElement.style.overflow=''});
+$('#dlg').addEventListener('click',e=>{
+  const d=e.currentTarget;
+  if(e.target==d)return d.close();
+  const sp=e.target.closest('[data-s]');if(sp){$('#art').src=sp.dataset.s;return}
+  const ev=e.target.closest('[data-e]');if(ev)return show(+ev.dataset.e);
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a;
+  if(a=='close')d.close();
+  else if(a=='retry'){delete mem[`${A}/pokemon/${cur}`];delete mem[`${A}/pokemon-species/${cur}`];show(cur)}
+  else if(a=='reEvo'){if(S){delete mem[S.evolution_chain?.url];$('#evo').textContent='กำลังโหลดสายวิวัฒนาการ...';evo(S)}}
+  else if(a=='save'){
+    const k=saved.indexOf(cur);
+    k<0?saved.push(cur):saved.splice(k,1);
+    sv('pk_saved',saved);cnt();
+    e.target.textContent=k<0?'⭐ บันทึกแล้ว':'☆ บันทึก';
+    toast(k<0?'บันทึกในรายการโปรดแล้ว':'นำออกจากรายการโปรดแล้ว');
+  }
+  else if(a=='form'){J(`${A}/pokemon/${el.dataset.n}`).then(p=>{shiny=false;draw(p,S)}).catch(()=>toast('โหลดร่างนี้ไม่สำเร็จ'))}
+  else if(a=='shiny'){shiny=!shiny;$('#art').src=`${SP}other/official-artwork/${shiny?'shiny/':''}${pid}.png`}
+  else if(a=='cry'){new Audio(el.dataset.u).play().catch(()=>toast('ไม่สามารถเล่นเสียงร้องได้'))}
+  else if(a=='say'){if(P&&S)playNaturalNarration(P,S)}
+  else if(a[0]=='c'){
+    $('#c'+a[1]).value=`${nm(cur)} (${cur})`;
+    d.close();tab('cmp');
+    if($('#c0').value&&$('#c1').value)runCmp();
+  }
+});
+
+// ---------- เปรียบเทียบค่าพลัง ชนะธาตุ-แพ้ธาตุ และท่าโจมตี ----------
+function find(v){
+  v=v.trim().toLowerCase();
+  if(!v)return 0;
+  const m=v.match(/\((\d+)\)/);
+  if(m)return +m[1]>=1&&+m[1]<=MAX?+m[1]:0;
+  if(/^\d+$/.test(v))return +v>=1&&+v<=MAX?+v:0;
+  const idxEn=N.indexOf(v);
+  if(idxEn>=0)return idxEn+1;
+  const idxTh=N.findIndex(n=>thNameByEn(n).toLowerCase()===v);
+  if(idxTh>=0)return idxTh+1;
+  const idxPart=N.findIndex(n=>thNameByEn(n).toLowerCase().includes(v)||n.includes(v));
+  return idxPart>=0?idxPart+1:0;
+}
+
+// คำนวณตัวคูณความเสียหายเมื่อธาตุ atkT โจมตีใส่ฝ่ายป้องกัน defTypes
+function typeMult(atkT,defTypes){
+  const c=CH[atkT];
+  if(!c)return 1;
+  let m=1;
+  const sup=c[0].split(' ');
+  const res=c[1].split(' ');
+  const imm=c[2].split(' ');
+  for(const d of defTypes){
+    if(sup.includes(d))m*=2;
+    else if(res.includes(d))m*=.5;
+    else if(imm.includes(d))m=0;
+  }
+  return m;
+}
+
+function multLabel(m){
+  if(m===4)return['×4 ชนะธาตุรุนแรง','#22c55e'];
+  if(m===2)return['×2 ชนะธาตุ','#4ade80'];
+  if(m===1)return['×1 ปกติ','#94a3b8'];
+  if(m===.5)return['×½ ต้านทาน','#f59e0b'];
+  if(m===.25)return['×¼ ต้านทานสูง','#f97316'];
+  if(m===0)return['×0 ไร้ผล','#ef4444'];
+  return[`×${m}`,'#94a3b8'];
+}
+
+// ค้นหาท่าโจมตีของโปเกมอน atkPk ที่ชนะธาตุ (>1x) ใส่ defTypes
+async function getSuperEffectiveMoves(atkPk,defTypes){
+  const effTypes=Object.keys(TY)
+    .map(t=>({type:t,mult:typeMult(t,defTypes)}))
+    .filter(x=>x.mult>1);
+  if(!effTypes.length)return[];
+
+  const moveTypeMap=new Map();
+  await Promise.all(effTypes.map(async({type,mult})=>{
+    try{
+      const td=await J(`${A}/type/${type}`);
+      (td.moves||[]).forEach(mv=>moveTypeMap.set(mv.name,{type,mult}));
+    }catch(e){}
+  }));
+
+  const matched=[];
+  const seen=new Set();
+  atkPk.moves.forEach(m=>{
+    const mName=m.move.name;
+    if(seen.has(mName))return;
+    const info=moveTypeMap.get(mName);
+    if(info){
+      seen.add(mName);
+      const lvDet=m.version_group_details.find(d=>d.move_learn_method.name==='level-up');
+      matched.push({
+        name:mName,
+        url:m.move.url,
+        type:info.type,
+        mult:info.mult,
+        level:lvDet?lvDet.level_learned_at:null
+      });
+    }
+  });
+
+  matched.sort((a,b)=>b.mult-a.mult||(a.level!=null&&b.level==null?-1:a.level==null&&b.level!=null?1:0)||moveTh(a.name).localeCompare(moveTh(b.name),'th'));
+  return matched;
+}
+
+function getLevelUpMoves(pk){
+  const list=[];
+  const seen=new Set();
+  pk.moves.forEach(m=>{
+    const lvDetails=m.version_group_details.filter(d=>d.move_learn_method.name==='level-up');
+    if(lvDetails.length&&!seen.has(m.move.name)){
+      seen.add(m.move.name);
+      const latest=lvDetails[lvDetails.length-1];
+      list.push({name:m.move.name,url:m.move.url,level:latest.level_learned_at||0});
+    }
+  });
+  list.sort((a,b)=>a.level-b.level||moveTh(a.name).localeCompare(moveTh(b.name),'th'));
+  return list;
+}
+
+async function runCmp(){
+  const ids=[find($('#c0').value),find($('#c1').value)];
+  if(!ids[0]||!ids[1])return toast('ไม่พบชื่อหรือเลขลำดับโปเกมอนที่ระบุ');
+  const out=$('#cr');
+  out.innerHTML='<p class="ld">กำลังวิเคราะห์ค่าพลัง ชนะธาตุ-แพ้ธาตุ และท่าโจมตี...</p>';
+  try{
+    const ps=await Promise.all(ids.map(i=>J(`${A}/pokemon/${i}`)));
+    const[a,b]=ps;
+    const nameA=thNameByEn(a.name),nameB=thNameByEn(b.name);
+    const tsA=a.types.map(t=>t.type.name),tsB=b.types.map(t=>t.type.name);
+
+    const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${thNameByEn(p.name)}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div></div>`;
+
+    // 1. วิเคราะห์ชนะธาตุ / แพ้ธาตุระหว่างสองตัว
+    const atkA=tsA.map(t=>({type:t,mult:typeMult(t,tsB)}));
+    const atkB=tsB.map(t=>({type:t,mult:typeMult(t,tsA)}));
+    const bestA=Math.max(...atkA.map(x=>x.mult));
+    const bestB=Math.max(...atkB.map(x=>x.mult));
+
+    let verdict='';
+    if(bestA>bestB)verdict=`🏆 <b>${nameA}</b> ได้เปรียบด้านธาตุเหนือ <b>${nameB}</b> (ตัวคูณสูงสุด ×${bestA} ต่อ ×${bestB})`;
+    else if(bestB>bestA)verdict=`🏆 <b>${nameB}</b> ได้เปรียบด้านธาตุเหนือ <b>${nameA}</b> (ตัวคูณสูงสุด ×${bestB} ต่อ ×${bestA})`;
+    else verdict=`⚖️ ทั้งสองฝ่ายมีความได้เปรียบด้านธาตุสูสีกัน (ตัวคูณสูงสุด ×${bestA} เท่ากัน)`;
+
+    const renderAtkRows=list=>list.map(x=>{
+      const[lbl,col]=multLabel(x.mult);
+      return `<div class="cmp-mrow">${chip(x.type)}<span class="mult-pill" style="color:${col}">${lbl}</span></div>`;
+    }).join('');
+
+    const typeMatchHtml=`
+      <div class="cmp-banner">${verdict}</div>
+      <div class="box">
+        <h3>🔥 การวิเคราะห์ชนะธาตุและแพ้ธาตุ</h3>
+        <div class="cmp-vs">
+          <div class="cmp-col"><h4>${nameA} โจมตี ${nameB}</h4>${renderAtkRows(atkA)}</div>
+          <div class="cmp-col"><h4>${nameB} โจมตี ${nameA}</h4>${renderAtkRows(atkB)}</div>
+        </div>
+        <div class="cmp-vs" style="margin-top:8px">
+          <div class="cmp-col"><h4>จุดอ่อนและต้านทานของ ${nameA}</h4>${weak(tsA)}</div>
+          <div class="cmp-col"><h4>จุดอ่อนและต้านทานของ ${nameB}</h4>${weak(tsB)}</div>
+        </div>
+      </div>`;
+
+    // 2. เปรียบเทียบค่าพลังพื้นฐาน
+    let ta=0,tb=0;
+    const rows=a.stats.map((x,k)=>{
+      const y=b.stats[k],u=x.base_stat,v=y.base_stat;ta+=u;tb+=v;
+      return `<div class="cmpS"><b class="${u>v?'win':''}">${u}</b><div class="bar"><i style="width:${u/2.55}%;background:#38bdf8;margin-left:auto"></i></div><em style="font-style:normal;color:var(--mut)">${SN[x.stat.name]}</em><div class="bar" style="direction:ltr"><i style="width:${v/2.55}%;background:#fb7185"></i></div><b class="${v>u?'win':''}">${v}</b></div>`;
+    }).join('');
+    const statsHtml=`<div class="box"><h3>📊 เปรียบเทียบค่าพลังพื้นฐาน</h3>${rows}<div class="cmpS"><b class="${ta>tb?'win':''}">${ta}</b><span></span><em style="font-style:normal">รวมทั้งหมด</em><span></span><b class="${tb>ta?'win':''}">${tb}</b></div></div>`;
+
+    // 3. โครงสร้างกล่องเปรียบเทียบท่าโจมตี
+    const movesShellHtml=`
+      <div class="box">
+        <h3><span>⚔️ เปรียบเทียบท่าโจมตี</span><span class="ai-badge">${a.moves.length} vs ${b.moves.length} ท่า</span></h3>
+        <div id="cmpMvTabs" class="mv-tabs">
+          <button type="button" class="mv-tab on" data-cm="eff">🔥 ท่าชนะธาตุอีกฝ่าย</button>
+          <button type="button" class="mv-tab" data-cm="lv">⬆️ ท่าอัปเลเวล</button>
+          <button type="button" class="mv-tab" data-cm="all">📋 ท่าทั้งหมด</button>
+        </div>
+        <div id="cmpMvDetail" class="mv-detail" hidden></div>
+        <div id="cmpMvBody"><p class="p" style="text-align:center">กำลังวิเคราะห์ท่าโจมตีที่ชนะธาตุ...</p></div>
+      </div>`;
+
+    out.innerHTML=`<div class="row2">${head(a)}${head(b)}</div>${typeMatchHtml}${statsHtml}${movesShellHtml}`;
+
+    // โหลดข้อมูลท่าโจมตีที่ชนะธาตุของทั้งสองฝ่าย
+    const[effA,effB]=await Promise.all([getSuperEffectiveMoves(a,tsB),getSuperEffectiveMoves(b,tsA)]);
+    const lvA=getLevelUpMoves(a),lvB=getLevelUpMoves(b);
+    const allA=a.moves.map(m=>({name:m.move.name,url:m.move.url})).sort((x,y)=>moveTh(x.name).localeCompare(moveTh(y.name),'th'));
+    const allB=b.moves.map(m=>({name:m.move.name,url:m.move.url})).sort((x,y)=>moveTh(x.name).localeCompare(moveTh(y.name),'th'));
+
+    const renderCmpMoveCols=(listA,listB,mode)=>{
+      const makeCol=(title,list)=>list.length
+        ?`<div class="cmp-mv-col"><div class="cmp-mv-head">${title} (${list.length})</div>${list.map(m=>{
+            let badge='';
+            if(mode==='eff')badge=`<em class="mv-lv" style="font-style:normal;color:#4ade80">×${m.mult} ${TY[m.type][0]}</em>`;
+            else if(mode==='lv')badge=`<em class="mv-lv" style="font-style:normal">${m.level>0?'Lv.'+m.level:'เริ่มต้น'}</em>`;
+            return `<button type="button" class="mv-item" data-cmv="${m.name}" data-curl="${m.url}"><span>${moveTh(m.name)}</span>${badge}</button>`;
+          }).join('')}</div>`
+        :`<div class="cmp-mv-col"><div class="cmp-mv-head">${title} (0)</div><p class="p" style="font-size:.78rem">ไม่มีท่าในหมวดนี้</p></div>`;
+
+      $('#cmpMvBody').innerHTML=`<div class="cmp-mv-cols">${makeCol(nameA,listA)}${makeCol(nameB,listB)}</div>`;
+    };
+
+    renderCmpMoveCols(effA,effB,'eff');
+
+    $('#cmpMvTabs').onclick=e=>{
+      const btn=e.target.closest('.mv-tab');
+      if(!btn)return;
+      document.querySelectorAll('#cmpMvTabs .mv-tab').forEach(el=>el.classList.toggle('on',el===btn));
+      const mode=btn.dataset.cm;
+      if(mode==='eff')renderCmpMoveCols(effA,effB,'eff');
+      else if(mode==='lv')renderCmpMoveCols(lvA,lvB,'lv');
+      else renderCmpMoveCols(allA,allB,'all');
+    };
+
+    $('#cmpMvBody').onclick=async e=>{
+      const item=e.target.closest('.mv-item');
+      if(!item)return;
+      document.querySelectorAll('#cmpMvBody .mv-item').forEach(el=>el.classList.toggle('on',el===item));
+      const dBox=$('#cmpMvDetail');
+      const mName=item.dataset.cmv,mUrl=item.dataset.curl;
+      dBox.hidden=false;
+      dBox.innerHTML=`<span style="color:var(--mut)">กำลังโหลดรายละเอียดท่า ${moveTh(mName)}...</span>`;
+      try{
+        const m=await J(mUrl);
+        const tChip=m.type?.name&&TY[m.type.name]?chip(m.type.name):'';
+        const cls=DMG_CLASS_TH[m.damage_class?.name]||'ไม่ระบุ';
+        const pwr=m.power!=null?m.power:'-';
+        const acc=m.accuracy!=null?m.accuracy+'%':'-';
+        const pp=m.pp!=null?m.pp:'-';
+        const rawDesc=((m.flavor_text_entries||[]).filter(x=>x.language.name==='en').pop()||{}).flavor_text
+          ||((m.effect_entries||[]).find(x=>x.language.name==='en')||{}).short_effect||'';
+        const cleanDesc=rawDesc.replace(/[\n\f\u00ad]/g,' ').replace(/\$effect_chance/g,m.effect_chance||'').trim();
+        dBox.innerHTML=`
+          <div class="mv-dhead"><b>⚡ ${moveTh(mName)}</b><div>${tChip} <span class="ab-tag">${cls}</span></div></div>
+          <div class="mv-dstats"><span>ความรุนแรง: <b>${pwr}</b></span><span>ความแม่นยำ: <b>${acc}</b></span><span>จำนวนใช้: <b>${pp} ครั้ง</b></span></div>
+          <p id="cmpMvDesc" style="color:#e2e8f0;line-height:1.55">${cleanDesc?'กำลังแปลคำอธิบายท่า...':'ไม่มีคำอธิบายเพิ่มเติม'}</p>`;
+        if(cleanDesc){
+          const thDesc=await tr(cleanDesc);
+          if($('#cmpMvDesc'))$('#cmpMvDesc').textContent=thDesc;
+        }
+      }catch(err){
+        dBox.innerHTML='<span style="color:var(--mut)">ไม่สามารถโหลดรายละเอียดท่าโจมตีนี้ได้</span>';
+      }
+    };
+  }catch(e){out.innerHTML='<p class="ld">โหลดข้อมูลไม่สำเร็จ โปรดลองใหม่อีกครั้ง</p>'}
+}
+$('#go').onclick=runCmp;
+
+// ---------- สแกนโปเกมอนด้วยกล้องหรือรูปภาพ ----------
+const dot=()=>$('#kd').style.background=getKey()?'#4ade80':'#fbbf24';dot();
+$('#bKey').onclick=()=>{$('#ki').value=getKey();$('#kdlg').showModal()};
+$('#kdlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
+$('#ks').onclick=()=>{try{localStorage.setItem('pk_key',$('#ki').value.trim())}catch(e){}dot();$('#kdlg').close();toast('บันทึกรหัสเชื่อมต่อแล้ว')};
+$('#kc').onclick=()=>{try{localStorage.removeItem('pk_key')}catch(e){}$('#ki').value='';dot();toast('ล้างรหัสเชื่อมต่อแล้ว')};
+const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL('image/jpeg',.78))};im.onerror=no;im.src=URL.createObjectURL(f)});
+
+// แปลงคำตอบจาก AI ให้ตรงกับชื่อหรือรหัสโปเกมอนในฐานข้อมูล
+function resolvePokemonFromAI(rawText){
+  if(!rawText)return'';
+  const cleaned=rawText.trim().toLowerCase().replace(/[`"*_.]/g,' ').trim();
+  if(!cleaned||/\bnone\b|no pok[eé]mon|not a pok[eé]mon/.test(cleaned))return'none';
+  const slug=cleaned.replace(/[^a-z0-9-]/g,'');
+  if(N.includes(slug))return slug;
+  const baseSlug=slug.split('-')[0];
+  if(baseSlug&&N.includes(baseSlug))return baseSlug;
+  for(const tok of cleaned.split(/[\s,;:()\/]+/)){
+    const t=tok.replace(/[^a-z0-9-]/g,'');
+    if(t&&N.includes(t))return t;
+    const tb=t.split('-')[0];
+    if(tb&&N.includes(tb))return tb;
+  }
+  const thEntry=Object.entries(TH_PK).find(([,th])=>cleaned.includes(th.toLowerCase()));
+  if(thEntry)return thEntry[0];
+  const numMatch=cleaned.match(/#?(\d{1,4})/);
+  if(numMatch){
+    const id=+numMatch[1];
+    if(id>=1&&id<=MAX&&N[id-1])return N[id-1];
+  }
+  return slug;
+}
+
+let lastScanFile=null;
+async function callVisionModel(base64Data,apiKey,signal){
+  const payload={
+    contents:[{
+      role:'user',
+      parts:[
+        {text:'Identify the Pokémon in this image (card, toy, figure, drawing, or screenshot). Reply with ONLY its English PokéAPI species name in lowercase with hyphens (e.g. pikachu, mr-mime, charizard), or NONE if there is no Pokémon.'},
+        {inlineData:{mimeType:'image/jpeg',data:base64Data}}
+      ]
+    }],
+    generationConfig:{temperature:0}
+  };
+  let lastRes=null,lastJson=null;
+  for(const m of ['gemini-3-flash-preview','gemini-2.5-flash']){
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const r=await fetchWithBackoff(url,{
+      method:'POST',
+      signal,
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    const j=await r.json().catch(()=>({}));
+    lastRes=r;lastJson=j;
+    if(r.ok)return{ok:true,json:j};
+    const errMsg=(j.error&&j.error.message)||'';
+    if(r.status!==404&&!/not found|no longer available/i.test(errMsg))break;
+  }
+  return{ok:false,res:lastRes,json:lastJson};
+}
+
+async function scan0(f){
+  if(!f)return;
+  lastScanFile=f;
+  const sr=$('#sr');
+  let d;
+  try{d=await shrink(f)}catch(e){return sr.textContent='ไม่สามารถเปิดไฟล์รูปภาพได้ โปรดเลือกรูปใหม่อีกครั้ง'}
+  $('#pv').src=d;$('#pv').hidden=false;$('#ph').hidden=true;
+  const base64Data=d.split(',')[1];
+  const userKey=getKey();
+  sr.innerHTML='กำลังวิเคราะห์ภาพโปเกมอน...';
+  try{
+    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),28000);
+    let result;
+    try{
+      result=await callVisionModel(base64Data,userKey,ctl.signal);
+      // หากผู้ใช้ใส่คีย์ส่วนตัวไว้แล้วหมดอายุหรือใช้ไม่ได้ ให้ลองสลับใช้ระบบเชื่อมต่ออัตโนมัติสำรอง
+      if(!result.ok&&userKey&&(result.res?.status===400||result.res?.status===403)){
+        result=await callVisionModel(base64Data,'',ctl.signal);
+      }
+    }finally{clearTimeout(tmo)}
+
+    if(!result.ok){
+      const status=result.res?.status||0;
+      const errMsg=(result.json?.error?.message)||'';
+      throw Object.assign(new Error(errMsg||'HTTP '+status),{status});
+    }
+
+    const parts=result.json?.candidates?.[0]?.content?.parts||[];
+    const rawReply=parts.map(p=>p.text||'').join(' ').trim();
+    const n=resolvePokemonFromAI(rawReply);
+    if(!n||n=='none')return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น <br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
+
+    let s;
+    try{s=await J(`${A}/pokemon-species/${n}`)}catch(e){
+      return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(n)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+    }
+    sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(n);
+    show(s.id);
+  }catch(e){
+    const msg=String((e&&e.message)||'');
+    const retryHtml='<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนภาพนี้อีกครั้ง</button>';
+    if(e&&e.name=='AbortError'){
+      sr.innerHTML='หมดเวลาการเชื่อมต่อ โปรดลองใหม่อีกครั้ง'+retryHtml;
+    }else if(e?.status===400||e?.status===403||/API key|permission|quota/i.test(msg)){
+      sr.innerHTML='กรุณากดปุ่ม 🔑 ด้านบนเพื่อใส่รหัส Gemini API Key ที่ใช้งานได้ก่อนสแกนภาพ'+retryHtml;
+    }else{
+      sr.innerHTML='ไม่สามารถวิเคราะห์ภาพได้ในขณะนี้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต'+retryHtml;
+    }
+  }
+}
+
+$('#sr').addEventListener('click',e=>{
+  if(e.target.closest('#reScanBtn')&&lastScanFile)scan(lastScanFile);
+});
+
+let ms=null,face='environment';
+function stopCam(){if(ms){ms.getTracks().forEach(t=>t.stop());ms=null}$('#vid').hidden=true;$('#snap').classList.remove('live')}
+function resetScannerView(){
+  stopCam();
+  lastScanFile=null;
+  $('#pv').hidden=true;
+  $('#pv').removeAttribute('src');
+  $('#ph').hidden=false;
+  $('#sr').textContent='พร้อมสแกนใหม่ แตะปุ่มกลมสีแดงเพื่อเปิดกล้อง หรือกด 🖼️ เลือกรูปภาพ';
+}
+async function startCam(){
+  const sr=$('#sr');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    sr.textContent='เบราว์เซอร์นี้ไม่รองรับการเปิดกล้องสด ระบบจะเปิดกล้องถ่ายรูปของเครื่องแทน';
+    return $('#f1').click();
+  }
+  try{
+    stopCam();
+    ms=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face}},audio:false});
+    if($('#scan').hidden){stopCam();return}
+    const v=$('#vid');v.srcObject=ms;v.hidden=false;$('#pv').hidden=true;$('#ph').hidden=true;
+    await v.play();
+    $('#snap').classList.add('live');
+    sr.textContent='เล็งโปเกมอนให้อยู่ในกรอบ แล้วแตะปุ่มสีขาวอีกครั้งเพื่อสแกน';
+  }catch(e){
+    stopCam();
+    sr.textContent='ไม่สามารถเปิดกล้องสดได้ โปรดตรวจสอบสิทธิ์การเข้าถึงกล้อง หรือเลือกใช้รูปจากเครื่อง';
+    $('#f1').click();
+  }
+}
+$('#snap').onclick=()=>{
+  if(!ms)return startCam();
+  const v=$('#vid');
+  if(!v.videoWidth)return;
+  const c=document.createElement('canvas');
+  c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>{stopCam();scan(b)},'image/jpeg',.82);
+};
+$('#sw').onclick=()=>{
+  if(!$('#pv').hidden){
+    resetScannerView();
+    toast('รีเซ็ตหน้าจอสแกนแล้ว');
+    return;
+  }
+  face=face=='environment'?'user':'environment';
+  toast(face=='user'?'สลับเป็นกล้องหน้า':'สลับเป็นกล้องหลัง');
+  startCam();
+};
+async function scan(f){$('#laser').hidden=false;try{await scan0(f)}finally{$('#laser').hidden=true}}
+$('#f1').onchange=$('#f2').onchange=e=>{scan(e.target.files[0]);e.target.value=''};
+</script>
+</body>
+</html>
