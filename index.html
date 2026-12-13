@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dc2626">
-<meta name="referrer" content="no-referrer">
 <title>สมุดภาพโปเกมอน ฉบับภาษาไทยสมบูรณ์</title>
 <style>
 :root{--bg:#0b0f19;--card:#151c2c;--line:#263149;--tx:#f1f5f9;--mut:#94a3b8;--red:#dc2626;--blue:#38bdf8;--gold:#fbbf24;--green:#4ade80}
@@ -323,10 +322,11 @@ nav button{font-size:.82rem;padding:8px 2px}
   <div id="pickGrid" class="pick-grid"></div>
 </dialog>
 <dialog id="kdlg">
-<h3 style="margin-bottom:8px">รหัสเชื่อมต่อปัญญาประดิษฐ์เจมินี (ไม่บังคับ)</h3>
-<p class="p">ใช้สำหรับสแกนโปเกมอนจากกล้องและภาพถ่าย รหัสจะถูกบันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น (สมุดภาพภาษาไทยและเสียงบรรยายทำงานได้ทันทีโดยไม่ต้องใช้รหัสนี้)</p>
-<input id="ki" type="text" placeholder="กรอกรหัสเชื่อมต่อ เช่น AIza..." autocomplete="off">
-<div class="row2"><button id="ks">บันทึก</button><button id="kc">ล้างค่า</button></div>
+<h3 style="margin-bottom:8px">🔑 ตั้งค่ารหัสเชื่อมต่อ Gemini API</h3>
+<p class="p" style="margin-bottom:8px">ใช้สำหรับสแกนโปเกมอนจากกล้องและภาพถ่าย รหัสจะถูกบันทึกไว้ในเครื่องของคุณเท่านั้น</p>
+<input id="ki" type="text" placeholder="วางรหัสเชื่อมต่อ เช่น AIzaSy..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div id="kStatus" style="font-size:.8rem;margin:8px 2px 2px;color:var(--mut);line-height:1.5"></div>
+<div class="row2"><button type="button" id="ks" style="background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">💾 บันทึกและทดสอบ</button><button type="button" id="kc">🗑️ ล้างค่า</button></div>
 </dialog>
 <div id="toast" hidden></div>
 <script>
@@ -698,23 +698,41 @@ const GENUS_WORDS={
   tea:'ชา',lamp:'ตะเกียง',candle:'เทียน',gear:'ฟันเฟือง',magnetism:'แม่เหล็กไฟฟ้า',crystal:'ผลึกแก้ว',
   meteorite:'อุกกาบาต',comet:'ดาวหาง',continent:'ทวีป',ocean:'มหาสมุทร',sky:'ท้องนภา',
   time:'กาลเวลา',space:'มิติอวกาศ',antimatter:'ปฏิสสาร',alpha:'ผู้สร้างสรรพสิ่ง',victory:'แห่งชัยชนะ',
-  paradox:'พาราด็อกซ์',treasure:'สมบัติโบราณ',ruinous:'แห่งหายนะ'
+  'tiny turtle':'เต่าน้อย','sea lion':'สิงโตทะเล','hermit crab':'ปูเสฉวน','wild duck':'เป็ดป่า',
+  'poison gas':'แก๊สพิษ','new species':'สายพันธุ์ใหม่','sky high':'ท้องนภา','deep sea':'ทะเลลึก',
+  aurora:'แสงเหนือ',rainbow:'สายรุ้ง',diving:'ดำน้ำ',temporal:'กาลเวลา',spatial:'มิติอวกาศ',
+  renegade:'ผู้ทรยศ',creation:'ผู้สร้างสรรพสิ่ง',embrace:'โอบกอด',aura:'คลื่นพลัง',
+  ninja:'นินจา',disguise:'ปลอมตัว',stealth:'ล่องหน'
 };
 
 function thaiGenus(p,s){
-  const en=(s.genera||[]).find(g=>g.language.name==='en')?.genus||'';
-  if(en){
-    const core=en.replace(/\s*Pok[eé]mon$/i,'').trim().toLowerCase();
-    const parts=core.split(/[\s-]+/).map(w=>GENUS_WORDS[w]).filter(Boolean);
-    if(parts.length)return'โปเกมอน'+parts.join('');
-  }
-  const t0=p.types?.[0]?.type?.name;
-  return t0&&TY[t0]?`โปเกมอนธาตุ${TY[t0][0]}`:'โปเกมอน';
+  const gObj=(s&&s.genera||[]).find(g=>g.language&&g.language.name==='en');
+  const firstType=p&&p.types&&p.types[0]?TY[p.types[0].type.name][0]:'';
+  if(!gObj||!gObj.genus)return firstType?`โปเกมอนธาตุ${firstType}`:'โปเกมอน';
+  const raw=gObj.genus.replace(/\s*Pok[eé]mon$/i,'').trim().toLowerCase();
+  if(!raw)return 'โปเกมอน';
+  if(GENUS_WORDS[raw])return 'โปเกมอน'+GENUS_WORDS[raw];
+  const words=raw.split(/[\s-]+/).map(w=>GENUS_WORDS[w]||enToThPhonetic(w)).filter(Boolean);
+  return 'โปเกมอน'+words.join('');
 }
 
-// ---------- ระบบเรียกใช้ Gemini API พร้อม Exponential Backoff ----------
-const getKey=()=>{try{return localStorage.getItem('pk_key')||''}catch(e){return ''}};
-async function fetchWithBackoff(url,options,maxRetries=3){
+// ---------- ระบบเรียกใช้ Gemini API พร้อม Exponential Backoff และหน่วยความจำสำรองสำหรับมือถือ ----------
+let memKey='';
+const cleanKey=k=>String(k||'').replace(/[\s\u200B-\u200D\uFEFF"']+/g,'').trim();
+const getKey=()=>{
+  if(memKey)return memKey;
+  try{const k=localStorage.getItem('pk_key');if(k){memKey=cleanKey(k);return memKey}}catch(e){}
+  try{const k=sessionStorage.getItem('pk_key');if(k){memKey=cleanKey(k);return memKey}}catch(e){}
+  return '';
+};
+const setKey=raw=>{
+  const k=cleanKey(raw);
+  memKey=k;
+  try{if(k)localStorage.setItem('pk_key',k);else localStorage.removeItem('pk_key')}catch(e){}
+  try{if(k)sessionStorage.setItem('pk_key',k);else sessionStorage.removeItem('pk_key')}catch(e){}
+  return k;
+};
+async function fetchWithBackoff(url,options,maxRetries=2){
   let delay=1000;
   for(let attempt=0;attempt<=maxRetries;attempt++){
     const res=await fetch(url,options);
@@ -1727,11 +1745,98 @@ $('#go').onclick=runCmp;
 
 // ---------- สแกนโปเกมอนด้วยกล้องหรือรูปภาพ (สแกนเจอแล้วอ่านบรรยายข้อมูลโปเกเด็คทันที) ----------
 const dot=()=>$('#kd').style.background=getKey()?'#4ade80':'#fbbf24';dot();
-$('#bKey').onclick=()=>{$('#ki').value=getKey();$('#kdlg').showModal()};
+
+function openKeyDialog(){
+  const curK=getKey();
+  $('#ki').value=curK;
+  $('#kStatus').innerHTML=curK
+    ?`<span style="color:#4ade80">✅ มีรหัสเชื่อมต่อในระบบแล้ว (${curK.slice(0,6)}...${curK.slice(-4)})</span>`
+    :'ยังไม่ได้บันทึกรหัสเชื่อมต่อ สามารถขอรับฟรีได้ที่ Google AI Studio';
+  $('#kdlg').showModal();
+}
+$('#bKey').onclick=openKeyDialog;
 $('#kdlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
-$('#ks').onclick=()=>{try{localStorage.setItem('pk_key',$('#ki').value.trim())}catch(e){}dot();$('#kdlg').close();toast('บันทึกรหัสเชื่อมต่อแล้ว')};
-$('#kc').onclick=()=>{try{localStorage.removeItem('pk_key')}catch(e){}$('#ki').value='';dot();toast('ล้างรหัสเชื่อมต่อแล้ว')};
-const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL('image/jpeg',.78))};im.onerror=no;im.src=URL.createObjectURL(f)});
+
+async function testGeminiKey(apiKey){
+  for(const m of ['gemini-2.5-flash','gemini-2.0-flash','gemini-3-flash-preview']){
+    try{
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:'Reply OK'}]}],generationConfig:{maxOutputTokens:5}})
+      });
+      const j=await r.json().catch(()=>({}));
+      if(r.ok)return{ok:true,model:m};
+      if(r.status===404)continue;
+      return{ok:false,status:r.status,msg:(j.error&&j.error.message)||('HTTP '+r.status)};
+    }catch(e){
+      return{ok:false,status:0,msg:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้'};
+    }
+  }
+  return{ok:false,status:404,msg:'ไม่พบโมเดลที่รองรับสำหรับคีย์นี้'};
+}
+
+$('#ks').onclick=async()=>{
+  const savedKey=setKey($('#ki').value);
+  dot();
+  if(!savedKey){
+    $('#kStatus').innerHTML='<span style="color:#fbbf24">⚠️ กรุณาวางรหัส Gemini API Key ก่อนกดบันทึก</span>';
+    return;
+  }
+  const btn=$('#ks');
+  btn.disabled=true;
+  btn.textContent='⏳ กำลังตรวจสอบคีย์...';
+  $('#kStatus').innerHTML='กำลังบันทึกและทดสอบการเชื่อมต่อกับ Gemini API...';
+  const chk=await testGeminiKey(savedKey);
+  btn.disabled=false;
+  btn.textContent='💾 บันทึกและทดสอบ';
+  if(chk.ok){
+    $('#kStatus').innerHTML=`<span style="color:#4ade80">✅ บันทึกสำเร็จ! คีย์ใช้งานได้ปกติ (${chk.model})</span>`;
+    toast('บันทึกและยืนยัน API Key สำเร็จ');
+    setTimeout(()=>$('#kdlg').close(),650);
+  }else{
+    $('#kStatus').innerHTML=`<span style="color:#fb7185">❌ บันทึกคีย์แล้ว แต่ทดสอบไม่ผ่าน: ${chk.msg}</span>`;
+  }
+};
+$('#kc').onclick=()=>{
+  setKey('');
+  $('#ki').value='';
+  $('#kStatus').textContent='ล้างรหัสเชื่อมต่อออกจากเครื่องแล้ว';
+  dot();
+  toast('ล้างรหัสเชื่อมต่อแล้ว');
+};
+
+const shrinkFileToDataUrl=f=>new Promise((ok,no)=>{
+  const im=new Image();
+  const objUrl=URL.createObjectURL(f);
+  im.onload=()=>{
+    try{
+      const k=Math.min(1,640/Math.max(im.width||1,im.height||1));
+      const c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.width*k));
+      c.height=Math.max(1,Math.round(im.height*k));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      const dataUrl=c.toDataURL('image/jpeg',.76);
+      URL.revokeObjectURL(objUrl);
+      ok(dataUrl);
+    }catch(err){
+      URL.revokeObjectURL(objUrl);
+      no(err);
+    }
+  };
+  im.onerror=err=>{URL.revokeObjectURL(objUrl);no(err)};
+  im.src=objUrl;
+});
+
+function captureVideoToDataUrl(v){
+  const vw=v.videoWidth||640,vh=v.videoHeight||480;
+  const k=Math.min(1,640/Math.max(vw,vh));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(vw*k));
+  c.height=Math.max(1,Math.round(vh*k));
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.78);
+}
 
 function resolvePokemonFromAI(rawText){
   if(!rawText)return'';
@@ -1757,20 +1862,19 @@ function resolvePokemonFromAI(rawText){
   return slug;
 }
 
-let lastScanFile=null;
+let lastScanDataUrl='';
 async function callVisionModel(base64Data,apiKey,signal){
   const payload={
     contents:[{
-      role:'user',
       parts:[
-        {text:'Identify the Pokémon in this image (card, toy, figure, drawing, or screenshot). Reply with ONLY its English PokéAPI species name in lowercase with hyphens (e.g. pikachu, mr-mime, charizard), or NONE if there is no Pokémon.'},
+        {text:'Identify the Pokémon in this image (card, toy, figure, plush, drawing, or screen). Reply with ONLY its English PokéAPI species name in lowercase with hyphens (e.g. pikachu, mr-mime, charizard), or NONE if there is no Pokémon.'},
         {inlineData:{mimeType:'image/jpeg',data:base64Data}}
       ]
     }],
     generationConfig:{temperature:0}
   };
   let lastRes=null,lastJson=null;
-  for(const m of ['gemini-3-flash-preview','gemini-2.5-flash']){
+  for(const m of ['gemini-2.5-flash','gemini-2.0-flash','gemini-3-flash-preview']){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const r=await fetchWithBackoff(url,{
       method:'POST',
@@ -1781,30 +1885,29 @@ async function callVisionModel(base64Data,apiKey,signal){
     const j=await r.json().catch(()=>({}));
     lastRes=r;lastJson=j;
     if(r.ok)return{ok:true,json:j};
-    const errMsg=(j.error&&j.error.message)||'';
-    if(r.status!==404&&!/not found|no longer available/i.test(errMsg))break;
+    // หยุดลองโมเดลอื่นทันทีเฉพาะกรณีคีย์ไม่ถูกต้องหรือถูกบล็อกสิทธิ์ชัดเจน
+    if(r.status===401||r.status===403)break;
   }
   return{ok:false,res:lastRes,json:lastJson};
 }
 
-async function scan0(f){
-  if(!f)return;
-  lastScanFile=f;
+async function scanDataUrl(d){
+  if(!d)return;
+  lastScanDataUrl=d;
   const sr=$('#sr');
-  let d;
-  try{d=await shrink(f)}catch(e){return sr.textContent='ไม่สามารถเปิดไฟล์รูปภาพได้ โปรดเลือกรูปใหม่อีกครั้ง'}
   $('#pv').src=d;$('#pv').hidden=false;$('#ph').hidden=true;
-  const base64Data=d.split(',')[1];
   const userKey=getKey();
+  if(!userKey){
+    sr.innerHTML='ยังไม่ได้ใส่รหัส Gemini API Key สำหรับสแกนภาพ<br><button type="button" data-open-key style="margin-top:8px;background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">🔑 กดเพื่อใส่ API Key</button>';
+    return;
+  }
+  const base64Data=d.split(',')[1];
   sr.innerHTML='กำลังวิเคราะห์ภาพโปเกมอน...';
   try{
-    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),28000);
+    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),45000);
     let result;
     try{
       result=await callVisionModel(base64Data,userKey,ctl.signal);
-      if(!result.ok&&userKey&&(result.res?.status===400||result.res?.status===403)){
-        result=await callVisionModel(base64Data,'',ctl.signal);
-      }
     }finally{clearTimeout(tmo)}
 
     if(!result.ok){
@@ -1816,7 +1919,7 @@ async function scan0(f){
     const parts=result.json?.candidates?.[0]?.content?.parts||[];
     const rawReply=parts.map(p=>p.text||'').join(' ').trim();
     const n=resolvePokemonFromAI(rawReply);
-    if(!n||n=='none')return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น <br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
+    if(!n||n=='none')return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
 
     let s;
     try{s=await J(`${A}/pokemon-species/${n}`)}catch(e){
@@ -1826,26 +1929,41 @@ async function scan0(f){
     show(s.id,true);
   }catch(e){
     const msg=String((e&&e.message)||'');
-    const retryHtml='<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนภาพนี้อีกครั้ง</button>';
+    const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button><button type="button" data-open-key>🔑 ตรวจสอบคีย์</button></div>';
     if(e&&e.name=='AbortError'){
-      sr.innerHTML='หมดเวลาการเชื่อมต่อ โปรดลองใหม่อีกครั้ง'+retryHtml;
-    }else if(e?.status===400||e?.status===403||/API key|permission|quota/i.test(msg)){
-      sr.innerHTML='กรุณากดปุ่ม 🔑 ด้านบนเพื่อใส่รหัส Gemini API Key ที่ใช้งานได้ก่อนสแกนภาพ'+retryHtml;
+      sr.innerHTML='หมดเวลาการเชื่อมต่อ (สัญญาณอินเทอร์เน็ตช้า) โปรดลองใหม่อีกครั้ง'+retryHtml;
+    }else if(e?.status===429||/quota|rate limit|resource exhausted/i.test(msg)){
+      sr.innerHTML=`ใช้งานเกินโควตาชั่วคราวของ API Key โปรดรอสักครู่แล้วลองใหม่<br><small style="color:var(--mut)">(${msg})</small>`+retryHtml;
+    }else if(e?.status===400||e?.status===401||e?.status===403||/API key|permission|expired|invalid/i.test(msg)){
+      sr.innerHTML=`ไม่สามารถใช้คีย์นี้ได้: <span style="color:#fb7185">${msg||'รหัสคีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์'}</span>`+retryHtml;
     }else{
-      sr.innerHTML='ไม่สามารถวิเคราะห์ภาพได้ในขณะนี้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต'+retryHtml;
+      sr.innerHTML=`เกิดข้อผิดพลาดในการเชื่อมต่อ: <span style="color:#fb7185">${msg||'โปรดตรวจสอบอินเทอร์เน็ต'}</span>`+retryHtml;
     }
   }
 }
 
+async function scanFile(f){
+  if(!f)return;
+  const sr=$('#sr');
+  sr.textContent='กำลังเตรียมรูปภาพ...';
+  try{
+    const d=await shrinkFileToDataUrl(f);
+    await scanDataUrl(d);
+  }catch(e){
+    sr.textContent='ไม่สามารถเปิดไฟล์รูปภาพนี้ได้ โปรดเลือกรูปใหม่อีกครั้ง';
+  }
+}
+
 $('#sr').addEventListener('click',e=>{
-  if(e.target.closest('#reScanBtn')&&lastScanFile)scan(lastScanFile);
+  if(e.target.closest('[data-open-key]'))return openKeyDialog();
+  if(e.target.closest('#reScanBtn')&&lastScanDataUrl)scanWithLaser(()=>scanDataUrl(lastScanDataUrl));
 });
 
 let ms=null,face='environment';
 function stopCam(){if(ms){ms.getTracks().forEach(t=>t.stop());ms=null}$('#vid').hidden=true;$('#snap').classList.remove('live')}
 function resetScannerView(){
   stopCam();
-  lastScanFile=null;
+  lastScanDataUrl='';
   $('#pv').hidden=true;
   $('#pv').removeAttribute('src');
   $('#ph').hidden=false;
@@ -1874,11 +1992,10 @@ async function startCam(){
 $('#snap').onclick=()=>{
   if(!ms)return startCam();
   const v=$('#vid');
-  if(!v.videoWidth)return;
-  const c=document.createElement('canvas');
-  c.width=v.videoWidth;c.height=v.videoHeight;
-  c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{stopCam();scan(b)},'image/jpeg',.82);
+  if(!v.videoWidth)return toast('กล้องยังไม่พร้อม โปรดรอสักครู่');
+  const d=captureVideoToDataUrl(v);
+  stopCam();
+  scanWithLaser(()=>scanDataUrl(d));
 };
 $('#sw').onclick=()=>{
   if(!$('#pv').hidden){
@@ -1890,8 +2007,8 @@ $('#sw').onclick=()=>{
   toast(face=='user'?'สลับเป็นกล้องหน้า':'สลับเป็นกล้องหลัง');
   startCam();
 };
-async function scan(f){$('#laser').hidden=false;try{await scan0(f)}finally{$('#laser').hidden=true}}
-$('#f1').onchange=$('#f2').onchange=e=>{scan(e.target.files[0]);e.target.value=''};
+async function scanWithLaser(fn){$('#laser').hidden=false;try{await fn()}finally{$('#laser').hidden=true}}
+$('#f1').onchange=$('#f2').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)scanWithLaser(()=>scanFile(f))};
 </script>
 </body>
 </html>
