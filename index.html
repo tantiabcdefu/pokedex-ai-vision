@@ -222,6 +222,19 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 .dex-entry-tag{padding:2px 8px;border-radius:99px;background:#38bdf822;color:var(--blue);font-size:.69rem;font-weight:600}
 .dex-entry-text{font-size:.94rem;line-height:1.8;color:#f8fafc;letter-spacing:.1px}
 
+/* ===== กล่องรายละเอียดแต่ละฟอร์ม (Form Details & Trigger) ===== */
+.form-card{margin-top:9px;padding:11px 13px;border-radius:16px;background:linear-gradient(145deg,#121c33,#182440);border:1px solid #38bdf844}
+.form-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.form-card-title{font-size:.86rem;font-weight:700;color:#fde047}
+.form-badge{padding:2px 8px;border-radius:99px;background:#fbbf2422;color:#fde047;font-size:.7rem;font-weight:700}
+.form-row{font-size:.82rem;line-height:1.65;color:#e2e8f0;margin-top:4px}
+.form-row b{color:#7dd3fc;font-weight:700}
+.form-list-item{padding:9px 11px;border-radius:13px;background:#0b1220;border:1px solid var(--line);margin-top:6px;cursor:pointer;transition:.15s}
+.form-list-item:hover,.form-list-item.on{border-color:var(--blue);background:#162238}
+.form-list-item .fl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.82rem;font-weight:700;color:#f8fafc}
+.form-list-item .fl-sub{font-size:.76rem;color:#cbd5e1;line-height:1.55;margin-top:3px}
+.form-list-item .fl-sub b{color:#fbbf24;font-weight:600}
+
 /* ===== หน้าเปรียบเทียบ: ช่องเลือกตัวแบบโต้ตอบ & ผลแพ้ชนะธาตุ ===== */
 .cmp-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .cmp-slot{position:relative;display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1.5px solid var(--line);text-align:left;min-height:68px;transition:.15s;cursor:pointer}
@@ -1276,6 +1289,234 @@ function openTab(t){
   }
 }
 
+// =========================================================================================
+// ระบบข้อมูลรายละเอียดแต่ละฟอร์ม: เงื่อนไขการเปลี่ยนฟอร์ม & ความพิเศษของฟอร์ม
+// =========================================================================================
+const SPECIFIC_FORM_INFO={
+  'charizard-mega-x':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Charizardite X แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'เปลี่ยนธาตุจาก ไฟ/บิน เป็น ไฟ/มังกร เปลวไฟร้อนแรงขึ้นจนกลายเป็นสีฟ้า เพิ่มค่าโจมตีกายภาพและได้ความสามารถ Tough Claws ที่เสริมท่าสัมผัสตัวแรงขึ้น 30%'},
+  'charizard-mega-y':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Charizardite Y แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'คงธาตุ ไฟ/บิน แต่เพิ่มค่าโจมตีพิเศษอย่างมหาศาล และได้ความสามารถ Drought เรียกแสงแดดจ้าทันทีเมื่อลงสนาม ทำให้ท่าไฟแรงขึ้นและยิง Solar Beam ได้ในเทิร์นเดียว'},
+  'mewtwo-mega-x':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Mewtwonite X แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'เพิ่มธาตุ ต่อสู้ เข้ามาเป็น พลังจิต/ต่อสู้ กล้ามเนื้อทั่วร่างพัฒนาขึ้นจนมีค่าโจมตีกายภาพสูงที่สุดอันดับต้นๆ ของโปเกมอนทั้งหมด'},
+  'mewtwo-mega-y':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Mewtwonite Y แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'คงธาตุ พลังจิต ร่างกายหดเล็กลงเพื่อรีดพลังจิตและค่าโจมตีพิเศษกับความเร็วให้พุ่งทะลุขีดจำกัด พร้อมความสามารถ Insomnia ป้องกันการหลับ'},
+  'kyogre-primal':{cat:'การคืนสู่ร่างดึกดำบรรพ์ (Primal Reversion)',cond:'ถือไอเทม Blue Orb จะคืนสู่ร่างดึกดำบรรพ์อัตโนมัติทันทีที่ลงสู่สนามต่อสู้',spec:'ปลุกพลังแห่งมหาสมุทรดึกดำบรรพ์ ค่าโจมตีพิเศษพุ่งสูงและได้ความสามารถ Primordial Sea เรียกพายุฝนรุนแรงที่ทำให้ท่าธาตุไฟทั้งหมดไร้ผล'},
+  'groudon-primal':{cat:'การคืนสู่ร่างดึกดำบรรพ์ (Primal Reversion)',cond:'ถือไอเทม Red Orb จะคืนสู่ร่างดึกดำบรรพ์อัตโนมัติทันทีที่ลงสู่สนามต่อสู้',spec:'เพิ่มธาตุ ไฟ เข้ามาเป็น ดิน/ไฟ และได้ความสามารถ Desolate Land เรียกแสงแดดแผดเผาที่ทำให้ท่าธาตุน้ำทั้งหมดระเหยจนไร้ผล'},
+  'rayquaza-mega':{cat:'วิวัฒนาการเมก้าพิเศษ',cond:'เรียนรู้ท่า Dragon Ascent แล้วกดวิวัฒนาการเมก้าโดยไม่ต้องถือเมก้าสโตน',spec:'ปลดปล่อยพลังสูงสุดของท้องนภา ค่าพลังรวมพุ่งถึง 780 และได้ความสามารถ Delta Stream สร้างกระแสลมลึกลับที่ลบจุดอ่อนของธาตุบินทั้งหมด'},
+  'deoxys-attack':{cat:'เปลี่ยนฟอร์มจากอุกกาบาต',cond:'สัมผัสอุกกาบาต (Meteorite) ในภูมิภาคต่างๆ เพื่อสลับฟอร์ม',spec:'ทุ่มพลังทั้งหมดไปที่ค่าโจมตีและโจมตีพิเศษจนสูงถึง 180 แต่แลกมากับพลังป้องกันที่เปราะบางมาก'},
+  'deoxys-defense':{cat:'เปลี่ยนฟอร์มจากอุกกาบาต',cond:'สัมผัสอุกกาบาต (Meteorite) ในภูมิภาคต่างๆ เพื่อสลับฟอร์ม',spec:'ปรับโครงสร้างเซลล์ให้แข็งแกร่ง ค่าป้องกันและป้องกันพิเศษสูงถึง 160 เน้นตั้งรับและยื้อการต่อสู้'},
+  'deoxys-speed':{cat:'เปลี่ยนฟอร์มจากอุกกาบาต',cond:'สัมผัสอุกกาบาต (Meteorite) ในภูมิภาคต่างๆ เพื่อสลับฟอร์ม',spec:'ปรับสรีระให้เพรียวลมและคล่องตัวสูงสุด มีค่าความเร็วพื้นฐานสูงถึง 180 แซงหน้าคู่ต่อสู้เกือบทุกตัว'},
+  'rotom-heat':{cat:'สิงเครื่องใช้ไฟฟ้า',cond:'ตรวจสอบเครื่องใช้ไฟฟ้าในห้องวิจัย (หรือใช้ Rotom Catalog) เพื่อเข้าสิงเตาอบไมโครเวฟ',spec:'เปลี่ยนธาตุรองเป็น ไฟฟ้า/ไฟ และเรียนรู้ท่าเฉพาะตัวอย่าง Overheat'},
+  'rotom-wash':{cat:'สิงเครื่องใช้ไฟฟ้า',cond:'ตรวจสอบเครื่องใช้ไฟฟ้าในห้องวิจัย (หรือใช้ Rotom Catalog) เพื่อเข้าสิงเครื่องซักผ้า',spec:'เปลี่ยนธาตุรองเป็น ไฟฟ้า/น้ำ ที่แพ้ธาตุเพียงธาตุเดียว (หญ้า) เมื่อใช้คู่กับความสามารถ Levitate และเรียนรู้ท่า Hydro Pump'},
+  'rotom-frost':{cat:'สิงเครื่องใช้ไฟฟ้า',cond:'ตรวจสอบเครื่องใช้ไฟฟ้าในห้องวิจัย (หรือใช้ Rotom Catalog) เพื่อเข้าสิงตู้เย็น',spec:'เปลี่ยนธาตุรองเป็น ไฟฟ้า/น้ำแข็ง ครอบครองคู่ธาตุโจมตี BoltBeam ในตัวเดียว พร้อมท่า Blizzard'},
+  'rotom-fan':{cat:'สิงเครื่องใช้ไฟฟ้า',cond:'ตรวจสอบเครื่องใช้ไฟฟ้าในห้องวิจัย (หรือใช้ Rotom Catalog) เพื่อเข้าสิงพัดลม',spec:'เปลี่ยนธาตุรองเป็น ไฟฟ้า/บิน และเรียนรู้ท่า Air Slash'},
+  'rotom-mow':{cat:'สิงเครื่องใช้ไฟฟ้า',cond:'ตรวจสอบเครื่องใช้ไฟฟ้าในห้องวิจัย (หรือใช้ Rotom Catalog) เพื่อเข้าสิงเครื่องตัดหญ้า',spec:'เปลี่ยนธาตุรองเป็น ไฟฟ้า/หญ้า และเรียนรู้ท่า Leaf Storm'},
+  'giratina-origin':{cat:'ร่างโลกกลับด้าน (Origin Forme)',cond:'ถือไอเทม Griseous Orb (หรือ Griseous Core)',spec:'เปลี่ยนความสามารถเป็น Levitate ป้องกันท่าธาตุดิน และสลับค่าพลังจากสายป้องกันไปเน้นโจมตีทั้งกายภาพและพิเศษให้รุนแรงขึ้น'},
+  'shaymin-sky':{cat:'ร่างนภา (Sky Forme)',cond:'ใช้ไอเทม Gracidea Flower ในช่วงเวลากลางวัน (จะกลับร่างเดิมเมื่อตกกลางคืนหรือติดสถานะแช่แข็ง)',spec:'เพิ่มธาตุ บิน เข้ามาเป็น หญ้า/บิน ความเร็วและโจมตีพิเศษพุ่งสูง พร้อมความสามารถ Serene Grace ที่ทำให้ท่า Seed Flare และ Air Slash ติดผลข้างเคียงบ่อยขึ้น 2 เท่า'},
+  'darmanitan-zen':{cat:'โหมดเซน (Zen Mode)',cond:'ใช้ความสามารถพิเศษ Zen Mode เมื่อพลังชีวิตลดลงต่ำกว่า 50% ในการต่อสู้',spec:'เข้าสู่สภาวะทำสมาธินิ่งสงบเหมือนรูปปั้นหิน เพิ่มธาตุ พลังจิต (หรือไฟในร่างกาลาร์) และสลับค่าพลังมาเน้นการโจมตีพิเศษและป้องกันแทน'},
+  'kyurem-black':{cat:'รวมร่าง DNA (DNA Splicers)',cond:'ใช้ไอเทม DNA Splicers รวมร่างคิวเรมเข้ากับเซครอม (Zekrom)',spec:'ดูดซับพลังสายฟ้าของเซครอม ค่าโจมตีกายภาพพุ่งสูงถึง 170 และใช้ท่าไม้ตาย Freeze Shock ได้'},
+  'kyurem-white':{cat:'รวมร่าง DNA (DNA Splicers)',cond:'ใช้ไอเทม DNA Splicers รวมร่างคิวเรมเข้ากับเรชิรัม (Reshiram)',spec:'ดูดซับพลังเปลวเพลิงของเรชิรัม ค่าโจมตีพิเศษพุ่งสูงถึง 170 และใช้ท่าไม้ตาย Ice Burn ได้'},
+  'aegislash-blade':{cat:'เปลี่ยนท่าทาง (Stance Change)',cond:'ใช้ท่าโจมตีใดๆ ขณะมีความสามารถพิเศษ Stance Change',spec:'ยกโล่ขึ้นเตรียมฟาดฟัน สลับค่าป้องกัน 140 มาเป็นค่าโจมตีและโจมตีพิเศษ 140 เพื่อสร้างความเสียหายรุนแรงสูงสุด'},
+  'aegislash-shield':{cat:'เปลี่ยนท่าทาง (Stance Change)',cond:'เริ่มเข้าสู่สนามต่อสู้ หรือใช้ท่าป้องกัน King\'s Shield',spec:'ตั้งโล่ป้องกันเต็มรูปแบบ มีค่าป้องกันและป้องกันพิเศษสูงถึง 140 ช่วยลดทอนความเสียหายก่อนสวนกลับ'},
+  'zygarde-10':{cat:'ร่างรวมเซลล์ 10%',cond:'รวมเซลล์ซีการ์ด 10% ที่เครื่อง Reassembly Unit (หรือ Zygarde Cube)',spec:'รูปร่างคล้ายสุนัขล่าเนื้อที่ปราดเปรียว มีความเร็วสูงกว่าร่าง 50% เพื่อใช้ไล่ล่าศัตรูอย่างฉับไว'},
+  'zygarde-complete':{cat:'ร่างสมบูรณ์ 100% (Complete Forme)',cond:'มีความสามารถ Power Construct และพลังชีวิตลดลงต่ำกว่า 50% ในการต่อสู้',spec:'รวมเซลล์ซีการ์ดครบ 100% กลายเป็นยักษ์ผู้พิทักษ์ระบบนิเวศ ค่าพลังชีวิตพุ่งสูงถึง 216 และค่าพลังรวมทะลุ 700'},
+  'hoopa-unbound':{cat:'ร่างปลดปล่อยพลัง (Unbound)',cond:'ใช้ไอเทม Prison Bottle เพื่อปลดผนึกพลังที่แท้จริง (คงสภาพนาน 3 วัน)',spec:'เปลี่ยนธาตุจาก พลังจิต/ผี เป็น พลังจิต/ความมืด ร่างกายขยายใหญ่ 6 แขน ค่าโจมตีและโจมตีพิเศษพุ่งทะยาน พร้อมท่า Hyperspace Fury'},
+  'wishiwashi-school':{cat:'ร่างรวมฝูง (School Form)',cond:'มีเลเวลตั้งแต่ 20 ขึ้นไป และมีพลังชีวิตมากกว่า 25% เมื่อลงสนามด้วยความสามารถ Schooling',spec:'ฝูงโยวาชิจำนวนมหาศาลรวมตัวกันเป็นอสูรทะเลขนาดยักษ์ ทำให้ค่าพลังทุกด้าน (ยกเว้น HP และความเร็ว) พุ่งสูงขึ้นอย่างก้าวกระโดด'},
+  'mimikyu-busted':{cat:'ผ้าคลุมคอตก (Busted Form)',cond:'ถูกโจมตี 1 ครั้งขณะอยู่ในร่างปลอมตัว (Disguised) ด้วยความสามารถ Disguise',spec:'ผ้าคลุมส่วนหัวหักพับลงหลังจากรับดาเมจแทนตัวมิมิคคิวไปแล้ว 1 ครั้ง ทำให้การโจมตีครั้งถัดไปจะสร้างความเสียหายโดยตรง'},
+  'necrozma-dusk':{cat:'รวมร่างสุริยัน (Solarizer)',cond:'ใช้ไอเทม N-Solarizer รวมร่างเนครอสมาเข้ากับโซลกาเลโอ (Solgaleo)',spec:'เปลี่ยนธาตุเป็น พลังจิต/เหล็ก ค่าโจมตีกายภาพพุ่งสูง เรียนรู้ท่า Sunsteel Strike และสามารถแปลงเป็น Ultra Necrozma ต่อได้'},
+  'necrozma-dawn':{cat:'รวมร่างจันทรา (Lunarizer)',cond:'ใช้ไอเทม N-Lunarizer รวมร่างเนครอสมาเข้ากับลูนาอาลา (Lunala)',spec:'เปลี่ยนธาตุเป็น พลังจิต/ผี ค่าโจมตีพิเศษพุ่งสูง เรียนรู้ท่า Moongeist Beam และสามารถแปลงเป็น Ultra Necrozma ต่อได้'},
+  'necrozma-ultra':{cat:'อัลตราเบิร์สต์ (Ultra Burst)',cond:'ให้ Dusk Mane หรือ Dawn Wings Necrozma ถือไอเทม Ultranecrozium Z แล้วกด Ultra Burst ในการต่อสู้',spec:'คืนสู่ร่างแสงสว่างดั้งเดิม เปลี่ยนธาตุเป็น พลังจิต/มังกร ค่าพลังรวมพุ่งสูงถึง 754 และใช้ท่า Z-Move เฉพาะตัว Light That Burns the Sky'},
+  'zacian-crowned':{cat:'ราชาแห่งดาบ (Crowned Sword)',cond:'ถือไอเทม Rusted Sword จะเปลี่ยนร่างทันทีที่เข้าสู่การต่อสู้',spec:'เพิ่มธาตุ เหล็ก เข้ามาเป็น ภูต/เหล็ก ค่าโจมตีพุ่งถึง 150 และเปลี่ยนท่า Iron Head เป็นท่าไม้ตาย Behemoth Blade'},
+  'zamazenta-crowned':{cat:'ราชาแห่งโล่ (Crowned Shield)',cond:'ถือไอเทม Rusted Shield จะเปลี่ยนร่างทันทีที่เข้าสู่การต่อสู้',spec:'เพิ่มธาตุ เหล็ก เข้ามาเป็น ต่อสู้/เหล็ก ค่าป้องกันทั้งสองด้านพุ่งถึง 140 และเปลี่ยนท่า Iron Head เป็นท่าไม้ตาย Behemoth Bash'},
+  'eternatus-eternamax':{cat:'ร่างอีเทอร์นาแมกซ์ (Eternamax)',cond:'ดูดซับพลังงานกาลาร์จำนวนมหาศาลในเนื้อเรื่องหลัก (ฟอร์มบอสพิเศษ)',spec:'ปลดปล่อยพลังงานอนันต์ ค่าพลังรวมพุ่งสูงถึง 1,125 สูงที่สุดในประวัติศาสตร์โปเกมอนทั้งหมด'},
+  'urshifu-rapid-strike':{cat:'สไตล์จู่โจมต่อเนื่อง (Rapid Strike)',cond:'วิวัฒนาการจากดาคุมะ (Kubfu) ที่หอคอยแห่งสายน้ำ (Tower of Waters)',spec:'เปลี่ยนธาตุรองเป็น ต่อสู้/น้ำ เชี่ยวชาญการรัวหมัดต่อเนื่องดั่งสายน้ำเชี่ยวด้วยท่า Surging Strikes ที่ติดคริติคอลเสมอ'},
+  'calyrex-ice':{cat:'ควบอาชาเหมันต์ (Reins of Unity)',cond:'ใช้ไอเทม Reins of Unity รวมร่างบัดเดร็กซ์เข้ากับบริซาพอส (Glastrier)',spec:'เปลี่ยนธาตุเป็น พลังจิต/น้ำแข็ง ผสานความสามารถ As One (Unnerve + Chilling Neigh) และใช้ท่า Glacial Lance สุดรุนแรง'},
+  'calyrex-shadow':{cat:'ควบอาชาทมิฬ (Reins of Unity)',cond:'ใช้ไอเทม Reins of Unity รวมร่างบัดเดร็กซ์เข้ากับเรย์สพอส (Spectrier)',spec:'เปลี่ยนธาตุเป็น พลังจิต/ผี ผสานความสามารถ As One (Unnerve + Grim Neigh) ความเร็วและโจมตีพิเศษสูงมาก พร้อมท่า Astral Barrage'},
+  'palafin-hero':{cat:'ร่างฮีโร (Hero Form)',cond:'สลับตัวออกจากสนามต่อสู้แล้วกลับลงสนามอีกครั้งด้วยความสามารถ Zero to Hero',spec:'แปลงร่างเป็นซูเปอร์ฮีโรแห่งท้องทะเล ค่าโจมตีกายภาพพุ่งจาก 70 เป็น 160 และค่าพลังรวมพุ่งถึง 650'},
+  'terapagos-terastal':{cat:'ร่างเทรัสตัล (Terastal Form)',cond:'ลงสู่สนามต่อสู้ด้วยความสามารถพิเศษ Tera Shift',spec:'แผงคริสตัลบนกระดองส่องประกาย เปลี่ยนความสามารถเป็น Tera Shell ที่ทำให้ท่าโจมตีทุกชนิดที่โดนขณะเลือดเต็มกลายเป็นไม่ค่อยได้ผล (×0.5)'},
+  'terapagos-stellar':{cat:'ร่างสเตลลาร์ (Stellar Form)',cond:'กดใช้พลัง Terastallize กับเทราปากอสในการต่อสู้',spec:'ปลดปล่อยพลังธาตุ Stellar ขั้นสูงสุด ค่าพลังทุกด้านเพิ่มขึ้นอย่างมหาศาล และเปลี่ยนท่า Tera Starstorm ให้โจมตีโดนเป้าหมายทั้งหมด'}
+};
+
+function getFormDetailInfo(p,s){
+  const full=p.name.toLowerCase();
+  const base=s.name.toLowerCase();
+  const suffix=full.replace(base,'').replace(/^-/,'');
+  const title=suffix?fname(full,base):'ร่างปกติ (Standard Form)';
+  const ts=p.types.map(t=>TY[t.type.name][0]).join(' / ');
+  const bst=p.stats.reduce((a,b)=>b.base_stat+a,0);
+  const abs=p.abilities.map(a=>abTh(a.ability.name)).join(', ');
+
+  if(SPECIFIC_FORM_INFO[full]){
+    const sp=SPECIFIC_FORM_INFO[full];
+    return{
+      title,
+      category:sp.cat,
+      condition:normalizeEnTermsInThai(sp.cond),
+      special:normalizeEnTermsInThai(`${sp.spec} (ธาตุ: ${ts} · ค่าพลังรวม ${bst})`)
+    };
+  }
+  if(!suffix){
+    const hasAlts=s.varieties&&s.varieties.length>1;
+    return{
+      title:'ร่างปกติ (Standard Form)',
+      category:'ฟอร์มพื้นฐานดั้งเดิม',
+      condition:'เป็นร่างเริ่มต้นตามธรรมชาติของสายพันธุ์นี้ ไม่ต้องใช้ไอเทมหรือเงื่อนไขพิเศษ',
+      special:hasAlts
+        ?`แสดงศักยภาพมาตรฐานของสายพันธุ์ (ธาตุ ${ts} · ค่าพลังรวม ${bst} · ความสามารถ ${abs}) และสามารถเปลี่ยนไปเป็นฟอร์มพิเศษอื่นอีก ${s.varieties.length-1} ฟอร์มเพื่อปรับกลยุทธ์การต่อสู้`
+        :`เป็นฟอร์มเดียวของสายพันธุ์นี้ (ธาตุ ${ts} · ค่าพลังรวม ${bst} · ความสามารถ ${abs})`
+    };
+  }
+  if(suffix.startsWith('mega')){
+    const stone=cap(base)+'ite'+(suffix.endsWith('-x')?' X':suffix.endsWith('-y')?' Y':'');
+    return{
+      title,
+      category:'วิวัฒนาการเมก้า (Mega Evolution)',
+      condition:`ให้ถือเมก้าสโตน (${stone}) แล้วกดปุ่ม Mega Evolution ระหว่างการต่อสู้ (จำกัด 1 ครั้งต่อศึก)`,
+      special:`ปลดปล่อยพลังงานวิวัฒนาการชั่วคราว เพิ่มค่าพลังรวมเป็น ${bst} (ธาตุ ${ts}) และเปลี่ยนความสามารถพิเศษเป็น ${abs}`
+    };
+  }
+  if(suffix==='gmax'){
+    return{
+      title,
+      category:'กิกันตะแมกซ์ (Gigantamax)',
+      condition:'ใช้พลัง Dynamax ในพื้นที่ Power Spot กับตัวที่มีสัญลักษณ์ Gigantamax Factor (คงสภาพ 3 เทิร์น)',
+      special:`ขยายร่างยักษ์พร้อมเปลี่ยนรูปลักษณ์เฉพาะตัว เพิ่มพลังชีวิตสูงสุดชั่วคราว และเปลี่ยนท่าโจมตีธาตุหลักให้กลายเป็นท่าไม้ตาย G-Max Move สุดอลังการ`
+    };
+  }
+  if(suffix==='alola'){
+    return{
+      title,
+      category:'ร่างประจำภูมิภาคอโลลา (Alolan Form)',
+      condition:'พบและวิวัฒนาการในภูมิภาคอโลลา (Alola) ที่เต็มไปด้วยหมู่เกาะเขตร้อน',
+      special:`ปรับตัวเข้ากับสภาพแวดล้อมของหมู่เกาะอโลลาจนเปลี่ยนธาตุเป็น ${ts} และได้ความสามารถพิเศษ ${abs} เพื่อความอยู่รอด`
+    };
+  }
+  if(suffix==='galar'){
+    return{
+      title,
+      category:'ร่างประจำภูมิภาคกาลาร์ (Galarian Form)',
+      condition:'พบและวิวัฒนาการในภูมิภาคกาลาร์ (Galar) ที่มีสภาพอากาศและระบบนิเวศเฉพาะตัว',
+      special:`วิวัฒนาการให้เข้ากับภูมิประเทศของกาลาร์ เปลี่ยนธาตุเป็น ${ts} ความสามารถพิเศษ ${abs} และบางสายพันธุ์สามารถวิวัฒนาการต่อไปยังร่างใหม่ได้`
+    };
+  }
+  if(suffix==='hisui'){
+    return{
+      title,
+      category:'ร่างประจำภูมิภาคฮิซุย (Hisuian Form)',
+      condition:'พบและวิวัฒนาการในภูมิภาคฮิซุยโบราณ (Hisui) ท่ามกลางธรรมชาติอันโหดร้าย',
+      special:`พัฒนาร่างให้ทนทานต่อสภาพอากาศสุดขั้วของฮิซุย เปลี่ยนธาตุเป็น ${ts} ความสามารถ ${abs} และมีท่าโจมตีเฉพาะตัว`
+    };
+  }
+  if(suffix.startsWith('paldea')){
+    return{
+      title,
+      category:'ร่างประจำภูมิภาคพาลเดีย (Paldean Form)',
+      condition:'พบและวิวัฒนาการในภูมิภาคพาลเดีย (Paldea)',
+      special:`ปรับเปลี่ยนสรีระและธาตุให้เข้ากับระบบนิเวศของพาลเดีย มีธาตุ ${ts} และความสามารถพิเศษ ${abs}`
+    };
+  }
+  if(suffix==='therian'){
+    return{
+      title,
+      category:'ร่างสัตว์ศักดิ์สิทธิ์ (Therian Forme)',
+      condition:'ใช้ไอเทม Reveal Glass ส่องสะท้อนเพื่อสลับระหว่างร่างอวตารและร่างสัตว์ศักดิ์สิทธิ์',
+      special:`ปลดปล่อยรูปลักษณ์สัตว์เทพที่แท้จริง ปรับกระจายค่าพลังใหม่ (ค่าพลังรวม ${bst}) และเปลี่ยนความสามารถพิเศษเป็น ${abs}`
+    };
+  }
+  if(suffix==='incarnate'){
+    return{
+      title,
+      category:'ร่างอวตาร (Incarnate Forme)',
+      condition:'ร่างพื้นฐานหรือใช้ไอเทม Reveal Glass สลับกลับมาจากร่างสัตว์ศักดิ์สิทธิ์',
+      special:`คงรูปลักษณ์เทพเจ้าผู้ควบคุมธรรมชาติ ธาตุ ${ts} และความสามารถพิเศษ ${abs}`
+    };
+  }
+  if(suffix==='origin'){
+    return{
+      title,
+      category:'ร่างดั้งเดิม (Origin Forme)',
+      condition:'ถือไอเทมประจำตัว (Adamant Crystal / Lustrous Globe / Griseous Core)',
+      special:`คืนสู่รูปลักษณ์ดั้งเดิมแห่งมิติเวลาและอวกาศ ปรับสัดส่วนค่าพลังใหม่ (รวม ${bst}) และเสริมอานุภาพท่าไม้ตายประจำตัว`
+    };
+  }
+  if(suffix.includes('mask')){
+    const maskMap={teal:'Teal Mask (หน้ากากเขียวเริ่มต้น)',wellspring:'Wellspring Mask (หน้ากากบ่อน้ำ)',hearthflame:'Hearthflame Mask (หน้ากากเตาไฟ)',cornerstone:'Cornerstone Mask (หน้ากากศิลาฐานราก)'};
+    const mName=maskMap[suffix]||title;
+    return{
+      title,
+      category:'ร่างสวมหน้ากาก (Ogerpon Mask)',
+      condition:`ให้สวมใส่หน้ากาก ${mName}`,
+      special:`เปลี่ยนธาตุเป็น ${ts} เปลี่ยนธาตุของท่าไม้ตาย Ivy Cudgel และได้ความสามารถพิเศษ ${abs} (เมื่อกด Terastallize จะได้ความสามารถ Embody Aspect เพิ่มค่าพลัง)`
+    };
+  }
+  if(suffix==='bloodmoon'){
+    return{
+      title,
+      category:'ร่างพระจันทร์สีเลือด (Bloodmoon)',
+      condition:'กิราตินา/กาจิกุมะที่ล่องลอยข้ามทะเลมายังดินแดนคิตาคามิและอาบแสงจันทร์สีเลือดจนกลายพันธุ์เป็นสายพันธุ์พิเศษ (ไม่สามารถเปลี่ยนกลับร่างเดิมได้)',
+      special:`เปลี่ยนจากสายโจมตีกายภาพเป็นสายโจมตีพิเศษเต็มตัว ได้ความสามารถ Mind's Eye ที่โจมตีโดนธาตุผีได้ และมีท่าไม้ตาย Blood Moon`
+    };
+  }
+  if(suffix==='dusk'||suffix==='midnight'||suffix==='midday'){
+    const condMap={
+      midday:'วิวัฒนาการจากอิวังโค (Rockruff) ในช่วงเวลากลางวัน',
+      midnight:'วิวัฒนาการจากอิวังโค (Rockruff) ในช่วงเวลากลางคืน',
+      dusk:'วิวัฒนาการจากอิวังโคที่มีความสามารถ Own Tempo ในช่วงเวลาพลบค่ำ (Dusk)'
+    };
+    return{
+      title,
+      category:'ร่างวิวัฒนาการตามช่วงเวลา',
+      condition:condMap[suffix]||'วิวัฒนาการตามช่วงเวลาที่กำหนด',
+      special:`มีรูปลักษณ์ สไตล์การต่อสู้ ค่าพลัง (รวม ${bst}) และความสามารถพิเศษ ${abs} ที่แตกต่างจากร่างช่วงเวลาอื่นอย่างชัดเจน`
+    };
+  }
+  if(suffix==='amped'||suffix==='low-key'){
+    return{
+      title,
+      category:'ร่างตามนิสัย (Nature Form)',
+      condition:suffix==='amped'?'วิวัฒนาการจากเอเลซันที่มีนิสัยร่าเริง/ใจร้อน (เช่น Hardy, Brave, Adamant, Jolly)':'วิวัฒนาการจากเอเลซันที่มีนิสัยสุขุม/เยือกเย็น (เช่น Lonely, Bold, Modest, Timid)',
+      special:`รูปแบบการดีดกระแสไฟฟ้าบนหน้าอกและความสามารถซ่อนเร้น/ท่าที่เรียนรู้ต่างกัน (ธาตุ ${ts} · ความสามารถ ${abs})`
+    };
+  }
+  if(suffix==='ice'||suffix==='noice'){
+    return{
+      title,
+      category:'ฟอร์มก้อนน้ำแข็ง (Ice Face)',
+      condition:suffix==='ice'?'เริ่มต้นการต่อสู้ หรือเข้าสู่สภาพอากาศพายุหิมะ (Snow)':'ถูกโจมตีด้วยท่ากายภาพ 1 ครั้งจนก้อนน้ำแข็งบนหัวแตกออก',
+      special:suffix==='ice'?'ก้อนน้ำแข็งช่วยรับความเสียหายจากท่ากายภาพครั้งแรกแทนได้ 1 ครั้ง':'ก้อนน้ำแข็งแตกออกทำให้ตัวเบาขึ้น ค่าความเร็วพุ่งสูงจาก 50 เป็น 130 ทันที'
+    };
+  }
+  if(suffix==='full-belly'||suffix==='hangry'){
+    return{
+      title,
+      category:'โหมดความหิว (Hunger Switch)',
+      condition:'สลับฟอร์มอัตโนมัติในทุกๆ จบเทิร์นด้วยความสามารถพิเศษ Hunger Switch',
+      special:suffix==='full-belly'?'โหมดอิ่มท้อง ท่าประจำตัว Aura Wheel จะเป็นธาตุไฟฟ้า':'โหมดหิวโซ อารมณ์แปรปรวนและเปลี่ยนท่า Aura Wheel ให้กลายเป็นธาตุความมืด'
+    };
+  }
+  if(suffix==='pom-pom'||suffix==='pau'||suffix==='sensu'||suffix==='baile'){
+    const nectarMap={baile:'Red Nectar (น้ำหวานสีแดง)',pom:'Yellow Nectar (น้ำหวานสีเหลือง)',pau:'Pink Nectar (น้ำหวานสีชมพู)',sensu:'Purple Nectar (น้ำหวานสีม่วง)'};
+    const key=suffix.split('-')[0];
+    return{
+      title,
+      category:'สไตล์การเต้นรำ (Oricorio Style)',
+      condition:`ใช้ไอเทม ${nectarMap[key]||'Nectar'} เพื่อเปลี่ยนสไตล์การเต้น`,
+      special:`เปลี่ยนธาตุหลักเป็น ${ts} และเปลี่ยนธาตุของท่าไม้ตาย Revelation Dance ให้ตรงกับสไตล์การเต้น`
+    };
+  }
+  if(suffix.includes('plumage')||suffix.includes('family')||suffix.includes('segment')||suffix.includes('curly')||suffix.includes('droopy')||suffix.includes('stretchy')||['small','average','large','super'].includes(suffix)){
+    return{
+      title,
+      category:'ความหลากหลายทางสายพันธุ์ (Variation)',
+      condition:'เกิดจากพันธุกรรมหรือถิ่นที่อยู่อาศัยตามธรรมชาติตั้งแต่จับได้หรือวิวัฒนาการ',
+      special:`มีรูปลักษณ์และขนาดที่เป็นเอกลักษณ์ (ธาตุ ${ts} · ค่าพลังรวม ${bst} · ความสามารถ ${abs})${['small','average','large','super'].includes(suffix)?' โดยขนาดที่ใหญ่ขึ้นจะมีพลังชีวิตสูงขึ้นแต่ความเร็วลดลง':''}`
+    };
+  }
+  return{
+    title,
+    category:'ฟอร์มพิเศษ (Special Form)',
+    condition:'เปลี่ยนฟอร์มผ่านไอเทมเฉพาะตัว ความสามารถพิเศษ สภาพแวดล้อม หรือการวิวัฒนาการเฉพาะภูมิภาค',
+    special:`ปรับเปลี่ยนรูปลักษณ์และคุณสมบัติการต่อสู้เป็นธาตุ ${ts} ค่าพลังรวม ${bst} และความสามารถพิเศษ ${abs}`
+  };
+}
+
 function draw(p,s,opts={}){
   const{fromScan=false,noNarrate=false}=typeof opts==='boolean'?{fromScan:opts}:opts;
   stopVoice();
@@ -1283,6 +1524,7 @@ function draw(p,s,opts={}){
   const ts=p.types.map(t=>t.type.name),id=s.id;
   const gn=thaiGenus(p,s);
   const form=p.name!==s.name?fname(p.name,s.name):'';
+  const formInfo=getFormDetailInfo(p,s);
   const artSrc=(p.sprites&&p.sprites.other&&p.sprites.other['official-artwork']&&p.sprites.other['official-artwork'].front_default)||`${SP}other/official-artwork/${pid}.png`;
   const artBase=`${SP}other/official-artwork/${id}.png`;
   const bst=p.stats.reduce((a,b)=>b.base_stat+a,0);
@@ -1301,9 +1543,20 @@ function draw(p,s,opts={}){
     ?`<div class="subh">🎮 ปรากฏตัวในเกมภาค (${verList.length} ภาค)</div><div class="va-list">${verList.map(v=>`<span class="va-chip">${verTh(v)}</span>`).join('')}</div>`
     :'';
 
-  const fm=s.varieties.length>1?`<div class="subh">✨ ร่างอื่นๆ (${s.varieties.length})</div><div class="fms">${s.varieties.map(v=>{
+  const currentFormCardHtml=s.varieties.length>1
+    ?`<div class="form-card">
+        <div class="form-card-head">
+          <span class="form-card-title">🔄 ฟอร์มปัจจุบัน: ${formInfo.title}</span>
+          <span class="form-badge">${formInfo.category}</span>
+        </div>
+        <div class="form-row"><b>เงื่อนไขการเปลี่ยนฟอร์ม:</b> ${formInfo.condition}</div>
+        <div class="form-row"><b>ความพิเศษของฟอร์ม:</b> ${formInfo.special}</div>
+      </div>`
+    :'';
+
+  const fm=s.varieties.length>1?`<div class="subh">✨ ร่างอื่นๆ (${s.varieties.length}) — แตะเพื่อสลับดูและอ่านรายละเอียด</div><div class="fms">${s.varieties.map(v=>{
     const vid=v.pokemon.url.split('/').filter(Boolean).pop();
-    return `<button class="fm${v.pokemon.name==p.name?' on':''}" data-a="form" data-n="${v.pokemon.name}"><img src="${SP}other/official-artwork/${vid}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${SP}${vid}.png'}else{this.onerror=null;this.src='${artBase}'}" alt=""><span>${fname(v.pokemon.name,s.name)}</span></button>`}).join('')}</div>`:'';
+    return `<button class="fm${v.pokemon.name==p.name?' on':''}" data-a="form" data-n="${v.pokemon.name}"><img src="${SP}other/official-artwork/${vid}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${SP}${vid}.png'}else{this.onerror=null;this.src='${artBase}'}" alt=""><span>${fname(v.pokemon.name,s.name)}</span></button>`}).join('')}</div><div id="allFormsDetail"></div>`:'';
 
   const cry=p.cries&&p.cries.latest?`<button data-a="cry" data-u="${p.cries.latest}">🔊 เสียงร้อง</button>`:'';
 
@@ -1341,6 +1594,7 @@ function draw(p,s,opts={}){
     <div class="dex-entry-card">
       <div class="dex-entry-head"><span>📟 บันทึกสมุดภาพโปเกเด็ค</span><span class="dex-entry-tag">${gn}</span></div>
       <p class="dex-entry-text">${dexEntryText}</p>
+      ${currentFormCardHtml}
     </div>
     <div class="sz">
       <div><small>ส่วนสูง</small><b>${p.height/10} ม.</b></div>
@@ -1366,6 +1620,22 @@ function draw(p,s,opts={}){
     <div id="mvBox"></div>
   </div>
   </div>`;
+
+  if(s.varieties.length>1){
+    Promise.all(s.varieties.map(v=>J(`${A}/pokemon/${v.pokemon.name}`))).then(vList=>{
+      const box=$('#allFormsDetail');
+      if(pid!=p.id||!box)return;
+      box.innerHTML=vList.map(vp=>{
+        const info=getFormDetailInfo(vp,s);
+        const isCur=vp.name===p.name;
+        return `<div class="form-list-item${isCur?' on':''}" data-a="form" data-n="${vp.name}">
+          <div class="fl-top"><span>${isCur?'▶ ':''}${info.title}</span><span class="form-badge">${info.category}</span></div>
+          <div class="fl-sub"><b>เงื่อนไข:</b> ${info.condition}</div>
+          <div class="fl-sub"><b>ความพิเศษ:</b> ${info.special}</div>
+        </div>`;
+      }).join('');
+    }).catch(()=>{});
+  }
 
   J(s.evolution_chain.url).catch(()=>{});
   if(p.forms.length>1)Promise.all(p.forms.map(x=>J(x.url))).then(fs=>{
