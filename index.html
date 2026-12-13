@@ -45,6 +45,7 @@ input:focus{border-color:var(--blue)}
 .c img{width:80px;height:80px;image-rendering:pixelated;background:radial-gradient(#1e293b,transparent 70%)}
 .c small{color:var(--mut);font-size:.7rem}
 .c span{font-size:.78rem;font-weight:600;text-align:center;word-break:break-word;line-height:1.25}
+.c .en-nm{font-style:normal;font-size:.66rem;color:var(--mut);text-align:center;word-break:break-word;line-height:1.2;margin-top:2px}
 dialog{width:min(620px,94vw);max-height:92vh;background:#10172a;color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#000b}
 .ld{text-align:center;padding:30px;color:var(--mut);line-height:1.6}
@@ -172,6 +173,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 .scr img{width:min(56vw,230px);height:min(56vw,230px);object-fit:contain;filter:drop-shadow(0 10px 14px #000a);position:relative;z-index:1}
 .scr h2{font-size:1.5rem;margin:0;color:#fff;text-shadow:0 0 14px #34d39988;position:relative;z-index:1}
 .scr h2 small{font-size:.8rem;color:#a7f3d0}
+.scr .scr-en{font-size:.9rem;font-weight:600;color:#bae6fd;margin:2px 0 3px;letter-spacing:.2px;position:relative;z-index:1}
 .scr .gn{color:#a7f3d0;font-size:.85rem;margin:2px 0 8px;min-height:1.2em;position:relative;z-index:1}
 .scr .t{position:relative;z-index:1}
 .boot{padding:70px 10px;color:#6ee7b7;animation:pulse 1.2s infinite;position:relative;z-index:1}
@@ -248,6 +250,7 @@ dialog#pickDlg:not([open]){display:none}
 .pk-opt img{width:56px;height:56px;image-rendering:pixelated}
 .pk-opt small{font-size:.66rem;color:var(--mut)}
 .pk-opt span{font-size:.75rem;font-weight:600;text-align:center;line-height:1.2}
+.pk-opt .en-nm{font-style:normal;font-size:.63rem;color:var(--mut);text-align:center;line-height:1.15;margin-top:1px}
 
 .cmp-win{margin:12px 0;padding:14px;border-radius:20px;border:1.5px solid #ffffff35;background:linear-gradient(135deg,#fbbf2426,#ef444426);text-align:center}
 .cmp-win.w0{background:linear-gradient(135deg,#38bdf81c,#8b5cf61c)}
@@ -425,7 +428,7 @@ const TH_PK={
 bulbasaur:'ฟุชิกิดาเนะ',ivysaur:'ฟุชิกิโซ',venusaur:'ฟุชิกิบานะ',charmander:'ฮิโตคาเงะ',charmeleon:'ลิซาร์โดะ',charizard:'ลิซาร์ดอน',squirtle:'เซนิกาเมะ',wartortle:'คาเมล',blastoise:'คาเม็กซ์',
 caterpie:'คาเตอร์ปี',metapod:'ทรานเซล',butterfree:'บัตเตอร์ฟรี',weedle:'บีเดิล',kakuna:'โคคูน',beedrill:'สเปียร์',pidgey:'ป็อปโปะ',pidgeotto:'พีเจียน',pidgeot:'พีเจียต',
 rattata:'โครัตตา',raticate:'รัตตา',spearow:'โอนิสึซึเมะ',fearow:'โอนิดริล',ekans:'อาร์โบ',arbok:'อาร์บ็อก',pikachu:'พิคาชู',raichu:'ไรชู',sandshrew:'แซนด์',sandslash:'แซนด์แพน',
-'nidoran-f':'นิโดรันเพศเมีย',nidorina:'นิโดรีนา',nidoqueen:'นิโดควีน','nidoran-m':'นิโดรันเพศผู้',nidorino:'นิโดรีโน',nidoking:'นิโดคิง',clefairy:'ปิปปี',clefable:'ปิกซี',vulpix:'โรคอน',ninetales:'คิวคอน',
+'nidoran-f':'นิโดรัน♀',nidorina:'นิโดรีนา',nidoqueen:'นิโดควีน','nidoran-m':'นิโดรัน♂',nidorino:'นิโดรีโน',nidoking:'นิโดคิง',clefairy:'ปิปปี',clefable:'ปิกซี',vulpix:'โรคอน',ninetales:'คิวคอน',
 jigglypuff:'พูริน',wigglytuff:'พูคูริน',zubat:'ซูแบท',golbat:'โกลแบท',oddish:'นาโซโนะคุสะ',gloom:'คุไซฮานะ',vileplume:'รัฟเฟรเซีย',paras:'พารัส',parasect:'พาราเซ็คท์',venonat:'คองปัง',venomoth:'มอร์ฟอน',
 diglett:'ดิกดา',dugtrio:'ดักทริโอ',meowth:'เนียส',persian:'เปอร์เซียน',psyduck:'โคดัก',golduck:'โกลดัก',mankey:'แมนคี',primeape:'โอโคริซารุ',growlithe:'การ์ดี',arcanine:'วินดี',
 poliwag:'เนียวโรโมะ',poliwhirl:'เนียวโรโซ',poliwrath:'เนียวโรบอน',abra:'เคซี',kadabra:'ยุนเกเรอร์',alakazam:'ฟูดิน',machop:'วันริกี',machoke:'โกริกี',machamp:'ไคริกี',
@@ -433,7 +436,7 @@ bellsprout:'มาดาซึโบมิ',weepinbell:'อุซึด้ง',v
 slowpoke:'ยาดง',slowbro:'ยาโดรัน',magnemite:'คอยล์',magneton:'แรคอยล์',farfetchd:'คาโมเนกิ',doduo:'โดโด',dodrio:'โดโดริโอ',seel:'เพาเวา',dewgong:'จูกอน',grimer:'เบโตเบเตอร์',muk:'เบโตเบตอน',
 shellder:'เชลเดอร์',cloyster:'พาร์เชน',gastly:'โกส',haunter:'โกสท์',gengar:'เก็งการ์',onix:'อิวาร์ค',drowzee:'สลีป',hypno:'สลีปเปอร์',krabby:'แครบ',kingler:'คิงเลอร์',
 voltorb:'บิริริดามา',electrode:'มารุมายน์',exeggcute:'ทามาทามะ',exeggutor:'นัชชี',cubone:'คาราคาระ',marowak:'การะการะ',hitmonlee:'ซาวามูลาร์',hitmonchan:'เอบิวาลาร์',lickitung:'เบโรริงกา',
-koffing:'โดกาซ',weezing:'มาตาโดกัซ',rhyhorn:'ไซฮอร์น',rhydon:'ไซดอน',chansey:'ลัคกี',tangela:'มอนจารา',kangaskhan:'การูรา',horsea:'ทัตทู',seadra:'ซีดรา',goldeen:'โทซาคินโตะ',seaking:'อากูมาโอ',
+koffing:'โดกาซ',weezing:'มาตาโดกัซ',rhyhorn:'ไซฮอร์น',rhydon:'ไซดอน',chansey:'ลัคกี',tangela:'มอนจารา',kangaskhan:'การูรา',horsea:'ทัตทู',seadra:'ซีดรา',goldeen:'โทซาคินโตะ',seaking:'อซึมาโอ',
 staryu:'ฮิโตเดมัน',starmie:'สตาร์มี','mr-mime':'บาร์เรียด',scyther:'สไตรค์',jynx:'รูจูลา',electabuzz:'เอเลบู',magmar:'บูเบอร์',pinsir:'ไคลอส',tauros:'เคนทารอส',magikarp:'คอยคิง',gyarados:'เกียราดอส',
 lapras:'ลาพลาซ',ditto:'เมตามอน',eevee:'อีวุย',vaporeon:'ชาวเวอร์ส',jolteon:'ธันเดอร์ส',flareon:'บูสเตอร์',porygon:'โพรีกอน',omanyte:'ออมไนท์',omastar:'ออมสตาร์',kabuto:'คาบูโตะ',kabutops:'คาบูท็อปส์',
 aerodactyl:'พเทอรา',snorlax:'คาบิกอน',articuno:'ฟรีเซอร์',zapdos:'ธันเดอร์',moltres:'ไฟเยอร์',dratini:'มินิริว',dragonair:'ฮาคุริว',dragonite:'ไคริว',mewtwo:'มิวทู',mew:'มิว',
@@ -443,7 +446,7 @@ pichu:'พิชู',cleffa:'ปี',igglybuff:'พูพูริน',togepi:'�
 hoppip:'ฮาเน็กโกะ',skiploom:'โปป็อกโกะ',jumpluff:'วาตัคโกะ',aipom:'เอย์ปาม',sunkern:'ฮิมานัทส์',sunflora:'คิมาวาริ',yanma:'ยันยันมา',wooper:'อูปา',quagsire:'นูโอ',espeon:'เอฟี',umbreon:'แบล็กกี',murkrow:'ยามิคาราซึ',slowking:'ยาโดคิง',
 misdreavus:'มูมา',unown:'อันโนน',wobbuffet:'โซนานส์',girafarig:'คิรินริกิ',pineco:'คุนุกิดามะ',forretress:'ฟอเรทอส',dunsparce:'โนก็อจจิ',gligar:'ไกลเกอร์',steelix:'ฮากาเนล',snubbull:'บลู',granbull:'แกรนบูล',qwilfish:'ฮารีเซ็น',scizor:'ฮัซซัม',
 shuckle:'สึโบสึโบะ',heracross:'เฮราครอส',sneasel:'นิวลา',teddiursa:'ฮิเมกุมะ',ursaring:'ริงกุมะ',slugma:'มักมัก',magcargo:'มักคาร์โก',swinub:'อุริมู',piloswine:'อิโนมู',corsola:'ซานีโกะ',remoraid:'เทปโปโอ',octillery:'โอคุตัน',delibird:'เดลิเบิร์ด',mantine:'แมนไทน์',skarmory:'แอร์มุโด',
-houndour:'เดลวิล',houndoom:'เฮลการ์',kingdra:'คิงดรา',phanpy:'โกมาโซ',donphan:'ดอนแฟน',porygon2:'โพรีกอน 2',stantler:'โอโดชิชิ',smeargle:'โดเบิล',tyrogue:'บัลกี',hitmontop:'คาโปเอร่า',smoochum:'มุจูล',elekid:'เอเลคิด',magby:'บูบี',miltank:'มิลแทงก์',blissey:'แฮปปีนัส',
+houndour:'เดลวิล',houndoom:'เฮลการ์',kingdra:'คิงดรา',phanpy:'โกมาโซ',donphan:'ดอนแฟน',porygon2:'โพรีกอน2',stantler:'โอโดชิชิ',smeargle:'โดเบิล',tyrogue:'บัลกี',hitmontop:'คาโปเอรา',smoochum:'มุจูล',elekid:'เอเลคิด',magby:'บูบี',miltank:'มิลแทงก์',blissey:'แฮปปีนัส',
 raikou:'ไรโค',entei:'เอ็นเต',suicune:'ซุยคูน',larvitar:'โยกิราส',pupitar:'ซานากิราส',tyranitar:'บันกิราส',lugia:'ลูเกีย','ho-oh':'โฮโอ',celebi:'เซเลบี',
 treecko:'คิโมริ',grovyle:'จุปไทล์',sceptile:'จูไคน์',torchic:'อาชาโมะ',combusken:'วาคาชาโมะ',blaziken:'บาชาโมะ',mudkip:'มิซึโกโร',marshtomp:'นูมาโคร',swampert:'ลากูลาร์จ',
 poochyena:'โปชิเอนา',mightyena:'กราเอนา',zigzagoon:'จิกุซากุมะ',linoone:'มัสซุกุมะ',wurmple:'เคมุสโสะ',silcoon:'คาราซาริส',beautifly:'อาเกฮันท์',cascoon:'มายูลด์',dustox:'โดคุเคิล',lotad:'ฮาสึโบ',lombre:'ฮาสึเบรโร',ludicolo:'รุนปัปปา',seedot:'ทาเนโบ',nuzleaf:'โคโนฮานะ',shiftry:'ดาเทนกุ',
@@ -460,7 +463,7 @@ starly:'มุคคุรุ',staravia:'มุคคุเบิร์ด',star
 burmy:'มิโนมุจจิ',wormadam:'มิโนมาดาม',mothim:'การ์เมล',combee:'มิทซึฮันนี',vespiquen:'บีควิน',pachirisu:'พาจิริสึ',buizel:'บุยเซล',floatzel:'โฟลเซล',cherubi:'เชอรินโบ',cherrim:'เชอริม',shellos:'คารานาคุชิ',gastrodon:'ไทรโทดอน',ambipom:'เอเทโบธ',drifloon:'ฟูวันเต',drifblim:'ฟูวาไรด์',
 buneary:'มิมิโรล',lopunny:'มิมิล็อป',mismagius:'มูมาจิ',honchkrow:'ดอนคาราซึ',glameow:'เนียรมาร์',purugly:'บูเนียตโตะ',chingling:'รีชาน',stunky:'สกั๊งพู',skuntank:'สกั๊งแทงก์',bronzor:'โดมิเรอร์',bronzong:'โดทาคุน',bonsly:'อุโซฮาจิ','mime-jr':'มาเนเน',happiny:'พินพูคุ',chatot:'เพแรป',spiritomb:'มิคารูเงะ',
 gible:'ฟุคามารุ',gabite:'กาไบต์',garchomp:'กาเบรียส',munchlax:'กอนเบ',riolu:'ริโอลุ',lucario:'ลูคาริโอ',hippopotas:'ฮิปโปโปตัส',hippowdon:'คาบัลดอน',skorupi:'สกอร์ปี',drapion:'โดราเปียน',croagunk:'กูเรกกรู',toxicroak:'โดคูร็อก',carnivine:'มัสคิปปา',finneon:'เคโคอุโอะ',lumineon:'เนโอแลนท์',mantyke:'ทาแมนทา',
-snover:'ยูกิคาบูริ',abomasnow:'ยูกิโนโอ',weavile:'มานิวลา',magnezone:'จิบะคอยล์',lickilicky:'เบโรเบลท์',rhyperior:'โดไซดอน',tangrowth:'โมจัมโบ',electivire:'เอเลคิเบิล',magmortar:'บูเบิร์น',togekiss:'โทเกคิส',yanmega:'เมกะยันมา',leafeon:'ลีเฟีย',glaceon:'กราเซีย',gliscor:'ไกลออน',mamoswine:'แมมมู','porygon-z':'โพรีกอน-แซด',gallade:'เอรูเรโด',probopass:'ไดโนส',dusknoir:'โยโนวาร์',froslass:'ยูกิเมโนโกะ',rotom:'โรตอม',
+snover:'ยูกิคาบูริ',abomasnow:'ยูกิโนโอ',weavile:'มานิวลา',magnezone:'จิบะคอยล์',lickilicky:'เบโรเบลท์',rhyperior:'โดไซดอน',tangrowth:'โมจัมโบ',electivire:'เอเลคิเบิล',magmortar:'บูเบิร์น',togekiss:'โทเกคิส',yanmega:'เมกะยันมา',leafeon:'ลีเฟีย',glaceon:'กราเซีย',gliscor:'ไกลออน',mamoswine:'แมมมู','porygon-z':'โพรีกอน-Z',gallade:'เอรูเรโด',probopass:'ไดโนส',dusknoir:'โยโนวาร์',froslass:'ยูกิเมโนโกะ',rotom:'โรตอม',
 uxie:'ยุกซี',mesprit:'เอ็มริต',azelf:'อักนอม',dialga:'ดีอัลกา',palkia:'พัลเกีย',heatran:'ฮีทรัน',regigigas:'เรจิกิกัส',giratina:'กิราตินา',cresselia:'เครสเซเลีย',phione:'ฟีโอเน',manaphy:'มานาฟี',darkrai:'ดาร์กไร',shaymin:'เชมิน',arceus:'อาร์เซอุส',
 victini:'วิคทินี',snivy:'สึทาจะ',servine:'จาโนวี',serperior:'จาโรดา',tepig:'โพคาบู',pignite:'จาโอบู',emboar:'เอ็นบูโอ',oshawott:'มิจูมารุ',dewott:'ฟุตาจิมารุ',samurott:'ไดเคนคิ',
 patrat:'มิเนซึมิ',watchog:'มิลฮ็อก',lillipup:'โยเทอรี',herdier:'ฮาเดอเรีย',stoutland:'มูแลนด์',purrloin:'โจโรเนโกะ',liepard:'เลพัลดัส',pansage:'ยานัปปุ',simisage:'ยานักกี',pansear:'บาอัปปุ',simisear:'บาอักกี',panpour:'ฮิยัปปุ',simipour:'ฮิยักกี',munna:'มุนนา',musharna:'มุชาร์นา',pidove:'มาเมพาโตะ',tranquill:'ฮาโตโบ',unfezant:'เคนโฮโร',
@@ -472,7 +475,7 @@ karrablast:'คาบุรุโมะ',escavalier:'ชูวาลโก',foon
 elgyem:'ริเกรย์',beheeyem:'โอเบม',litwick:'ฮิโตโมชิ',lampent:'แลมพูลา',chandelure:'แชนเดลา',axew:'คิบาโกะ',fraxure:'โอโนนโดะ',haxorus:'โอโนโนคุส',cubchoo:'คุมะชุน',beartic:'ซึนแบร์',cryogonal:'ฟรีจิโอ',shelmet:'โชโบมากิ',accelgor:'อากิลเดอร์',stunfisk:'มักเกียว',mienfoo:'โคโจฟู',mienshao:'โคโจโด',druddigon:'คริมแกน',golett:'โกบิต',golurk:'โกลูก',
 pawniard:'โคมาทานา',bisharp:'คิริคิซัน',bouffalant:'บัฟฟรอน',rufflet:'วาชิบอน',braviary:'วอร์เกิล',vullaby:'วัลไช',mandibuzz:'วัลจีนา',heatmor:'คุยทาแรน',durant:'ไอแอนท์',deino:'โมโนซึ',zweilous:'จิเฮด',hydreigon:'ซาซันดรา',larvesta:'เมรัลบา',volcarona:'อุลกามอธ',
 cobalion:'โคบาลออน',terrakion:'เทราคิออน',virizion:'วิริซิออน',tornadus:'ทอร์เนลอส',thundurus:'โวลทูลอส',reshiram:'เรชิรัม',zekrom:'เซครอม',landorus:'แลนโดลอส',kyurem:'คิวเรม',keldeo:'เคลดิโอ',meloetta:'เมโลเอตตา',genesect:'เกโนเซ็กท์',
-chespin:'ฮาริมารอน',quilladin:'ฮาริโบ้ก',chesnaught:'บริการอน',fennekin:'ฟ็อกโกะ',braixen:'เทลนาร์',delphox:'มาฟ็อกซี',froakie:'เคโระมัตสึ',frogadier:'เกโคกาชิระ',greninja:'เก็กโคงะ',
+chespin:'ฮาริมารอน',quilladin:'ฮาริโบก',chesnaught:'บริการอน',fennekin:'ฟ็อกโกะ',braixen:'เทลนาร์',delphox:'มาฟ็อกซี',froakie:'เคโระมัตสึ',frogadier:'เกโคกาชิระ',greninja:'เก็กโคงะ',
 bunnelby:'โฮรุบี',diggersby:'โฮรุโดะ',fletchling:'ยายาโคมะ',fletchinder:'ฮิโนยาโคมะ',talonflame:'ไฟร์แอโรว์',scatterbug:'โคฟูคิมูชิ',spewpa:'โคฟูไร',vivillon:'วิวิยอง',litleo:'ชิชิโกะ',pyroar:'คาเอ็นจิชิ',flabebe:'ฟลาเบเบ',floette:'ฟลาเอตเต',florges:'ฟลอร์เจส',skiddo:'เมเอเคิล',gogoat:'โกโกท',pancham:'ยันชัม',pangoro:'โกรอนดา',furfrou:'ทริมเมียน',espurr:'เนียสเปอร์',meowstic:'เนียโอนิกซ์',
 honedge:'ฮิโตสึคิ',doublade:'นิดังกิล',aegislash:'กิลการ์ด',spritzee:'ชูชูป',aromatisse:'เฟรฟูวัน',swirlix:'เพรอปพัฟ',slurpuff:'เพโรรีม',inkay:'มาอีกะ',malamar:'คารามาเนโร',binacle:'คาเมเทเทะ',barbaracle:'กาเมโนเดส',skrelp:'คุซึโมะ',dragalge:'ดรามิดโร',clauncher:'อุเด็ปโป',clawitzer:'บลอสเตอร์',helioptile:'เอลิคิเทล',heliolisk:'เอเลซาร์ด',
 tyrunt:'ชิโกะรัส',tyrantrum:'กาจิโกรัส',amaura:'อามารัส',aurorus:'อามารูรูกา',sylveon:'นิมเฟีย',hawlucha:'ลูชาบูล',dedenne:'เดเด็นเนะ',carbink:'เมเลซี',goomy:'นูเมรา',sliggoo:'นูเมล',goodra:'นูเมลกอน',klefki:'เคลฟฟี',phantump:'โบคุเร',trevenant:'โอร็อต',pumpkaboo:'บาเค็จฉะ',gourgeist:'พัมป์จิน',bergmite:'คาจิโคจิ',avalugg:'เครเบส',noibat:'ออนแบท',noivern:'ออนเวิร์น',
@@ -480,7 +483,7 @@ xerneas:'เซอเนียส',yveltal:'อิเวลทอล',zygarde:'�
 rowlet:'โมคุโร',dartrix:'ฟุคุซึโร',decidueye:'จูไนเปอร์',litten:'เนียบี',torracat:'เนียฮีท',incineroar:'กาโอกาเอ็น',popplio:'อาชิมาริ',brionne:'โอชามาริ',primarina:'อาชิเรเน',
 pikipek:'สึสึเคระ',trumbeak:'เคระรัปปา',toucannon:'โดเดคาบาชิ',yungoos:'ยังกูส',gumshoos:'เดคากูส',grubbin:'อาโกจิมูชิ',charjabug:'เด็นจิมูชิ',vikavolt:'คุวากานอน',crabrawler:'มาเคนคานิ',crabominable:'เคเคนคานิ',oricorio:'โอโดริโดริ',cutiefly:'อาบูรี',ribombee:'อาบูริบอน',rockruff:'อิวังโค',lycanroc:'ลูกาลูกัน',wishiwashi:'โยวาชิ',mareanie:'ฮิโดอิเดะ',toxapex:'โดฮิโดอิเดะ',
 mudbray:'โดโรบังโค',mudsdale:'บันบาโดโร',dewpider:'ชิซึคุโมะ',araquanid:'โอนิชิซึคุโมะ',fomantis:'คาริคิริ',lurantis:'รารันเทส',morelull:'เนมาชู',shiinotic:'มาเชด',salandit:'ยาโทโมริ',salazzle:'เอ็นนิวท์',stufful:'นุยโคกุมะ',bewear:'คิเทรุกุมะ',bounsweet:'อามาคาจิ',steenee:'อามาไมโกะ',tsareena:'อามาโจ',comfey:'คิวาวา',oranguru:'ยาเรยูตัน',passimian:'นาเก็ตสึเคซารุ',
-wimpod:'โคโซคุมูชิ',golisopod:'กูโซคุมูฉะ',sandygast:'ซึนาบา',palossand:'ชิโรเดสนา',pyukumuku:'นามาโคบุชิ','type-null':'ไทป์นัล',silvally:'ซิลแวลลี',minior:'เมเทโอนอ',komala:'เน็คโคอาลา',turtonator:'บาคุกาเมส',togedemaru:'โทเกเดมารุ',mimikyu:'มิมิคคิว',bruxish:'ฮากิกิชิริ',drampa:'จิจีลอน',dhelmise:'ดาดาริน',
+wimpod:'โคโซคุมูชิ',golisopod:'กูโซคุมูฉะ',sandygast:'ซึนาบา',palossand:'ชิโรเดสนา',pyukumuku:'นามาโคบุชิ','type-null':'ไทป์: นัล',silvally:'ซิลแวลลี',minior:'เมเทโอนอ',komala:'เน็คโคอาลา',turtonator:'บาคุกาเมส',togedemaru:'โทเกเดมารุ',mimikyu:'มิมิคคิว',bruxish:'ฮากิกิชิริ',drampa:'จิจีลอน',dhelmise:'ดาดาริน',
 'jangmo-o':'จาราโค','hakamo-o':'จารังโก','kommo-o':'จารารังกา','tapu-koko':'คาปู โคเคโค','tapu-lele':'คาปู เทเทฟู','tapu-bulu':'คาปู บูลูลู','tapu-fini':'คาปู เรฮิเร',
 cosmog:'คอสม็อก',cosmoem:'คอสโมม',solgaleo:'โซลกาเลโอ',lunala:'ลูนาอาลา',nihilego:'อุซึรอยด์',buzzwole:'แมสซีบูน',pheromosa:'เฟโรเช',xurkitree:'เด็นจูโมคุ',celesteela:'เท็คคากูยะ',kartana:'คามิสึรุงิ',guzzlord:'อาคุจิคิง',necrozma:'เนครอสมา',magearna:'มาเกียนา',marshadow:'มาร์ชาโดว์',poipole:'เบเบนอม',naganadel:'อาโกยอน',stakataka:'สึนเดสึนเดะ',blacephalon:'ซูกาโดน',zeraora:'เซราโอรา',meltan:'เมลตัน',melmetal:'เมลเมทัล',
 grookey:'ซารุโนริ',thwackey:'บาจินคี',rillaboom:'กอริลแลนเดอร์',scorbunny:'ฮิบานี',raboot:'แรบบิฟุต',cinderace:'เอสเบิร์น',sobble:'เมซซอน',drizzile:'จิเมเลียน',inteleon:'อินเทเลียน',
@@ -503,22 +506,102 @@ okidogi:'อีนีเนะ','munkidori':'มาชิมาชิระ',fez
 'gouging-fire':'ไฟทะลวง','raging-bolt':'สายฟ้าคำราม','iron-boulder':'ศิลาเหล็ก','iron-crown':'มงกุฎเหล็ก',terapagos:'เทราปากอส',pecharunt:'โมโมวาโร'
 };
 
+// รายชื่อสายพันธุ์มาตรฐานทั้ง 1,025 ตัวตามลำดับสมุดภาพแห่งชาติ
+const BASE_SLUGS=Object.keys(TH_PK);
+
+// ชื่อภาษาอังกฤษมาตรฐานสำหรับแสดงผล
+const EN_DISPLAY_SPECIAL={
+  'nidoran-f':'Nidoran♀','nidoran-m':'Nidoran♂',farfetchd:"Farfetch'd",sirfetchd:"Sirfetch'd",
+  'mr-mime':'Mr. Mime','mime-jr':'Mime Jr.','mr-rime':'Mr. Rime','ho-oh':'Ho-Oh',
+  porygon2:'Porygon2','porygon-z':'Porygon-Z',flabebe:'Flabébé','type-null':'Type: Null',
+  'jangmo-o':'Jangmo-o','hakamo-o':'Hakamo-o','kommo-o':'Kommo-o',
+  'wo-chien':'Wo-Chien','chien-pao':'Chien-Pao','ting-lu':'Ting-Lu','chi-yu':'Chi-Yu'
+};
+
+// แปลงชื่อที่ติดชื่อร่างเริ่มต้นจาก API (เช่น deoxys-normal, giratina-altered, mimikyu-disguised) กลับเป็นชื่อสายพันธุ์หลัก
+function getBaseSpeciesSlug(en){
+  if(!en)return'';
+  const k=en.toLowerCase().trim();
+  if(TH_PK[k])return k;
+  const parts=k.split('-');
+  for(let len=parts.length-1;len>=1;len--){
+    const prefix=parts.slice(0,len).join('-');
+    if(TH_PK[prefix])return prefix;
+  }
+  return k;
+}
+
 // ระบบถอดเสียงภาษาอังกฤษเป็นคำอ่านภาษาไทยที่ถูกต้องตามอักขรวิธี
 const PC={};
+// คำศัพท์เฉพาะทางและคำย่อที่คงรูปภาษาอังกฤษไว้เสมอ ไม่ถอดเสียงเป็นภาษาไทย
+const EN_KEEP_TERMS={
+  dna:'DNA',rna:'RNA',uv:'UV',ufo:'UFO',psi:'PSI',ai:'AI',cpu:'CPU',gpu:'GPU',
+  iq:'IQ',led:'LED',gps:'GPS',wifi:'Wi-Fi','wi-fi':'Wi-Fi','3d':'3D',
+  hp:'HP',pp:'PP',ko:'KO',tm:'TM',hm:'HM',tr:'TR',rks:'RKS',
+  co2:'CO2',h2o:'H2O',x:'X',y:'Y',z:'Z',
+  eon:'Eon',aura:'Aura',prism:'Prism',virtual:'Virtual',paradox:'Paradox',
+  mega:'Mega',gigantamax:'Gigantamax',primal:'Primal',ultra:'Ultra',
+  terastal:'Terastal',eternamax:'Eternamax',zen:'Zen'
+};
+
+// แปลงคำทับศัพท์ภาษาไทยที่เพี้ยนให้กลับเป็นคำภาษาอังกฤษที่เหมาะสมโดยอัตโนมัติ
+function normalizeEnTermsInThai(str){
+  if(!str)return'';
+  let s=String(str);
+  const rules=[
+    [/โพรีกอน[\s-]?แซด/g,'โพรีกอน-Z'],
+    [/อัลตราบีสต์/g,'Ultra Beast'],
+    [/โปเกมอนพาราด็อกซ์/g,'โปเกมอน Paradox'],
+    [/พาราด็อกซ์/g,'Paradox'],
+    [/ดีเอ็นเอ/g,'DNA'],
+    [/อาร์เอ็นเอ/g,'RNA'],
+    [/รังสียูวี/g,'รังสี UV'],
+    [/แสงยูวี/g,'แสง UV'],
+    [/(^|[^ก-๛])ยูวี(?=$|[^ก-๛])/g,'$1UV'],
+    [/ยูเอฟโอ/g,'UFO'],
+    [/(^|[^ก-๛])เอไอ(?=$|[^ก-๛])/g,'$1AI'],
+    [/ซีพียู/g,'CPU'],
+    [/จีพียู/g,'GPU'],
+    [/ไอคิว/g,'IQ'],
+    [/แอลอีดี/g,'LED'],
+    [/จีพีเอส/g,'GPS'],
+    [/ไว-?ไฟ/g,'Wi-Fi'],
+    [/ทรีดี|3\s*มิติ/g,'3D'],
+    [/อาร์เคเอส/g,'RKS'],
+    [/ซีโอทู/g,'CO2'],
+    [/เอชทูโอ/g,'H2O'],
+    [/(^|[^ก-๛])เอชพี(?=$|[^ก-๛])/g,'$1HP'],
+    [/(^|[^ก-๛])พีพี(?=$|[^ก-๛])/g,'$1PP'],
+    [/(^|[^ก-๛])เคโอ(?=$|[^ก-๛])/g,'$1KO'],
+    [/(^|[^ก-๛])ทีเอ็ม(?=$|[^ก-๛])/g,'$1TM'],
+    [/(^|[^ก-๛])เอชเอ็ม(?=$|[^ก-๛])/g,'$1HM'],
+    [/(^|[^ก-๛])ทีอาร์(?=$|[^ก-๛])/g,'$1TR'],
+    [/เทรัสตัล/g,'Terastal'],
+    [/กิกันตะแมกซ์/g,'Gigantamax'],
+    [/อีเทอร์นาแมกซ์/g,'Eternamax']
+  ];
+  for(const [re,rep] of rules)s=s.replace(re,rep);
+  return s;
+}
+
 function enToThPhonetic(en){
   if(!en)return'';
   const k=en.toLowerCase().trim();
+  if(EN_KEEP_TERMS[k])return EN_KEEP_TERMS[k];
   if(TH_PK[k])return TH_PK[k];
+  const base=getBaseSpeciesSlug(k);
+  if(TH_PK[base])return TH_PK[base];
   if(PC[k]!=null)return PC[k];
   return PC[k]=enToThPhonetic0(k);
 }
 function enToThPhonetic0(k){
-  let s=k.replace(/[-_]+/g,' ').trim();
-  const prefixRules=[
-    [/^mega\s+/,'เมก้า'],[/^gigantamax\s+/,'กิกันตะแมกซ์'],[/^alolan\s+/,'อโลลา'],
-    [/^galarian\s+/,'กาลาร์'],[/^hisuian\s+/,'ฮิซุย'],[/^paldean\s+/,'พาลเดีย']
-  ];
-  for(const [re,rep] of prefixRules)s=s.replace(re,rep);
+  const clean=k.toLowerCase().trim();
+  if(EN_KEEP_TERMS[clean])return EN_KEEP_TERMS[clean];
+  const tokens=clean.split(/[\s_]+/);
+  if(tokens.length>1){
+    return tokens.map(tok=>EN_KEEP_TERMS[tok]||enToThPhonetic0(tok)).join(' ');
+  }
+  let s=clean.replace(/[-_]+/g,' ').trim();
   const sylRules=[
     [/tion/g,'ชัน'],[/sion/g,'ชัน'],[/ous/g,'อัส'],[/ious/g,'เอียส'],
     [/sh/g,'ช'],[/ch/g,'ช'],[/th/g,'ธ'],[/ph/g,'ฟ'],[/qu/g,'คว'],[/ck/g,'ค'],[/gh/g,''],
@@ -540,26 +623,59 @@ const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){retu
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const cap=s=>s.replace(/(^|-)\w/g,m=>m.toUpperCase().replace('-',' ')).trim();
 const chip=t=>`<span class="t" style="background:${TY[t][1]}">${TY[t][0]}</span>`;
-let N=ld('pk_names',[]),saved=ld('pk_saved',[]),onlySaved=false,cur=0,shiny=false,cards=[];
+let N=BASE_SLUGS.slice(),saved=ld('pk_saved',[]),onlySaved=false,cur=0,shiny=false,cards=[];
 const mem={};
 const J=u=>mem[u]||(mem[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete mem[u];throw e}));
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 
 const thNameByEn=en=>en?enToThPhonetic(en):'';
+const enNameBySlug=en=>{
+  if(!en)return'';
+  const base=getBaseSpeciesSlug(en);
+  return EN_DISPLAY_SPECIAL[base]||cap(base);
+};
 const nm=i=>N[i-1]?thNameByEn(N[i-1]):'#'+i;
+const enNm=i=>N[i-1]?enNameBySlug(N[i-1]):'';
+
+// คำสะกดทางเลือกสำหรับช่วยค้นหาภาษาไทยให้เจอเสมอ
+const TH_SEARCH_ALIAS={
+  pikachu:'ปิกาจู',gengar:'เกงการ์',porygon2:'โพรีกอน 2','porygon-z':'โพรีกอน-แซด โพรีกอน Z',
+  'nidoran-f':'นิโดรันเพศเมีย นิโดรันหญิง','nidoran-m':'นิโดรันเพศผู้ นิโดรันชาย',
+  'type-null':'ไทป์นัล ไทป์:นัล'
+};
+function matchPokemonQuery(i,qRaw){
+  if(!qRaw)return true;
+  const q=qRaw.trim().toLowerCase().replace(/^#/,'').replace(/・/g,' ');
+  if(!q)return true;
+  if(/^\d+$/.test(q)&&String(i)===String(+q))return true;
+  const slug=(N[i-1]||'').toLowerCase();
+  const baseSlug=getBaseSpeciesSlug(slug);
+  const th=thNameByEn(baseSlug).toLowerCase().replace(/・/g,' ');
+  const enDisp=enNameBySlug(baseSlug).toLowerCase();
+  const alias=(TH_SEARCH_ALIAS[baseSlug]||'').toLowerCase();
+  if(th.includes(q)||enDisp.includes(q)||baseSlug.includes(q)||slug.includes(q)||alias.includes(q))return true;
+  const qCompact=q.replace(/[\s.:'-]+/g,'');
+  if(qCompact&&(th.replace(/[\s.:'-]+/g,'').includes(qCompact)||enDisp.replace(/[\s.:'-]+/g,'').includes(qCompact)))return true;
+  return false;
+}
 
 // ---------- หน้ารวม: แสดงโปเกมอนทั้งหมด ----------
-$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span></span></button>`}).join('');
+$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span class="th-nm"></span><em class="en-nm"></em></button>`}).join('');
 cards=[...document.querySelectorAll('.c')];
-function names(){cards.forEach((c,k)=>c.lastChild.textContent=N[k]?thNameByEn(N[k]):'');filt()}
+function names(){
+  cards.forEach((c,k)=>{
+    const en=N[k]||'';
+    c.querySelector('.th-nm').textContent=en?thNameByEn(en):'';
+    c.querySelector('.en-nm').textContent=en?`(${enNameBySlug(en)})`:'';
+  });
+  filt();
+}
 function filt(){
-  const q=$('#q').value.trim().toLowerCase().replace('#','');
+  const q=$('#q').value;
   let n=0;
   cards.forEach((c,k)=>{
     const i=k+1;
-    const en=(N[k]||'').toLowerCase();
-    const th=thNameByEn(en).toLowerCase();
-    const ok=(!q||th.includes(q)||en.includes(q)||String(i)===q)&&(!onlySaved||saved.includes(i));
+    const ok=matchPokemonQuery(i,q)&&(!onlySaved||saved.includes(i));
     c.hidden=!ok;
     if(ok)n++;
   });
@@ -569,7 +685,17 @@ $('#q').addEventListener('input',filt);
 $('#g').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)show(+c.dataset.i)});
 $('#bSaved').onclick=()=>{onlySaved=!onlySaved;$('#bSaved').style.background=onlySaved?'#b45309':'';tab('grid');filt()};
 function cnt(){$('#nS').textContent=saved.length}
-(async()=>{names();if(N.length<MAX){try{const r=await J(`${A}/pokemon?limit=${MAX}`);N=r.results.map(x=>x.name);sv('pk_names',N);names()}catch(e){toast('โหลดรายชื่อไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต')}}})();
+(async()=>{
+  names();
+  try{
+    const r=await J(`${A}/pokemon?limit=${MAX}`);
+    if(r&&Array.isArray(r.results)&&r.results.length>=MAX){
+      N=r.results.slice(0,MAX).map((x,idx)=>getBaseSpeciesSlug(x.name)||BASE_SLUGS[idx]);
+      sv('pk_names',N);
+      names();
+    }
+  }catch(e){}
+})();
 cnt();
 
 // ---------- แถบเมนู ----------
@@ -584,14 +710,14 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(
 
 // ---------- พจนานุกรมคำศัพท์ภาษาไทยทันที & ชื่อภาค / ชื่อท่า / ชื่อความสามารถพิเศษภาษาอังกฤษ ----------
 const FT={
-  mega:'เมก้า',gmax:'กิกันตะแมกซ์',alola:'อโลลา',galar:'กาลาร์',hisui:'ฮิซุย',paldea:'พาลเดีย',primal:'ไพรมัล',
-  x:'เอ็กซ์',y:'วาย',origin:'ออริจิน',therian:'สัตว์ศักดิ์สิทธิ์',incarnate:'ร่างอวตาร',
+  mega:'Mega',gmax:'Gigantamax',alola:'อโลลา',galar:'กาลาร์',hisui:'ฮิซุย',paldea:'พาลเดีย',primal:'Primal',
+  x:'X',y:'Y',z:'Z',origin:'ออริจิน',therian:'สัตว์ศักดิ์สิทธิ์',incarnate:'ร่างอวตาร',
   black:'แบล็ก',white:'ไวท์',resolute:'มุ่งมั่น',aria:'อาเรีย',pirouette:'พิรูเอ็ต',
   blade:'ดาบ',shield:'โล่',small:'ขนาดเล็ก',average:'ขนาดกลาง',large:'ขนาดใหญ่',super:'ขนาดยักษ์',
   unbound:'ปลดปล่อยพลัง',pom:'ปอมปอม',pau:'เปา',sensu:'เซนซุ',baile:'ไบเล',
   midday:'กลางวัน',midnight:'เที่ยงคืน',dusk:'พลบค่ำ',dawn:'รุ่งอรุณ',school:'รวมฝูง',solo:'เดี่ยว',
   busted:'หัวตก',disguised:'ปลอมตัว',amped:'ไฮป์',low:'โลว์คีย์',ice:'น้ำแข็ง',noice:'ไร้หน้ากาก',
-  hangry:'หิวโซ',full:'อิ่มท้อง',belly:'',crowned:'สวมมงกุฎ',eternamax:'อีเทอร์นาแมกซ์',
+  hangry:'หิวโซ',full:'อิ่มท้อง',belly:'',crowned:'สวมมงกุฎ',eternamax:'Eternamax',
   single:'จู่โจมเดี่ยว',rapid:'จู่โจมต่อเนื่อง',strike:'สไตล์',male:'เพศผู้',female:'เพศเมีย',
   totem:'เจ้าถิ่น',starter:'คู่หู',partner:'คู่หู',cap:'สวมหมวก',original:'ดั้งเดิม',
   hoenn:'โฮเอ็น',sinnoh:'ชินโอ',unova:'อิชชู',kalos:'คาลอส',world:'เวิลด์',
@@ -601,16 +727,28 @@ const FT={
   altered:'ดัดแปลง',land:'ภาคพื้น',sky:'นภา',red:'แดง',blue:'น้ำเงิน',yellow:'เหลือง',
   green:'เขียว',orange:'ส้ม',indigo:'คราม',violet:'ม่วง',meteor:'อุกกาบาต',core:'แก่นกลาง',
   dada:'ดาด้า',bloodmoon:'พระจันทร์สีเลือด',wellspring:'บ่อน้ำ',hearthflame:'เตาไฟ',
-  cornerstone:'ศิลาฐานราก',teal:'หน้ากากเขียว',mask:'',terastal:'เทรัสตัล',stellar:'สเตลลาร์',
-  ultra:'อัลตรา',complete:'สมบูรณ์',power:'พลัง',construct:'ตื่นรู้',standard:'ปกติ',zen:'เซน',
+  cornerstone:'ศิลาฐานราก',teal:'หน้ากากเขียว',mask:'',terastal:'Terastal',stellar:'Stellar',
+  ultra:'Ultra',complete:'100% (Complete)',power:'Power',construct:'Construct',standard:'ปกติ',zen:'Zen',
+  '10':'10%','50':'50%','100':'100%',exclamation:'!',question:'?',
   ordinary:'ปกติ',striped:'แถบสี',zero:'ซีโร',hero:'ฮีโร',chest:'หีบสมบัติ',roaming:'เร่ร่อน',
   curly:'โค้งงอ',droopy:'ห้อยตก',stretchy:'เหยียดตรง',plumage:'ขน',
   family:'ครอบครัว',of:'',four:'4 ตัว',three:'3 ตัว',two:'2 ข้อ',segment:'ปล้อง',
   gulping:'คาบปลา',gorging:'คาบพิคาชู',key:'กุญแจ',mode:'โหมด',build:'รูปแบบ',
-  sprinting:'วิ่งเต็มฝีเท้า',swimming:'ว่ายน้ำ',gliding:'ร่อนเวหา',limited:'จำกัดพลัง',low:'ประหยัดพลังงาน',
+  sprinting:'วิ่งเต็มฝีเท้า',swimming:'ว่ายน้ำ',gliding:'ร่อนเวหา',limited:'จำกัดพลัง',
   apex:'จ้าวเวหา',ultimate:'ขั้นสุดยอด',combat:'ต่อสู้',blaze:'เปลวเพลิง',aqua:'สายน้ำ'
 };
-const fname=(n,sp)=>{const r=n.replace(sp,'').replace(/^-/,'');const out=r?r.split('-').map(w=>FT[w]!=null?FT[w]:enToThPhonetic(w)).filter(Boolean).join(' '):'';return out||'ร่างปกติ'};
+const fname=(n,sp)=>{
+  const r=n.replace(sp,'').replace(/^-/,'');
+  if(!r)return'ร่างปกติ';
+  if(r==='10-power-construct')return'10% (Power Construct)';
+  if(r==='50-power-construct')return'50% (Power Construct)';
+  const out=r.split('-').map(w=>{
+    if(FT[w]!=null)return FT[w];
+    if(/^[a-z]$/.test(w))return w.toUpperCase();
+    return enToThPhonetic(w);
+  }).filter(Boolean).join(' ');
+  return normalizeEnTermsInThai(out)||'ร่างปกติ';
+};
 
 // ชื่อแต่ละภาค (Version & Version Group) เป็นภาษาอังกฤษทั้งหมด
 const VER_EN={
@@ -715,20 +853,21 @@ const AB_DESC_TH={
   'beast-boost':'เมื่อเอาชนะคู่ต่อสู้ได้ ค่าพลังที่สูงที่สุดของตัวเองจะเพิ่มขึ้น 1 ระดับทันที'
 };
 function abDescTh(en,isHidden){
-  if(AB_DESC_TH[en])return AB_DESC_TH[en];
-  return isHidden
+  if(AB_DESC_TH[en])return normalizeEnTermsInThai(AB_DESC_TH[en]);
+  return normalizeEnTermsInThai(isHidden
     ?`ความสามารถซ่อนเร้นเฉพาะสายพันธุ์ของ ${abTh(en)} ช่วยเสริมจุดเด่นและปลดล็อกกลยุทธ์พิเศษในการต่อสู้`
-    :`ความสามารถพิเศษประจำตัวของ ${abTh(en)} ช่วยเสริมศักยภาพในการต่อสู้และการปรับตัวเข้ากับสภาพแวดล้อม`;
+    :`ความสามารถพิเศษประจำตัวของ ${abTh(en)} ช่วยเสริมศักยภาพในการต่อสู้และการปรับตัวเข้ากับสภาพแวดล้อม`);
 }
 
-// พจนานุกรมคำศัพท์หมวดหมู่สายพันธุ์โปเกมอนภาษาไทย
+// พจนานุกรมคำศัพท์หมวดหมู่สายพันธุ์โปเกมอนภาษาไทย (คงศัพท์เฉพาะภาษาอังกฤษที่เหมาะสม)
 const GENUS_WORDS={
   seed:'เมล็ดพืช',lizard:'กิ้งก่า',flame:'เปลวไฟ',tiny:'ตัวน้อย',turtle:'เต่า',shellfish:'หอยมีเปลือก',
   worm:'หนอน',cocoon:'ดักแด้',hairy:'ขนปุย',bug:'แมลง',poison:'พิษ',bee:'ผึ้ง',bird:'นก',mouse:'หนู',
   snake:'งู',cobra:'งูเห่า',drill:'สว่าน',fairy:'ภูต',fox:'จิ้งจอก',balloon:'บอลลูน',bat:'ค้างคาว',
   weed:'วัชพืช',flower:'ดอกไม้',mushroom:'เห็ด',insect:'แมลงปีกแข็ง',mole:'ตัวตุ่น',scratch:'แมวข่วน',
   cat:'แมว',duck:'เป็ด',pig:'หมู',monkey:'ลิง',puppy:'ลูกสุนัข',legendary:'ในตำนาน',tadpole:'ลูกอ๊อด',
-  psi:'พลังจิต',superpower:'จอมพลัง',flycatcher:'กินแมลง',jellyfish:'แมงกะพรุน',rock:'ศิลา',
+  psi:'PSI',dna:'DNA',eon:'Eon',prism:'Prism',paradox:'Paradox',
+  superpower:'จอมพลัง',flycatcher:'กินแมลง',jellyfish:'แมงกะพรุน',rock:'ศิลา',
   megaton:'เมกะตัน',fire:'อัคคี',horse:'อาชา',dopey:'เหม่อลอย',hermit:'ปูเสฉวน',crab:'ปู',
   magnet:'แม่เหล็ก',wild:'ป่า',twin:'แฝด',sea:'ทะเล',lion:'สิงโต',sludge:'โคลนพิษ',bivalve:'หอยสองฝา',
   gas:'แก๊สพิษ',shadow:'เงา',hypnosis:'สะกดจิต',river:'แม่น้ำ',pincer:'ก้ามหนีบ',ball:'ทรงกลม',
@@ -737,7 +876,7 @@ const GENUS_WORDS={
   goldfish:'ปลาทอง',star:'ดวงดาว',shape:'รูปทรง',mysterious:'ลึกลับ',barrier:'กำแพงจิต',mantis:'ตั๊กแตนตำข้าว',
   human:'คล้ายมนุษย์',electric:'ไฟฟ้า',spitfire:'พ่นไฟ',stag:'ด้วงกว่าง',beetle:'ด้วง',bull:'กระทิง',
   fish:'ปลา',atrocious:'ดุร้าย',transport:'พาหนะ',transform:'แปลงร่าง',evolution:'วิวัฒนาการ',
-  bubble:'ฟองสบู่',jet:'ความเร็วสูง',lightning:'สายฟ้า',virtual:'เสมือนจริง',spiral:'เปลือกหอยวน',
+  bubble:'ฟองสบู่',jet:'ความเร็วสูง',lightning:'สายฟ้า',virtual:'Virtual',spiral:'เปลือกหอยวน',
   fossil:'ฟอสซิลโบราณ',sleeping:'จอมหลับ',freeze:'เยือกแข็ง',genetic:'พันธุกรรม',new:'สายพันธุ์ใหม่',
   species:'ลึกลับ',leaf:'ใบไม้',herb:'สมุนไพร',wool:'ขนแกะ',light:'แสงสว่าง',bell:'กระดิ่ง',
   sun:'ดวงอาทิตย์',moon:'จันทรา',darkness:'ความมืด',iron:'เหล็กกล้า',armor:'เกราะเหล็ก',
@@ -755,7 +894,7 @@ const GENUS_WORDS={
   'tiny turtle':'เต่าน้อย','sea lion':'สิงโตทะเล','hermit crab':'ปูเสฉวน','wild duck':'เป็ดป่า',
   'poison gas':'แก๊สพิษ','new species':'สายพันธุ์ใหม่','sky high':'ท้องนภา','deep sea':'ทะเลลึก',
   aurora:'แสงเหนือ',rainbow:'สายรุ้ง',diving:'ดำน้ำ',temporal:'กาลเวลา',spatial:'มิติอวกาศ',
-  renegade:'ผู้ทรยศ',creation:'ผู้สร้างสรรพสิ่ง',embrace:'โอบกอด',aura:'คลื่นพลัง',
+  renegade:'ผู้ทรยศ',creation:'ผู้สร้างสรรพสิ่ง',embrace:'โอบกอด',aura:'Aura',
   ninja:'นินจา',disguise:'ปลอมตัว',stealth:'ล่องหน'
 };
 
@@ -765,9 +904,12 @@ function thaiGenus(p,s){
   if(!gObj||!gObj.genus)return firstType?`โปเกมอนธาตุ${firstType}`:'โปเกมอน';
   const raw=gObj.genus.replace(/\s*Pok[eé]mon$/i,'').trim().toLowerCase();
   if(!raw)return 'โปเกมอน';
-  if(GENUS_WORDS[raw])return 'โปเกมอน'+GENUS_WORDS[raw];
-  const words=raw.split(/[\s-]+/).map(w=>GENUS_WORDS[w]||enToThPhonetic(w)).filter(Boolean);
-  return 'โปเกมอน'+words.join('');
+  let body=GENUS_WORDS[raw];
+  if(!body){
+    body=raw.split(/[\s-]+/).map(w=>GENUS_WORDS[w]||EN_KEEP_TERMS[w]||enToThPhonetic(w)).filter(Boolean).join('');
+  }
+  const sep=/^[A-Za-z0-9]/.test(body)?' ':'';
+  return normalizeEnTermsInThai('โปเกมอน'+sep+body);
 }
 
 // ---------- ระบบเรียกใช้ Gemini API พร้อม Exponential Backoff และหน่วยความจำสำรองสำหรับมือถือ ----------
@@ -1038,8 +1180,8 @@ const PSEUDO_IDS=new Set([147,148,149,246,247,248,371,372,373,374,375,376,443,44
 function getSpecialClass(s){
   if(s.is_mythical)return'โปเกมอนมายา';
   if(s.is_legendary)return'โปเกมอนในตำนาน';
-  if(PARADOX_IDS.has(s.id))return'โปเกมอนพาราด็อกซ์';
-  if(ULTRA_BEAST_IDS.has(s.id))return'อัลตราบีสต์';
+  if(PARADOX_IDS.has(s.id))return'โปเกมอน Paradox';
+  if(ULTRA_BEAST_IDS.has(s.id))return'Ultra Beast';
   if(PSEUDO_IDS.has(s.id))return'โปเกมอนกึ่งตำนาน';
   if(STARTER_IDS.has(s.id))return'โปเกมอนเริ่มต้น';
   if(FOSSIL_IDS.has(s.id))return'โปเกมอนฟอสซิลโบราณ';
@@ -1090,8 +1232,8 @@ const ANIME_DEX_TH={
 };
 
 function buildPokedexAnimeEntry(p,s){
-  if(ANIME_DEX_TH[s.id])return ANIME_DEX_TH[s.id];
-  const name=thNameByEn(s.name);
+  if(ANIME_DEX_TH[s.id])return normalizeEnTermsInThai(ANIME_DEX_TH[s.id]);
+  const name=thNameByEn(s.name).replace(/♀/g,'เพศเมีย').replace(/♂/g,'เพศผู้');
   const genus=thaiGenus(p,s);
   const ts=p.types.map(t=>TY[t.type.name][0]);
   const typeDesc=ts.length>1?`ธาตุ${ts[0]}และธาตุ${ts[1]}`:`ธาตุ${ts[0]}`;
@@ -1103,7 +1245,7 @@ function buildPokedexAnimeEntry(p,s){
   const sampleMoves=(p.moves||[]).slice(0,3).map(m=>moveTh(m.move.name));
   const movePhrase=sampleMoves.length?`สามารถใช้ท่าโจมตีอย่าง ${sampleMoves.join(', ')} ได้อย่างคล่องแคล่ว`:`เชี่ยวชาญการใช้ท่าโจมตี${typeDesc}`;
   const evoPhrase=s.evolves_from_species?`พัฒนาร่างมาจาก ${thNameByEn(s.evolves_from_species.name)} `:'';
-  return `${name} ${genus} โปเกมอน${typeDesc}จากภูมิภาค${region} ${evoPhrase}มักพบอาศัยอยู่บริเวณ${hab} โดดเด่นด้วย${shape} และความสามารถพิเศษ ${absEn} ${movePhrase} โดยมีความสูงเฉลี่ย ${p.height/10} เมตร และน้ำหนัก ${p.weight/10} กิโลกรัม`;
+  return normalizeEnTermsInThai(`${name} ${genus} โปเกมอน${typeDesc}จากภูมิภาค${region} ${evoPhrase}มักพบอาศัยอยู่บริเวณ${hab} โดดเด่นด้วย${shape} และความสามารถพิเศษ ${absEn} ${movePhrase} โดยมีความสูงเฉลี่ย ${p.height/10} เมตร และน้ำหนัก ${p.weight/10} กิโลกรัม`);
 }
 
 let S=null,P=null,pid=0;
@@ -1114,7 +1256,7 @@ async function show(id,fromScan=false){
   stopVoice();
   cur=id;shiny=false;
   const d=$('#dlg');
-  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><img src="${SP}other/official-artwork/${id}.png" onerror="this.onerror=null;this.src='${SP}${id}.png'" alt=""><h2>${nm(id)}</h2><div class="boot" style="padding:14px 10px">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
+  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><img src="${SP}other/official-artwork/${id}.png" onerror="this.onerror=null;this.src='${SP}${id}.png'" alt=""><h2>${nm(id)}</h2><div class="scr-en">(${enNm(id)})</div><div class="boot" style="padding:14px 10px">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
   if(!d.open)d.showModal();
   try{
     const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
@@ -1170,6 +1312,7 @@ function draw(p,s,opts={}){
     <div class="scr-top"><span>#${String(id).padStart(4,'0')}</span><span>${getSpecialClass(s)}</span></div>
     <img id="art" src="${artSrc}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${artBase}'}else{this.onerror=null;this.src='${SP}${pid}.png'}" alt="">
     <h2>${thNameByEn(s.name)}${form?` <small>(${form})</small>`:''}</h2>
+    <div class="scr-en">(${enNameBySlug(s.name)})</div>
     <p class="gn">${gn}</p>
     <div>${ts.map(chip).join('')}</div>
   </div>
@@ -1335,7 +1478,7 @@ async function evo(s){
       const spName=n.species.name;
       const cond=isRoot?'ร่างเริ่มต้น':formatEvoDetails(n.evolution_details,spName);
       const isCur=i===s.id;
-      return `<button class="c${isCur?' ev-cur':''}" data-e="${i}"><img src="${SP}other/official-artwork/${i}.png" onerror="this.onerror=null;this.src='${SP}${i}.png'" alt=""><small>${cond}</small><span>${thNameByEn(spName)}</span></button>`;
+      return `<button class="c${isCur?' ev-cur':''}" data-e="${i}"><img src="${SP}other/official-artwork/${i}.png" onerror="this.onerror=null;this.src='${SP}${i}.png'" alt=""><small>${cond}</small><span>${thNameByEn(spName)}</span><em class="en-nm">(${enNameBySlug(spName)})</em></button>`;
     };
     const renderNode=(node,isRoot)=>{
       const kids=node.evolves_to||[];
@@ -1414,7 +1557,7 @@ function buildMoveDescTh(m){
     if(m.meta?.crit_rate>0)parts.push('มีอัตราติดคริติคอลสูงกว่าปกติ');
     if(m.priority>0)parts.push(`ออกท่าโจมตีก่อนปกติ (+${m.priority} ลำดับความเร็ว)`);
   }
-  return parts.join(' · ');
+  return normalizeEnTermsInThai(parts.join(' · '));
 }
 
 function renderMoves(p){
@@ -1592,15 +1735,13 @@ function setCmpSlot(idx,id){
 function renderPickGrid(){
   const grid=$('#pickGrid');
   if(!grid)return;
-  const q=($('#pickQ')?.value||'').trim().toLowerCase().replace('#','');
+  const q=($('#pickQ')?.value||'').trim();
   const curId=cmpIds[pickSlot];
   const out=[];
   for(let i=1;i<=MAX;i++){
     if(pickOnlyFav&&!saved.includes(i))continue;
-    const en=(N[i-1]||'').toLowerCase();
-    const th=thNameByEn(en).toLowerCase();
-    if(q&&!th.includes(q)&&!en.includes(q)&&String(i)!==q)continue;
-    out.push(`<button type="button" class="pk-opt${i===curId?' cur':''}" data-pid="${i}"><img loading="lazy" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span>${nm(i)}</span></button>`);
+    if(!matchPokemonQuery(i,q))continue;
+    out.push(`<button type="button" class="pk-opt${i===curId?' cur':''}" data-pid="${i}"><img loading="lazy" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span>${nm(i)}</span><em class="en-nm">(${enNm(i)})</em></button>`);
     if(!q&&!pickOnlyFav&&out.length>=150)break;
   }
   grid.innerHTML=out.length?out.join(''):'<p class="p" style="grid-column:1/-1;text-align:center;padding:20px">ไม่พบโปเกมอนที่ค้นหา</p>';
@@ -1737,10 +1878,10 @@ async function runCmp(){
   try{
     const ps=await Promise.all(cmpIds.map(i=>J(`${A}/pokemon/${i}`)));
     const[a,b]=ps;
-    const nameA=thNameByEn(a.name),nameB=thNameByEn(b.name);
+    const nameA=normalizeEnTermsInThai(thNameByEn(a.name)),nameB=normalizeEnTermsInThai(thNameByEn(b.name));
     const tsA=a.types.map(t=>t.type.name),tsB=b.types.map(t=>t.type.name);
 
-    const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${thNameByEn(p.name)}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div></div>`;
+    const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${normalizeEnTermsInThai(thNameByEn(p.name))}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div></div>`;
 
     const atkA=tsA.map(t=>({type:t,mult:typeMult(t,tsB)}));
     const atkB=tsB.map(t=>({type:t,mult:typeMult(t,tsA)}));
@@ -1774,7 +1915,7 @@ async function runCmp(){
       <div class="cw-main">${winner?`🏆 ${nmW(winner)} ชนะธาตุ ${nmL(winner)}`:`⚖️ เสมอกันด้านธาตุ (${nameA} vs ${nameB})`}</div>
       <div class="cw-sub">${winner?`<b>${nmW(winner)}</b> เป็นฝ่าย <b>ชนะธาตุ</b> · <b>${nmL(winner)}</b> เป็นฝ่าย <b>แพ้ธาตุ</b>`:'ไม่มีฝ่ายใดได้เปรียบด้านการแพ้ทางธาตุโดยตรง'}</div>
       <ul>${ln(nameA,nameB,bA,winner===1?1:winner===2?-1:0)}${ln(nameB,nameA,bB,winner===2?1:winner===1?-1:0)}</ul>
-      <div class="cw-summary">${overallText}</div>
+      <div class="cw-summary">${normalizeEnTermsInThai(overallText)}</div>
     </div>`;
 
     const renderAtkRows=list=>list.map(x=>{
@@ -2166,7 +2307,7 @@ async function scanDataUrl(d){
   }
   if(scanCache.has(d)){
     const cachedId=scanCache.get(d);
-    sr.textContent='ตรวจพบโปเกมอน: '+nm(cachedId);
+    sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(nm(cachedId));
     show(cachedId,true);
     return;
   }
@@ -2174,9 +2315,9 @@ async function scanDataUrl(d){
   try{
     const r=await recognize(d,30000);
     if(r.none)return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
-    if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(r.unknown)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+    if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${normalizeEnTermsInThai(enToThPhonetic(r.unknown))}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
     scanCache.set(d,r.id);
-    sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(r.name);
+    sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(thNameByEn(r.name));
     show(r.id,true);
   }catch(e){renderScanError(e,false)}
 }
@@ -2393,7 +2534,7 @@ async function autoCapture(tok,sig){
       $('#pv').src=d;$('#pv').hidden=false;
       if($('#btnResetScan'))$('#btnResetScan').hidden=false;
       stopCam();
-      sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(r.name);
+      sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(thNameByEn(r.name));
       show(r.id,true);
       return;
     }
