@@ -73,7 +73,7 @@ dialog::backdrop{background:#000b}
 .evw .c img{width:64px;height:64px;object-fit:contain}
 .evw .c.ev-cur{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#16243d}
 .ev-arrow{color:var(--blue);font-size:1rem;flex-shrink:0;padding:0 1px}
-.vf{position:relative;aspect-ratio:4/3;background:#05080f;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;place-items:center;touch-action:manipulation}
+.vf{position:relative;aspect-ratio:4/3;width:min(100%,calc(66dvh*1.3333));margin-left:auto;margin-right:auto;background:#05080f;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;place-items:center;touch-action:manipulation}
 .vf video,.vf img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .vf video.mirror{transform:scaleX(-1)}
 #pv{object-fit:contain}
@@ -91,6 +91,7 @@ dialog::backdrop{background:#000b}
 .shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);padding:0;box-shadow:0 0 0 4px #fff3;flex-shrink:0}
 .shutter.live{background:#fff;border-color:var(--red)}
 .cam-alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.cam-alt .btn.on{background:#22c55e26;border-color:#4ade8066;color:#86efac}
 .cam-alt .btn.attn{border-color:var(--blue);animation:attn 1.4s infinite}@keyframes attn{0%{box-shadow:0 0 0 0 #38bdf8aa}70%,100%{box-shadow:0 0 0 12px #38bdf800}}
 .cam-alt .btn{font-size:.8rem;padding:8px 14px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff28;display:inline-flex;align-items:center;gap:6px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem}
@@ -279,7 +280,7 @@ main{padding:10px 10px calc(98px + env(safe-area-inset-bottom))}
 .wr b{width:64px;font-size:.74rem}
 .kv{flex-wrap:wrap;gap:2px 12px}
 .cmpS{grid-template-columns:30px 1fr 68px 1fr 30px;gap:4px;font-size:.72rem}
-.vf{aspect-ratio:3/4;max-height:58dvh}
+.vf{aspect-ratio:3/4;width:min(100%,calc(62dvh*.75))}
 .shutter{width:72px;height:72px}
 #toast{bottom:calc(88px + env(safe-area-inset-bottom));max-width:90vw;white-space:normal;text-align:center}
 .evw .c{width:88px;min-height:114px}.evw .c img{width:56px;height:56px}.fm{min-width:66px}
@@ -317,6 +318,7 @@ nav button{font-size:.82rem;padding:8px 2px}
 </div>
 <div class="cam-alt">
   <label class="btn" title="เปิดแอปกล้องของมือถือโดยตรง">📸 กล้องมือถือ<input id="f1" type="file" accept="image/*" capture="environment" hidden></label>
+  <button type="button" id="btnAutoScan" class="btn">⚡ สแกนอัตโนมัติ: เปิด</button>
   <button type="button" id="btnResetScan" class="btn" hidden>↺ สแกนใหม่</button>
 </div>
 <div id="sr" class="p" style="text-align:center"></div>
@@ -1911,8 +1913,8 @@ $('#kc').onclick=()=>{
 };
 
 const SCAN_MAX=480;
-function canvasToJpeg(src,w,h){
-  const k=Math.min(1,SCAN_MAX/Math.max(w||1,h||1));
+function canvasToJpeg(src,w,h,max){
+  const k=Math.min(1,(max||SCAN_MAX)/Math.max(w||1,h||1));
   const c=document.createElement('canvas');
   c.width=Math.max(1,Math.round(w*k));
   c.height=Math.max(1,Math.round(h*k));
@@ -1945,8 +1947,8 @@ async function shrinkFileToDataUrl(f){
   });
 }
 
-function captureVideoToDataUrl(v){
-  return canvasToJpeg(v,v.videoWidth||640,v.videoHeight||480);
+function captureVideoToDataUrl(v,max){
+  return canvasToJpeg(v,v.videoWidth||640,v.videoHeight||480,max);
 }
 
 function resolvePokemonFromAI(rawText){
@@ -2042,10 +2044,48 @@ function callVisionModel(base64Data,apiKey,signal){
     }
     function arm(){
       clearTimeout(timer);
-      timer=setTimeout(()=>{if(!done&&launch())arm()},2500);
+      timer=setTimeout(()=>{if(!done&&launch())arm()},1800);
     }
     launch();arm();
   });
+}
+
+async function recognize(d,timeoutMs){
+  const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),timeoutMs||30000);
+  let result;
+  try{result=await callVisionModel(d.split(',')[1],getKey(),ctl.signal)}
+  finally{clearTimeout(tmo)}
+  if(result.aborted)throw Object.assign(new Error('abort'),{name:'AbortError'});
+  if(!result.ok){
+    const status=result.res?.status||0;
+    const errMsg=(result.json?.error?.message)||'';
+    throw Object.assign(new Error(errMsg||(status?'HTTP '+status:'')),{status});
+  }
+  const parts=result.json?.candidates?.[0]?.content?.parts||[];
+  const n=resolvePokemonFromAI(parts.map(p=>p.text||'').join(' ').trim());
+  if(!n||n=='none')return{none:true};
+  let id=N.indexOf(n)+1;
+  if(!id){
+    try{id=(await J(`${A}/pokemon-species/${n}`)).id}catch(e){return{unknown:n}}
+  }
+  return{id,name:n};
+}
+
+function renderScanError(e,live){
+  const sr=$('#sr');
+  const msg=String((e&&e.message)||'');
+  const keyBtn='<button type="button" data-open-key>🔑 เปลี่ยน/ตรวจคีย์</button>';
+  const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">'+(live?'':'<button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button>')+keyBtn+'</div>';
+  const tail=live?'<br>แตะปุ่มสีขาวเพื่อสแกนเองได้':'';
+  if(e&&e.name=='AbortError'){
+    sr.innerHTML='หมดเวลาการเชื่อมต่อ (สัญญาณอินเทอร์เน็ตช้า)'+tail+retryHtml;
+  }else if(e?.status===429||/quota|rate limit|resource exhausted/i.test(msg)){
+    sr.innerHTML='โควตาการใช้งานฟรีรายวันของ API Key นี้เต็มชั่วคราว สามารถรอรีเซ็ตอัตโนมัติ หรือสร้างคีย์จากโปรเจกต์ใหม่ใน Google AI Studio ได้เลย'+retryHtml;
+  }else if(e?.status===400||e?.status===401||e?.status===403||/API key|permission|expired|invalid/i.test(msg)){
+    sr.innerHTML=`ไม่สามารถใช้คีย์นี้ได้: <span style="color:#fb7185">${msg||'รหัสคีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์'}</span>`+retryHtml;
+  }else{
+    sr.innerHTML=`เกิดข้อผิดพลาดในการเชื่อมต่อ: <span style="color:#fb7185">${msg||'โปรดตรวจสอบอินเทอร์เน็ต'}</span>`+tail+retryHtml;
+  }
 }
 
 async function scanDataUrl(d){
@@ -2054,8 +2094,7 @@ async function scanDataUrl(d){
   const sr=$('#sr');
   $('#pv').src=d;$('#pv').hidden=false;$('#ph').hidden=true;
   if($('#btnResetScan'))$('#btnResetScan').hidden=false;
-  const userKey=getKey();
-  if(!userKey){
+  if(!getKey()){
     sr.innerHTML='ยังไม่ได้ใส่รหัส Gemini API Key สำหรับสแกนภาพ<br><button type="button" data-open-key style="margin-top:8px;background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">🔑 กดเพื่อใส่ API Key</button>';
     return;
   }
@@ -2065,49 +2104,15 @@ async function scanDataUrl(d){
     show(cachedId,true);
     return;
   }
-  const base64Data=d.split(',')[1];
   sr.innerHTML='กำลังวิเคราะห์ภาพโปเกมอน...';
   try{
-    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),30000);
-    let result;
-    try{
-      result=await callVisionModel(base64Data,userKey,ctl.signal);
-    }finally{clearTimeout(tmo)}
-
-    if(result.aborted)throw Object.assign(new Error('abort'),{name:'AbortError'});
-    if(!result.ok){
-      const status=result.res?.status||0;
-      const errMsg=(result.json?.error?.message)||'';
-      throw Object.assign(new Error(errMsg||'HTTP '+status),{status});
-    }
-
-    const parts=result.json?.candidates?.[0]?.content?.parts||[];
-    const rawReply=parts.map(p=>p.text||'').join(' ').trim();
-    const n=resolvePokemonFromAI(rawReply);
-    if(!n||n=='none')return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
-
-    let sid=N.indexOf(n)+1;
-    if(!sid){
-      try{sid=(await J(`${A}/pokemon-species/${n}`)).id}catch(e){
-        return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(n)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
-      }
-    }
-    scanCache.set(d,sid);
-    sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(n);
-    show(sid,true);
-  }catch(e){
-    const msg=String((e&&e.message)||'');
-    const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button><button type="button" data-open-key>🔑 เปลี่ยน/ตรวจคีย์</button></div>';
-    if(e&&e.name=='AbortError'){
-      sr.innerHTML='หมดเวลาการเชื่อมต่อ (สัญญาณอินเทอร์เน็ตช้า) โปรดลองใหม่อีกครั้ง'+retryHtml;
-    }else if(e?.status===429||/quota|rate limit|resource exhausted/i.test(msg)){
-      sr.innerHTML='โควตาการใช้งานฟรีรายวันของ API Key นี้เต็มชั่วคราว (จำกัด 20 ครั้ง/วันสำหรับรุ่นหลัก) สามารถรอรีเซ็ตอัตโนมัติ หรือสร้างคีย์จากโปรเจกต์ใหม่ใน Google AI Studio ได้เลย'+retryHtml;
-    }else if(e?.status===400||e?.status===401||e?.status===403||/API key|permission|expired|invalid/i.test(msg)){
-      sr.innerHTML=`ไม่สามารถใช้คีย์นี้ได้: <span style="color:#fb7185">${msg||'รหัสคีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์'}</span>`+retryHtml;
-    }else{
-      sr.innerHTML=`เกิดข้อผิดพลาดในการเชื่อมต่อ: <span style="color:#fb7185">${msg||'โปรดตรวจสอบอินเทอร์เน็ต'}</span>`+retryHtml;
-    }
-  }
+    const r=await recognize(d,30000);
+    if(r.none)return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
+    if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(r.unknown)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+    scanCache.set(d,r.id);
+    sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(r.name);
+    show(r.id,true);
+  }catch(e){renderScanError(e,false)}
 }
 
 async function scanFile(f){
@@ -2128,6 +2133,8 @@ $('#sr').addEventListener('click',e=>{
 });
 
 let ms=null,face='environment',camTok=0,camBusy=false,scanBusy=false;
+let autoScan=(()=>{try{return localStorage.getItem('pk_autoscan')!=='false'}catch(e){return true}})(),autoTimer=0,autoSig=null,autoLastSent=null,autoStable=0,autoTries=0,autoFlight=false;
+const AUTO_MAX=6;
 const videoReady=v=>v&&v.videoWidth>0&&v.readyState>=2;
 const waitVideoReady=(v,max)=>new Promise(res=>{
   const t0=Date.now();
@@ -2136,8 +2143,16 @@ const waitVideoReady=(v,max)=>new Promise(res=>{
     setTimeout(chk,80);
   })();
 });
+function applyFrameRatio(v){
+  const box=$('#vfBox');
+  if(!box||!v||!v.videoWidth||!v.videoHeight)return;
+  const r=v.videoWidth/v.videoHeight;
+  box.style.aspectRatio=v.videoWidth+' / '+v.videoHeight;
+  box.style.width=`min(100%,calc(${r>=1?66:62}dvh * ${r.toFixed(4)}))`;
+}
+function clearFrameRatio(){const b=$('#vfBox');if(b){b.style.aspectRatio='';b.style.width=''}}
 function stopCam(){
-  camTok++;camBusy=false;
+  camTok++;camBusy=false;stopAuto();
   if(ms){
     try{ms.getTracks().forEach(t=>t.stop())}catch(e){}
     ms=null;
@@ -2154,6 +2169,7 @@ function stopCam(){
 }
 function resetScannerView(){
   stopCam();
+  clearFrameRatio();
   lastScanDataUrl='';
   $('#pv').hidden=true;
   $('#pv').removeAttribute('src');
@@ -2231,9 +2247,15 @@ async function startCam(silentFallback=false){
     if(tok!==camTok)return;
     await waitVideoReady(v,2500);
     if(tok!==camTok)return;
+    applyFrameRatio(v);
     $('#snap').classList.add('live');
     if($('#camHint'))$('#camHint').hidden=false;
-    sr.textContent='เล็งโปเกมอนให้อยู่ในกรอบ แล้วแตะปุ่มสีขาวหรือแตะที่หน้าจอกล้องเพื่อสแกน';
+    if(!getKey()){
+      sr.innerHTML='ยังไม่ได้ใส่ API Key สำหรับสแกนภาพ<br><button type="button" data-open-key style="margin-top:8px;font-weight:700">🔑 กดเพื่อใส่ API Key</button>';
+    }else{
+      sr.textContent=autoScan?'⚡ เล็งโปเกมอนให้อยู่ในกรอบ ถือนิ่งสักครู่ ระบบจะสแกนให้อัตโนมัติ':'เล็งโปเกมอนให้อยู่ในกรอบ แล้วแตะปุ่มสีขาวหรือแตะที่หน้าจอกล้องเพื่อสแกน';
+    }
+    startAuto();
   }catch(e){
     if(tok!==camTok)return;
     stopCam();
@@ -2253,6 +2275,74 @@ async function startCam(silentFallback=false){
     if(tok===camTok)camBusy=false;
   }
 }
+const sigCv=document.createElement('canvas');sigCv.width=24;sigCv.height=18;
+const sigCx=sigCv.getContext('2d',{willReadFrequently:true});
+function frameSig(v){
+  sigCx.drawImage(v,0,0,24,18);
+  const d=sigCx.getImageData(0,0,24,18).data,out=new Uint8Array(432);
+  for(let i=0,j=0;i<d.length;i+=4,j++)out[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+  return out;
+}
+const sigDiff=(a,b)=>{if(!a||!b)return 255;let t=0;for(let i=0;i<a.length;i++)t+=Math.abs(a[i]-b[i]);return t/a.length};
+function updateAutoBtn(){
+  const b=$('#btnAutoScan');
+  if(!b)return;
+  b.classList.toggle('on',autoScan);
+  b.textContent=autoScan?'⚡ สแกนอัตโนมัติ: เปิด':'⚡ สแกนอัตโนมัติ: ปิด';
+}
+function stopAuto(){
+  if(autoTimer)clearInterval(autoTimer);
+  autoTimer=0;autoSig=null;autoStable=0;autoFlight=false;
+}
+// สแกนสดอัตโนมัติ: เมื่อภาพนิ่งและเปลี่ยนไปจากที่ส่งครั้งก่อน จะส่งภาพเล็ก (320px) ไปวิเคราะห์เอง ไม่ต้องกดชัตเตอร์
+function startAuto(){
+  stopAuto();
+  autoTries=0;autoLastSent=null;
+  updateAutoBtn();
+  if(!autoScan||!getKey())return;
+  const tok=camTok;
+  autoTimer=setInterval(()=>{
+    const v=$('#vid');
+    if(tok!==camTok||!ms||!videoReady(v)||scanBusy||autoFlight||document.hidden||$('#dlg').open)return;
+    let sig;
+    try{sig=frameSig(v)}catch(e){return}
+    const moved=sigDiff(sig,autoSig);
+    autoSig=sig;
+    autoStable=moved<7?autoStable+1:0;
+    if(autoStable<2||autoTries>=AUTO_MAX)return;
+    if(autoLastSent&&sigDiff(sig,autoLastSent)<12)return;
+    autoCapture(tok,sig);
+  },300);
+}
+async function autoCapture(tok,sig){
+  autoFlight=true;autoLastSent=sig;autoTries++;
+  const sr=$('#sr');
+  const d=captureVideoToDataUrl($('#vid'),320);
+  $('#laser').hidden=false;
+  sr.textContent='⚡ กำลังมองหาโปเกมอน...';
+  try{
+    const r=await recognize(d,12000);
+    if(tok!==camTok)return;
+    if(r.id){
+      lastScanDataUrl=d;
+      $('#pv').src=d;$('#pv').hidden=false;
+      if($('#btnResetScan'))$('#btnResetScan').hidden=false;
+      stopCam();
+      sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(r.name);
+      show(r.id,true);
+      return;
+    }
+    sr.textContent=autoTries>=AUTO_MAX
+      ?'ยังไม่พบโปเกมอน แตะปุ่มสีขาวเพื่อสแกนเอง หรือเปิด-ปิดสแกนอัตโนมัติใหม่'
+      :'ยังไม่พบโปเกมอน ลองเล็งให้ใกล้และชัดขึ้น...';
+  }catch(e){
+    if(tok!==camTok)return;
+    autoTries=AUTO_MAX;
+    renderScanError(e,true);
+  }finally{
+    if(tok===camTok){autoFlight=false;$('#laser').hidden=true}
+  }
+}
 async function takePhotoAndScan(){
   if(scanBusy||camBusy)return;
   const v=$('#vid');
@@ -2269,6 +2359,13 @@ async function takePhotoAndScan(){
 $('#snap').onclick=takePhotoAndScan;
 $('#vid').onclick=takePhotoAndScan;
 $('#btnResetScan').onclick=()=>{resetScannerView();startCam(true)};
+$('#btnAutoScan').onclick=()=>{
+  autoScan=!autoScan;sv('pk_autoscan',autoScan);
+  updateAutoBtn();
+  if(ms){startAuto();$('#sr').textContent=autoScan?'⚡ เปิดสแกนอัตโนมัติแล้ว ถือกล้องนิ่งๆ ได้เลย':'ปิดสแกนอัตโนมัติ แตะปุ่มสีขาวเพื่อสแกนเอง'}
+  toast(autoScan?'เปิดสแกนอัตโนมัติ':'ปิดสแกนอัตโนมัติ');
+};
+updateAutoBtn();
 $('#sw').onclick=()=>{
   if(!$('#pv').hidden){
     resetScannerView();
