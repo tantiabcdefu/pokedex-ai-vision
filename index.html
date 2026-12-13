@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#dc2626">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://pokeapi.co" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
@@ -190,9 +192,9 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 .narrator-info b{display:flex;align-items:center;gap:6px;font-size:.82rem;color:#fef08a}
 .narrator-info small{display:block;font-size:.71rem;color:#cbd5e1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .narrator-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.btn-voice{min-height:38px;padding:6px 13px;border-radius:99px;background:linear-gradient(135deg,#0284c7,#2563eb);border:1px solid #7dd3fc88;color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn-voice{min-height:40px;padding:6px 13px;border-radius:99px;background:linear-gradient(135deg,#0284c7,#2563eb);border:1px solid #7dd3fc88;color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .btn-voice.playing{background:linear-gradient(135deg,#eab308,#f97316);color:#1f1200;border-color:#fef08a}
-.btn-auto{min-height:38px;padding:6px 10px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff24;color:#cbd5e1;font-size:.72rem;font-weight:600}
+.btn-auto{min-height:40px;padding:6px 10px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff24;color:#cbd5e1;font-size:.72rem;font-weight:600}
 .btn-auto.on{background:#22c55e26;border-color:#4ade8066;color:#86efac}
 
 .dacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:9px 0 4px}
@@ -271,9 +273,8 @@ main{padding:10px 10px calc(98px + env(safe-area-inset-bottom))}
 #kdlg,#pickDlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
 .scr img{width:min(60vw,220px);height:min(60vw,220px)}
 .scr h2{font-size:1.32rem}
-.narrator-box{flex-direction:column;align-items:stretch;gap:8px}
-.narrator-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.narrator-btns button{justify-content:center}
+.narrator-box{flex-wrap:wrap;gap:8px}
+.narrator-btns{margin-left:auto}
 .dacts{display:grid;grid-template-columns:repeat(2,1fr)}
 .dtabs button{font-size:.72rem;padding:8px 2px;flex-direction:column;gap:2px}
 .sr{grid-template-columns:82px 30px 1fr;font-size:.78rem}
@@ -366,7 +367,7 @@ nav button{font-size:.82rem;padding:8px 2px}
 <script>
 // บังคับล้าง Service Worker และ Cache เก่าทันทีเมื่อเปิดเวอร์ชั่นใหม่ ป้องกันหน้าเว็บเวอร์ชั่นเก่าค้าง
 (async()=>{
-  const APP_VER='3.0.0';
+  const APP_VER='3.7.1';
   try{
     if('serviceWorker' in navigator){
       const regs=await navigator.serviceWorker.getRegistrations();
@@ -792,7 +793,6 @@ async function fetchWithBackoff(url,options,maxRetries=2){
     if(res.ok)return res;
     if(res.status===429){
       const errTxt=await res.clone().text().catch(()=>'');
-      // หากเป็นโควตารายวันเต็ม (Free Tier RPD) ให้ข้ามไปลองโมเดลอื่นทันทีโดยไม่ต้องรอ
       if(/per day|daily|free_tier|limit:\s*0/i.test(errTxt))return res;
     }
     if((res.status===429||res.status>=500)&&attempt<maxRetries){
@@ -804,39 +804,56 @@ async function fetchWithBackoff(url,options,maxRetries=2){
   }
 }
 
-// ---------- ระบบเสียงบรรยายผู้หญิงเสียงเดียว (เร็ว เป็นธรรมชาติ อ่านข้อมูลสมุดภาพโปเกเด็ค) ----------
-let curAudio=null,vTok=0,synthWd=null;
-let autoSpeak=(()=>{try{return localStorage.getItem('pk_autospeak')!=='false'}catch(e){return true}})();
-const hasSynth=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+// =========================================================================================
+// ระบบเสียงบรรยายผู้หญิงเสียงเดียว (เร็ว เป็นธรรมชาติ อ่านข้อมูลสมุดภาพโปเกเด็ค รองรับมือถือทุกระบบ)
+// =========================================================================================
+let sharedTtsAudio=null,vTok=0,VOICES=[],ttsFallbackTimer=0,ttsWatchdog=0;
+let autoSpeak=ld('pk_autospeak',true);
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const TTS_RATE=isIOS?1.12:1.2;
 
-// ปลดล็อกระบบเสียงด้วยการแตะครั้งแรก (iOS/Android มือถือบล็อกเสียงที่ไม่ได้เริ่มจากการแตะของผู้ใช้)
-let audioUnlocked=false;
-function unlockAudio(){
-  if(audioUnlocked)return;
-  audioUnlocked=true;
-  try{if(hasSynth()){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
-  try{
-    const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=');
-    a.volume=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});
-  }catch(e){}
+// ปลดล็อกระบบเสียงบน iOS Safari และเบราว์เซอร์มือถือเมื่อผู้ใช้แตะหน้าจอครั้งแรก
+let voiceUnlocked=false;
+function getSharedAudio(){
+  if(!sharedTtsAudio){
+    sharedTtsAudio=document.createElement('audio');
+    sharedTtsAudio.setAttribute('playsinline','');
+    sharedTtsAudio.setAttribute('webkit-playsinline','');
+    sharedTtsAudio.preload='auto';
+  }
+  return sharedTtsAudio;
 }
-['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+function unlockVoiceEngine(){
+  const a=getSharedAudio();
+  if(!voiceUnlocked){
+    voiceUnlocked=true;
+    try{
+      a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
+      a.volume=0;
+      const p=a.play();
+      if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.volume=1}).catch(()=>{a.volume=1});
+    }catch(e){a.volume=1}
+    if('speechSynthesis' in window){
+      try{
+        const u=new SpeechSynthesisUtterance('');
+        u.volume=0;
+        speechSynthesis.speak(u);
+      }catch(e){}
+    }
+  }
+}
+['pointerdown','touchstart','click'].forEach(ev=>document.addEventListener(ev,unlockVoiceEngine,{capture:true,passive:true}));
 
-function pickThaiVoice(){
-  if(!hasSynth())return null;
-  const th=(speechSynthesis.getVoices()||[]).filter(v=>/^th([-_]|$)/i.test(v.lang||''));
-  if(!th.length)return null;
-  return th.find(v=>/female|woman|premwadee|kanya|narisa|google/i.test(v.name)&&!/\bmale\b|niwat/i.test(v.name))||th[0];
+function loadFemaleVoices(){
+  if(!('speechSynthesis' in window))return;
+  const all=speechSynthesis.getVoices();
+  const th=all.filter(v=>/^th/i.test(v.lang));
+  const female=th.filter(v=>/female|woman|girl|premwadee|kanya|narisa|google|natural|neural/i.test(v.name)&&!/male|niwat|man|boy|pattara/i.test(v.name));
+  VOICES=female.length?female:(th.length?th:all);
 }
-function waitVoices(ms){
-  return new Promise(res=>{
-    if(!hasSynth())return res();
-    if((speechSynthesis.getVoices()||[]).length)return res();
-    let done=false;
-    const fin=()=>{if(done)return;done=true;try{speechSynthesis.removeEventListener('voiceschanged',fin)}catch(e){}res()};
-    try{speechSynthesis.addEventListener('voiceschanged',fin)}catch(e){}
-    setTimeout(fin,ms);
-  });
+if('speechSynthesis' in window){
+  loadFemaleVoices();
+  speechSynthesis.onvoiceschanged=loadFemaleVoices;
 }
 
 function setVoiceUI(playing,statusText){
@@ -851,13 +868,21 @@ function setVoiceUI(playing,statusText){
 
 function stopVoice(){
   vTok++;
-  clearTimeout(synthWd);
-  if(curAudio){curAudio.onended=curAudio.onerror=curAudio.onplaying=null;try{curAudio.pause()}catch(e){}curAudio=null}
-  try{if(hasSynth())speechSynthesis.cancel()}catch(e){}
+  clearTimeout(ttsFallbackTimer);ttsFallbackTimer=0;
+  clearInterval(ttsWatchdog);ttsWatchdog=0;
+  if(sharedTtsAudio){
+    sharedTtsAudio.onplaying=sharedTtsAudio.onended=sharedTtsAudio.onerror=null;
+    try{sharedTtsAudio.pause();sharedTtsAudio.currentTime=0}catch(e){}
+  }
+  if('speechSynthesis' in window){
+    try{speechSynthesis.cancel()}catch(e){}
+  }
   setVoiceUI(false,'พร้อมอ่านข้อมูลสมุดภาพโปเกเด็ค');
 }
 
-function splitNaturalSentences(text,maxLen=165){
+const ttsFemaleUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t);
+
+function splitNaturalSentences(text,maxLen=160){
   const clean=text.replace(/\s+/g,' ').trim();
   const rawParts=clean.split(/(?<=[.!?])\s+|\s+(?=เมื่อ|โดย|หาก|นอกจากนี้|และ|ซึ่ง|ทำให้|ส่วน|ใน)/g).filter(Boolean);
   const out=[];
@@ -885,132 +910,102 @@ function splitNaturalSentences(text,maxLen=165){
   return out;
 }
 
-// วิธีที่ 1: เสียงอ่านภาษาไทยในเครื่อง (speechSynthesis) อ่านทีละประโยคเพื่อกันบั๊ก Chrome มือถือที่เสียงหยุดกลางคัน
-function speakSynth(parts,tok,voice){
-  return new Promise(resolve=>{
-    let i=0;
-    const next=()=>{
-      clearTimeout(synthWd);
-      if(tok!==vTok)return resolve('cancel');
-      if(i>=parts.length)return resolve('done');
-      const txt=parts[i++];
-      const first=i===1;
-      let u;
-      try{u=new SpeechSynthesisUtterance(txt)}catch(e){return resolve('fail')}
-      u.lang=(voice&&voice.lang)?String(voice.lang).replace('_','-'):'th-TH';
-      if(voice)u.voice=voice;
-      u.rate=1.1;u.pitch=1.1;u.volume=1;
-      let fin=false,started=false;
-      const adv=()=>{if(fin)return;fin=true;clearTimeout(synthWd);next()};
-      u.onstart=()=>{
-        started=true;
-        clearTimeout(synthWd);
-        if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
-        synthWd=setTimeout(()=>{try{speechSynthesis.cancel()}catch(e){}adv()},txt.length*170+3500);
-      };
-      u.onend=adv;
-      u.onerror=ev=>{
-        if(fin)return;
-        fin=true;clearTimeout(synthWd);
-        if(tok!==vTok)return resolve('cancel');
-        const er=ev&&ev.error;
-        if(er==='not-allowed')return resolve(first?'blocked':'done');
-        if(er==='interrupted'||er==='canceled')return resolve('cancel');
-        resolve(first&&!started?'fail':'done');
-      };
-      // ไม่เริ่มพูดภายใน 4 วินาที = เบราว์เซอร์นี้เล่นเสียงไม่ได้จริง ให้ข้ามไปวิธีสำรอง
-      synthWd=setTimeout(()=>{
-        if(started||fin)return;
-        fin=true;
-        try{speechSynthesis.cancel()}catch(e){}
-        resolve(first?'fail':'done');
-      },4000);
-      try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
-      try{speechSynthesis.speak(u)}catch(e){fin=true;clearTimeout(synthWd);resolve('fail')}
-    };
-    setTimeout(next,60);
-  });
-}
-
-// วิธีที่ 2: เสียงอ่านจากเซิร์ฟเวอร์ผ่านแท็ก Audio (ใช้ได้แม้เบราว์เซอร์ไม่มี speechSynthesis เช่นเบราว์เซอร์ในแอป LINE/Facebook) ลองสองแหล่งต่อเนื่อง
-const TTS_URLS=[
-  t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t),
-  t=>'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=th&q='+encodeURIComponent(t)
-];
-function playOneClip(txt,tok){
-  return new Promise(resolve=>{
-    let k=0;
-    const tryNext=()=>{
-      if(tok!==vTok)return resolve('cancel');
-      if(k>=TTS_URLS.length)return resolve('fail');
-      const a=new Audio();
-      a.preload='auto';
-      a.src=TTS_URLS[k++](txt);
-      curAudio=a;
-      let settled=false;
-      let to=null;
-      const bad=()=>{
-        if(settled)return;
-        settled=true;clearTimeout(to);
-        a.onended=a.onerror=a.onplaying=null;
-        try{a.pause()}catch(e){}
-        tryNext();
-      };
-      to=setTimeout(bad,7000);
-      a.onplaying=()=>{
-        clearTimeout(to);
-        try{a.playbackRate=1.15}catch(e){}
-        if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
-      };
-      a.onended=()=>{if(settled)return;settled=true;clearTimeout(to);resolve('done')};
-      a.onerror=bad;
-      const pr=a.play();
-      if(pr&&pr.catch)pr.catch(err=>{
-        if(settled)return;
-        if(err&&err.name==='NotAllowedError'){settled=true;clearTimeout(to);resolve('blocked')}
-        else bad();
-      });
-    };
-    tryNext();
-  });
-}
-async function speakAudioChain(parts,tok){
-  for(let i=0;i<parts.length;i++){
-    const r=await playOneClip(parts[i],tok);
-    if(r==='cancel')return'cancel';
-    if(r==='blocked')return i?'done':'blocked';
-    if(r==='fail')return i?'done':'fail';
+function speakBrowserFemale(parts,tok,startIdx=0){
+  if(tok!==vTok)return;
+  if(!('speechSynthesis' in window)){
+    setVoiceUI(false,'เบราว์เซอร์ไม่รองรับเสียงพากย์');
+    return;
   }
-  return'done';
+  loadFemaleVoices();
+  const voice=VOICES[0]||null;
+  const slice=parts.slice(startIdx);
+  if(!slice.length){setVoiceUI(false,'อ่านจบแล้ว');return}
+  try{
+    speechSynthesis.cancel();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+  }catch(e){}
+
+  // ป้องกัน speechSynthesis หยุดชะงักกลางคันบน Android/iOS เมื่ออ่านข้อความยาว
+  clearInterval(ttsWatchdog);
+  ttsWatchdog=setInterval(()=>{
+    if(tok!==vTok)return clearInterval(ttsWatchdog);
+    try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+  },2500);
+
+  let idx=0;
+  const speakNext=()=>{
+    if(tok!==vTok)return clearInterval(ttsWatchdog);
+    if(idx>=slice.length){
+      clearInterval(ttsWatchdog);
+      setVoiceUI(false,'อ่านจบแล้ว');
+      return;
+    }
+    const u=new SpeechSynthesisUtterance(slice[idx]);
+    u.lang='th-TH';
+    if(voice)u.voice=voice;
+    u.rate=isIOS?1.08:1.18;
+    u.pitch=1.08;
+    u.onstart=()=>{if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...')};
+    u.onend=()=>{idx++;speakNext()};
+    u.onerror=()=>{idx++;speakNext()};
+    try{speechSynthesis.speak(u)}catch(e){clearInterval(ttsWatchdog);setVoiceUI(false,'ไม่สามารถเล่นเสียงได้')}
+  };
+  speakNext();
 }
 
-async function startPokedexNarration(p,s,explicit){
+function playFemaleChain(parts,tok,i){
+  if(tok!==vTok)return;
+  if(i>=parts.length){
+    setVoiceUI(false,'อ่านจบแล้ว');
+    return;
+  }
+  // ใช้ Audio element ตัวเดิมที่ถูกปลดล็อกแล้วเพื่อให้เล่นต่อเนื่องทุกประโยคบน iOS/Android โดยไม่ถูกบล็อก
+  const a=getSharedAudio();
+  a.onplaying=a.onended=a.onerror=null;
+  clearTimeout(ttsFallbackTimer);
+
+  let settled=false;
+  const fail=()=>{
+    if(settled||tok!==vTok)return;
+    settled=true;
+    clearTimeout(ttsFallbackTimer);
+    a.onplaying=a.onended=a.onerror=null;
+    try{a.pause()}catch(e){}
+    speakBrowserFemale(parts,tok,i);
+  };
+
+  ttsFallbackTimer=setTimeout(fail,6500);
+  a.onplaying=()=>{
+    clearTimeout(ttsFallbackTimer);
+    try{a.playbackRate=TTS_RATE}catch(e){}
+    if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
+  };
+  a.onended=()=>{
+    if(settled||tok!==vTok)return;
+    settled=true;
+    clearTimeout(ttsFallbackTimer);
+    playFemaleChain(parts,tok,i+1);
+  };
+  a.onerror=fail;
+
+  try{
+    a.src=ttsFemaleUrl(parts[i]);
+    a.volume=1;
+    a.playbackRate=TTS_RATE;
+    const p=a.play();
+    if(p&&p.catch)p.catch(fail);
+  }catch(e){fail()}
+}
+
+function startPokedexNarration(p,s){
   if(!p||!s)return;
+  unlockVoiceEngine();
   stopVoice();
   const tok=vTok;
-  setVoiceUI(true,'กำลังเตรียมเสียงบรรยาย...');
+  setVoiceUI(true,'กำลังเริ่มอ่านข้อมูลสมุดภาพ...');
   const entry=buildPokedexAnimeEntry(p,s);
-  let voice=null;
-  if(hasSynth()){
-    await waitVoices(1000);
-    if(tok!==vTok)return;
-    voice=pickThaiVoice();
-  }
-  const synthParts=splitNaturalSentences(entry,110);
-  const audioParts=splitNaturalSentences(entry,165);
-  // มีเสียงไทยในเครื่อง → ใช้ก่อน (เร็ว ไม่ใช้เน็ต) ถ้าไม่มีให้ใช้เสียงออนไลน์ก่อน แล้วค่อยลองเสียงในเครื่องแบบไม่ระบุตัว
-  const order=voice?['synth','audio']:(hasSynth()?['audio','synth']:['audio']);
-  for(const mode of order){
-    if(tok!==vTok)return;
-    const r=await(mode==='synth'?speakSynth(synthParts,tok,voice):speakAudioChain(audioParts,tok));
-    if(tok!==vTok)return;
-    if(r==='done'){setVoiceUI(false,'อ่านจบแล้ว');return}
-    if(r==='cancel'){setVoiceUI(false,'พร้อมอ่านข้อมูลสมุดภาพโปเกเด็ค');return}
-    if(r==='blocked'){setVoiceUI(false,'แตะปุ่ม 🔊 ฟังเสียงบรรยาย เพื่อเริ่มฟัง');return}
-  }
-  setVoiceUI(false,explicit
-    ?'เล่นเสียงไม่ได้ ตรวจสอบว่าไม่ได้เปิดโหมดเงียบ/เสียงสื่อไม่ได้ปิดอยู่ และมีอินเทอร์เน็ต (อ่านข้อความด้านบนแทนได้)'
-    :'แตะ 🔊 เพื่อฟังเสียงบรรยาย');
+  const parts=splitNaturalSentences(entry,160);
+  playFemaleChain(parts,tok,0);
 }
 
 const bars=p=>p.stats.map(x=>`<div class="sr"><em>${SN[x.stat.name]}</em><b>${x.base_stat}</b><div class="bar"><i style="width:${x.base_stat/2.55}%;background:hsl(${Math.min(x.base_stat,160)*.9},75%,50%)"></i></div></div>`).join('')+`<div class="sr"><em>รวมทั้งหมด</em><b>${p.stats.reduce((a,x)=>a+x.base_stat,0)}</b><span></span></div>`;
@@ -1064,7 +1059,7 @@ function getBattleRole(p){
   return'สายสมดุลรอบด้าน';
 }
 
-// บันทึกสมุดภาพโปเกเด็คฉบับการ์ตูนและเว็บทางการ (แทนที่ประวัติศาสตร์และการค้นพบ / นิเวศวิทยา)
+// บันทึกสมุดภาพโปเกเด็คฉบับการ์ตูนและเว็บทางการ
 const ANIME_DEX_TH={
   1:'ฟุชิกิดาเนะ โปเกมอนเมล็ดพืช บนหลังมีเมล็ดพันธุ์แปลกประหลาดฝังอยู่ตั้งแต่เกิด เมล็ดนี้จะดูดซับสารอาหารและเติบโตขึ้นพร้อมกับร่างกายของมัน สามารถฟาดแส้ด้วยท่า Vine Whip และยิงลำแสง Solar Beam ได้อย่างรุนแรง',
   4:'ฮิโตคาเงะ โปเกมอนกิ้งก่า เปลวไฟที่ปลายหางเป็นตัวบ่งบอกอารมณ์และพลังชีวิต หากแข็งแรงเปลวไฟจะลุกโชติช่วง สามารถพ่นลูกไฟร้อนแรงด้วยท่า Ember และ Flamethrower',
@@ -1108,13 +1103,14 @@ function buildPokedexAnimeEntry(p,s){
   const sampleMoves=(p.moves||[]).slice(0,3).map(m=>moveTh(m.move.name));
   const movePhrase=sampleMoves.length?`สามารถใช้ท่าโจมตีอย่าง ${sampleMoves.join(', ')} ได้อย่างคล่องแคล่ว`:`เชี่ยวชาญการใช้ท่าโจมตี${typeDesc}`;
   const evoPhrase=s.evolves_from_species?`พัฒนาร่างมาจาก ${thNameByEn(s.evolves_from_species.name)} `:'';
-  return `${name} ${genus} เป็นโปเกมอน${typeDesc}ที่พบได้ในภูมิภาค${region} ${evoPhrase}มักอาศัยอยู่บริเวณ${hab} มี${shape} มีความสามารถพิเศษคือ ${absEn} และ${movePhrase} มีความสูง ${p.height/10} เมตร น้ำหนัก ${p.weight/10} กิโลกรัม`;
+  return `${name} ${genus} โปเกมอน${typeDesc}จากภูมิภาค${region} ${evoPhrase}มักพบอาศัยอยู่บริเวณ${hab} โดดเด่นด้วย${shape} และความสามารถพิเศษ ${absEn} ${movePhrase} โดยมีความสูงเฉลี่ย ${p.height/10} เมตร และน้ำหนัก ${p.weight/10} กิโลกรัม`;
 }
 
 let S=null,P=null,pid=0;
 const bar0=()=>`<div class="dx-bar"><span class="lens"></span><i class="led r"></i><i class="led y"></i><i class="led g"></i><b>POKÉDEX</b><button class="x" data-a="close" aria-label="ปิด">✕</button></div>`;
 
 async function show(id,fromScan=false){
+  unlockVoiceEngine();
   stopVoice();
   cur=id;shiny=false;
   const d=$('#dlg');
@@ -1542,9 +1538,10 @@ $('#dlg').addEventListener('click',e=>{
   else if(a=='shiny'){shiny=!shiny;$('#art').src=`${SP}other/official-artwork/${shiny?'shiny/':''}${pid}.png`}
   else if(a=='cry'){new Audio(el.dataset.u).play().catch(()=>toast('ไม่สามารถเล่นเสียงร้องได้'))}
   else if(a=='say'){
+    unlockVoiceEngine();
     const btn=$('#btnSay');
     if(btn&&btn.classList.contains('playing'))return stopVoice();
-    if(P&&S)startPokedexNarration(P,S,true);
+    if(P&&S)startPokedexNarration(P,S);
   }
   else if(a=='auto'){
     autoSpeak=!autoSpeak;
@@ -1744,7 +1741,6 @@ async function runCmp(){
 
     const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${thNameByEn(p.name)}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div></div>`;
 
-    // วิเคราะห์ผลชนะธาตุ / แพ้ธาตุระหว่างสองตัว
     const atkA=tsA.map(t=>({type:t,mult:typeMult(t,tsB)}));
     const atkB=tsB.map(t=>({type:t,mult:typeMult(t,tsA)}));
     const bestOf=l=>l.reduce((m,x)=>x.mult>m.mult?x:m,l[0]);
@@ -1924,7 +1920,6 @@ async function fetchModelList(apiKey,timeoutMs){
 
 async function testGeminiKey(apiKey){
   try{
-    // ตรวจสอบความถูกต้องของ API Key ผ่านรายการโมเดลโดยไม่หักโควตาการสแกนรายวัน
     const{r,j}=await fetchModelList(apiKey,10000);
     if(r.ok&&Array.isArray(j.models)){
       const found=j.models
@@ -1940,7 +1935,6 @@ async function testGeminiKey(apiKey){
   }
 }
 
-// โหลดรายชื่อโมเดลที่ใช้งานได้ล่วงหน้าเงียบๆ ตอนเปิดหน้าสแกน เพื่อไม่ให้ตอนสแกนต้องลองโมเดลที่ใช้ไม่ได้
 async function prewarmModels(){
   const k=getKey();
   if(!k||modelsLoadedFor===k)return;
@@ -1998,7 +1992,6 @@ function canvasToJpeg(src,w,h,max){
   return c.toDataURL('image/jpeg',.75);
 }
 
-// ย่อรูปจากอัลบั้ม/กล้องมือถือ (ภาพ 12MP+ ถูกย่อก่อนส่ง เร็วและไม่กินแรม) พร้อมแก้ทิศทางภาพ EXIF
 async function shrinkFileToDataUrl(f){
   if(window.createImageBitmap){
     try{
@@ -2053,7 +2046,6 @@ let lastScanDataUrl='';
 const scanCache=new Map();
 function visionPayload(model,b64){
   const gc={temperature:0};
-  // ปิดโหมดคิดนาน + จำกัดความยาวคำตอบ ทำให้ตอบเร็วขึ้นหลายเท่า
   if(/gemini-2\.5-flash/.test(model)){gc.thinkingConfig={thinkingBudget:0};gc.maxOutputTokens=40}
   else if(/gemini-2\.0|gemini-1\.5/.test(model)){gc.maxOutputTokens=40}
   return{
@@ -2068,7 +2060,6 @@ function visionPayload(model,b64){
 }
 const AUTH_ERR=/api key|api_key|permission|expired|not valid|invalid.*key|key.*invalid/i;
 function callVisionModel(base64Data,apiKey,signal){
-  // ยิงโมเดลตัวแรกทันที ถ้าช้าเกิน 2.5 วิ หรือล้มเหลว จะยิงตัวถัดไปคู่ขนานทันที ใครตอบก่อนชนะ
   const models=(availableVisionModels.length?availableVisionModels:DEFAULT_VISION_MODELS).slice(0,4);
   return new Promise(resolve=>{
     const ctls=[];
@@ -2267,10 +2258,10 @@ async function getBestCameraStream(preferredFace){
         const n=err&&err.name;
         if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')throw err;
         if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError'){
-          await new Promise(r=>setTimeout(r,450)); // กล้องยังไม่ถูกปล่อยจากรอบก่อน (พบบ่อยบน Android)
+          await new Promise(r=>setTimeout(r,450));
           continue;
         }
-        break; // Overconstrained / NotFound → ลองเงื่อนไขถัดไป
+        break;
       }
     }
   }
@@ -2368,7 +2359,6 @@ function stopAuto(){
   if(autoTimer)clearInterval(autoTimer);
   autoTimer=0;autoSig=null;autoStable=0;autoFlight=false;
 }
-// สแกนสดอัตโนมัติ: เมื่อภาพนิ่งและเปลี่ยนไปจากที่ส่งครั้งก่อน จะส่งภาพเล็ก (320px) ไปวิเคราะห์เอง ไม่ต้องกดชัตเตอร์
 function startAuto(){
   stopAuto();
   autoTries=0;autoLastSent=null;
@@ -2418,6 +2408,7 @@ async function autoCapture(tok,sig){
   }
 }
 async function takePhotoAndScan(){
+  unlockVoiceEngine();
   if(scanBusy||camBusy)return;
   const v=$('#vid');
   if(!ms||v.hidden)return startCam(false);
@@ -2452,6 +2443,7 @@ $('#sw').onclick=()=>{
 };
 async function scanWithLaser(fn){$('#laser').hidden=false;try{await fn()}finally{$('#laser').hidden=true}}
 $('#f1').onchange=$('#f2').onchange=e=>{
+  unlockVoiceEngine();
   const f=e.target.files&&e.target.files[0];
   e.target.value='';
   if(!f||scanBusy)return;
@@ -2460,7 +2452,6 @@ $('#f1').onchange=$('#f2').onchange=e=>{
   scanBusy=true;
   scanWithLaser(()=>scanFile(f)).finally(()=>{scanBusy=false});
 };
-// ปิดกล้องเมื่อแอปไปอยู่เบื้องหลัง/ล็อกจอ และเปิดใหม่อัตโนมัติเมื่อกลับมา (มือถือจะตัดสตรีมกล้องเอง)
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(ms||camBusy)stopCam();return}
   if(!$('#scan').hidden&&!ms&&!camBusy&&$('#pv').hidden&&!$('#dlg').open&&!scanBusy)startCam(true);
