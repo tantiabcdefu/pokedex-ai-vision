@@ -2,14 +2,22 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#dc2626">
-<title>สมุดภาพโปเกมอน ฉบับภาษาไทยสมบูรณ์</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://pokeapi.co" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<title>สมุดภาพโปเกมอน ฉบับภาษาไทยสมบูรณ์ v3</title>
 <style>
 :root{--bg:#0b0f19;--card:#151c2c;--line:#263149;--tx:#f1f5f9;--mut:#94a3b8;--red:#dc2626;--blue:#38bdf8;--gold:#fbbf24;--green:#4ade80}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 html{-webkit-text-size-adjust:100%}
 button,input,select,.btn{font:inherit;color:inherit}
 button,.btn{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;touch-action:manipulation;min-height:44px}
@@ -22,9 +30,9 @@ header span{display:flex;gap:6px;flex-shrink:0}
 header button{background:#0006;border-color:#fff3;padding:6px 10px;min-height:40px}
 #kd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:4px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b0f19ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:6}
-nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px 4px;font-size:.9rem;touch-action:manipulation;min-height:44px}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px 4px;font-size:.9rem;touch-action:manipulation;min-height:46px}
 nav .on{background:#38bdf822;color:var(--blue);font-weight:700}
-main{max-width:900px;margin:auto;padding:12px 14px 96px}
+main{max-width:900px;margin:auto;padding:12px 14px calc(104px + env(safe-area-inset-bottom))}
 input[type=text]{width:100%;padding:11px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);outline:0;font-size:16px!important}
 input:focus{border-color:var(--blue)}
 #q{padding:13px 16px;border-radius:99px}
@@ -65,21 +73,26 @@ dialog::backdrop{background:#000b}
 .evw .c img{width:64px;height:64px;object-fit:contain}
 .evw .c.ev-cur{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#16243d}
 .ev-arrow{color:var(--blue);font-size:1rem;flex-shrink:0;padding:0 1px}
-.vf{position:relative;aspect-ratio:4/3;background:#05080f;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;place-items:center}
+.vf{position:relative;aspect-ratio:4/3;background:#05080f;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid;place-items:center;touch-action:manipulation}
 .vf video,.vf img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vf video.mirror{transform:scaleX(-1)}
 #pv{object-fit:contain}
-.vf .p{text-align:center;padding:20px}
-.br{position:absolute;width:30px;height:30px;border:4px solid var(--blue);pointer-events:none}
+.vf .p{text-align:center;padding:20px;line-height:1.6}
+.cam-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#000a;backdrop-filter:blur(6px);color:#fff;padding:5px 12px;border-radius:99px;font-size:.75rem;white-space:nowrap;z-index:4;pointer-events:none;border:1px solid #fff2}
+.br{position:absolute;width:30px;height:30px;border:4px solid var(--blue);pointer-events:none;z-index:3}
 .tl{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:10px 0 0}
 .tr{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
 .bl{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 10px}
 .bb{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 10px}
 #laser{position:absolute;left:6%;right:6%;height:3px;background:linear-gradient(90deg,transparent,var(--blue),#fff,var(--blue),transparent);box-shadow:0 0 14px 3px #38bdf8cc;animation:sl 2s ease-in-out infinite;z-index:3}
 @keyframes sl{0%,100%{top:8%}50%{top:90%}}
-.ctl{display:flex;justify-content:space-around;align-items:center;margin:18px 0 8px}
-.rb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;padding:0;cursor:pointer;background:var(--card);border:1px solid var(--line)}
-.shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);padding:0;box-shadow:0 0 0 4px #fff3}
+.ctl{display:flex;justify-content:space-around;align-items:center;margin:16px 0 10px;gap:8px}
+.rb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;padding:0;cursor:pointer;background:var(--card);border:1px solid var(--line);flex-shrink:0}
+.shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);padding:0;box-shadow:0 0 0 4px #fff3;flex-shrink:0}
 .shutter.live{background:#fff;border-color:var(--red)}
+.cam-alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.cam-alt .btn.attn{border-color:var(--blue);animation:attn 1.4s infinite}@keyframes attn{0%{box-shadow:0 0 0 0 #38bdf8aa}70%,100%{box-shadow:0 0 0 12px #38bdf800}}
+.cam-alt .btn{font-size:.8rem;padding:8px 14px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff28;display:inline-flex;align-items:center;gap:6px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem}
 .kv em{font-style:normal;color:var(--mut);flex-shrink:0}
 .kv span{text-align:right}
@@ -246,24 +259,29 @@ dialog#pickDlg:not([open]){display:none}
 
 @media(hover:none){.c:hover{transform:none;border-color:var(--line)}}
 @media(max-width:700px){
-h1{font-size:1rem;gap:8px}h1:before{width:24px;height:24px}
-header button{padding:6px 9px}
-main{padding:10px 10px calc(92px + env(safe-area-inset-bottom))}
+h1{font-size:.96rem;gap:7px}h1:before{width:22px;height:22px}
+header button{padding:6px 9px;min-height:38px;font-size:.82rem}
+main{padding:10px 10px calc(98px + env(safe-area-inset-bottom))}
 #g{grid-template-columns:repeat(3,1fr);gap:6px}
 .c img{width:72px;height:72px}.c span{font-size:.72rem}
 #dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0}
-.dex{min-height:100dvh;border-radius:0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.dex{min-height:100dvh;border-radius:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .dx-bar{border-radius:0;padding-top:calc(12px + env(safe-area-inset-top))}
-#kdlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
-.scr img{width:min(62vw,240px);height:min(62vw,240px)}
-.scr h2{font-size:1.35rem}
+#kdlg,#pickDlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+.scr img{width:min(60vw,220px);height:min(60vw,220px)}
+.scr h2{font-size:1.32rem}
+.narrator-box{flex-direction:column;align-items:stretch;gap:8px}
+.narrator-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.narrator-btns button{justify-content:center}
+.dacts{display:grid;grid-template-columns:repeat(2,1fr)}
+.dtabs button{font-size:.72rem;padding:8px 2px;flex-direction:column;gap:2px}
 .sr{grid-template-columns:82px 30px 1fr;font-size:.78rem}
 .wr b{width:64px;font-size:.74rem}
 .kv{flex-wrap:wrap;gap:2px 12px}
 .cmpS{grid-template-columns:30px 1fr 68px 1fr 30px;gap:4px;font-size:.72rem}
-.vf{aspect-ratio:3/4;max-height:64dvh}
-.shutter{width:70px;height:70px}
-#toast{bottom:calc(86px + env(safe-area-inset-bottom));max-width:90vw;white-space:normal;text-align:center}
+.vf{aspect-ratio:3/4;max-height:58dvh}
+.shutter{width:72px;height:72px}
+#toast{bottom:calc(88px + env(safe-area-inset-bottom));max-width:90vw;white-space:normal;text-align:center}
 .evw .c{width:88px;min-height:114px}.evw .c img{width:56px;height:56px}.fm{min-width:66px}
 nav button{font-size:.82rem;padding:8px 2px}
 }
@@ -284,9 +302,23 @@ nav button{font-size:.82rem;padding:8px 2px}
 <div id="g"></div>
 </section>
 <section id="scan" hidden>
-<div class="vf"><video id="vid" autoplay playsinline muted hidden></video><img id="pv" hidden alt=""><div id="ph" class="p">แตะปุ่มกลมสีแดงเพื่อเปิดกล้องสแกน<br>หรือกด 🖼️ เพื่อเลือกรูปภาพจากเครื่อง</div><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bb"></i><div id="laser" hidden></div></div>
-<div class="ctl"><label class="rb" title="เลือกรูปจากเครื่อง">🖼️<input id="f2" type="file" accept="image/*" hidden></label><button id="snap" class="shutter" title="เปิดกล้อง / ถ่ายภาพสแกน"></button><button id="sw" class="rb" title="สลับกล้องหน้าหรือหลัง">🔄</button></div>
-<input id="f1" type="file" accept="image/*" capture="environment" hidden>
+<div class="vf" id="vfBox">
+  <video id="vid" autoplay playsinline webkit-playsinline muted hidden></video>
+  <img id="pv" hidden alt="">
+  <div id="ph" class="p">แตะปุ่มกลมสีแดงเพื่อเปิดกล้องสด<br>หรือกดปุ่ม <b>📸 กล้องมือถือ</b> ด้านล่าง</div>
+  <div id="camHint" class="cam-hint" hidden>แตะที่จอภาพหรือปุ่มสีขาวเพื่อถ่ายสแกน</div>
+  <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bb"></i>
+  <div id="laser" hidden></div>
+</div>
+<div class="ctl">
+  <label class="rb" title="เลือกรูปจากอัลบั้ม">🖼️<input id="f2" type="file" accept="image/*" hidden></label>
+  <button id="snap" type="button" class="shutter" title="เปิดกล้อง / ถ่ายภาพสแกน"></button>
+  <button id="sw" type="button" class="rb" title="สลับกล้องหน้าหรือหลัง">🔄</button>
+</div>
+<div class="cam-alt">
+  <label class="btn" title="เปิดแอปกล้องของมือถือโดยตรง">📸 กล้องมือถือ<input id="f1" type="file" accept="image/*" capture="environment" hidden></label>
+  <button type="button" id="btnResetScan" class="btn" hidden>↺ สแกนใหม่</button>
+</div>
 <div id="sr" class="p" style="text-align:center"></div>
 </section>
 <section id="cmp" hidden>
@@ -330,6 +362,24 @@ nav button{font-size:.82rem;padding:8px 2px}
 </dialog>
 <div id="toast" hidden></div>
 <script>
+// บังคับล้าง Service Worker และ Cache เก่าทันทีเมื่อเปิดเวอร์ชั่นใหม่ ป้องกันหน้าเว็บเวอร์ชั่นเก่าค้าง
+(async()=>{
+  const APP_VER='3.0.0';
+  try{
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      for(const r of regs)await r.unregister();
+    }
+    if('caches' in window){
+      const keys=await caches.keys();
+      for(const k of keys)await caches.delete(k);
+    }
+    if(localStorage.getItem('pk_app_ver')!==APP_VER){
+      localStorage.setItem('pk_app_ver',APP_VER);
+    }
+  }catch(e){}
+})();
+
 const $=s=>document.querySelector(s);
 const A='https://pokeapi.co/api/v2',SP='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/',MAX=1025;
 
@@ -525,6 +575,7 @@ function tab(t){
   ['grid','scan','cmp'].forEach(x=>$('#'+x).hidden=x!=t);
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
   if(t=='cmp')renderCmpSlots();
+  if(t=='scan'){prewarmModels();if(!ms&&!camBusy&&$('#pv').hidden)startCam(true)}
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 
@@ -991,7 +1042,7 @@ async function show(id,fromScan=false){
   stopVoice();
   cur=id;shiny=false;
   const d=$('#dlg');
-  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><div class="boot">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
+  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><img src="${SP}other/official-artwork/${id}.png" onerror="this.onerror=null;this.src='${SP}${id}.png'" alt=""><h2>${nm(id)}</h2><div class="boot" style="padding:14px 10px">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
   if(!d.open)d.showModal();
   try{
     const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
@@ -1768,33 +1819,65 @@ const DEFAULT_VISION_MODELS=[
   'gemini-2.5-flash',
   'gemini-2.0-flash-lite',
   'gemini-2.0-flash',
-  'gemini-1.5-flash',
-  'gemini-3-flash-preview'
+  'gemini-flash-latest'
 ];
 let availableVisionModels=[...DEFAULT_VISION_MODELS];
+let modelsLoadedFor='';
+const prefModel=()=>{try{return localStorage.getItem('pk_model')||''}catch(e){return''}};
+function applyModelList(found){
+  const bad=/image|tts|audio|live|thinking|robotics|computer-use|embedding|exp/i;
+  let ordered=[
+    ...DEFAULT_VISION_MODELS.filter(x=>found.includes(x)),
+    ...found.filter(x=>!DEFAULT_VISION_MODELS.includes(x)&&!bad.test(x))
+  ];
+  if(!ordered.length)return;
+  const pref=prefModel();
+  if(pref&&ordered.includes(pref))ordered=[pref,...ordered.filter(x=>x!==pref)];
+  availableVisionModels=ordered.slice(0,5);
+}
+(()=>{const pref=prefModel();if(pref&&availableVisionModels.includes(pref))availableVisionModels=[pref,...availableVisionModels.filter(x=>x!==pref)]})();
+
+async function fetchModelList(apiKey,timeoutMs){
+  const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),timeoutMs||8000);
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(apiKey)}`,{signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    return{r,j};
+  }finally{clearTimeout(tmo)}
+}
 
 async function testGeminiKey(apiKey){
   try{
     // ตรวจสอบความถูกต้องของ API Key ผ่านรายการโมเดลโดยไม่หักโควตาการสแกนรายวัน
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-    const j=await r.json().catch(()=>({}));
+    const{r,j}=await fetchModelList(apiKey,10000);
     if(r.ok&&Array.isArray(j.models)){
       const found=j.models
         .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini.*flash/i.test(m.name))
         .map(m=>m.name.replace(/^models\//,''));
-      if(found.length){
-        const ordered=[
-          ...DEFAULT_VISION_MODELS.filter(x=>found.includes(x)),
-          ...found.filter(x=>!DEFAULT_VISION_MODELS.includes(x)&&!/image|tts|audio|live|thinking/i.test(x))
-        ];
-        if(ordered.length)availableVisionModels=ordered;
-      }
+      applyModelList(found);
+      modelsLoadedFor=apiKey;
       return{ok:true,model:availableVisionModels[0]||'gemini-2.5-flash-lite'};
     }
     return{ok:false,status:r.status,msg:(j.error&&j.error.message)||('HTTP '+r.status)};
   }catch(e){
     return{ok:false,status:0,msg:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้'};
   }
+}
+
+// โหลดรายชื่อโมเดลที่ใช้งานได้ล่วงหน้าเงียบๆ ตอนเปิดหน้าสแกน เพื่อไม่ให้ตอนสแกนต้องลองโมเดลที่ใช้ไม่ได้
+async function prewarmModels(){
+  const k=getKey();
+  if(!k||modelsLoadedFor===k)return;
+  modelsLoadedFor=k;
+  try{
+    const{r,j}=await fetchModelList(k,8000);
+    if(r.ok&&Array.isArray(j.models)){
+      const found=j.models
+        .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini.*flash/i.test(m.name))
+        .map(m=>m.name.replace(/^models\//,''));
+      applyModelList(found);
+    }else modelsLoadedFor='';
+  }catch(e){modelsLoadedFor=''}
 }
 
 $('#ks').onclick=async()=>{
@@ -1827,36 +1910,43 @@ $('#kc').onclick=()=>{
   toast('ล้างรหัสเชื่อมต่อแล้ว');
 };
 
-const shrinkFileToDataUrl=f=>new Promise((ok,no)=>{
-  const im=new Image();
-  const objUrl=URL.createObjectURL(f);
-  im.onload=()=>{
+const SCAN_MAX=480;
+function canvasToJpeg(src,w,h){
+  const k=Math.min(1,SCAN_MAX/Math.max(w||1,h||1));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(w*k));
+  c.height=Math.max(1,Math.round(h*k));
+  const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.drawImage(src,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.75);
+}
+
+// ย่อรูปจากอัลบั้ม/กล้องมือถือ (ภาพ 12MP+ ถูกย่อก่อนส่ง เร็วและไม่กินแรม) พร้อมแก้ทิศทางภาพ EXIF
+async function shrinkFileToDataUrl(f){
+  if(window.createImageBitmap){
     try{
-      const k=Math.min(1,640/Math.max(im.width||1,im.height||1));
-      const c=document.createElement('canvas');
-      c.width=Math.max(1,Math.round(im.width*k));
-      c.height=Math.max(1,Math.round(im.height*k));
-      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-      const dataUrl=c.toDataURL('image/jpeg',.76);
-      URL.revokeObjectURL(objUrl);
-      ok(dataUrl);
-    }catch(err){
-      URL.revokeObjectURL(objUrl);
-      no(err);
-    }
-  };
-  im.onerror=err=>{URL.revokeObjectURL(objUrl);no(err)};
-  im.src=objUrl;
-});
+      const bm=await createImageBitmap(f,{imageOrientation:'from-image'});
+      const d=canvasToJpeg(bm,bm.width,bm.height);
+      if(bm.close)bm.close();
+      return d;
+    }catch(e){}
+  }
+  return new Promise((ok,no)=>{
+    const im=new Image();
+    const objUrl=URL.createObjectURL(f);
+    im.onload=()=>{
+      try{ok(canvasToJpeg(im,im.naturalWidth||im.width,im.naturalHeight||im.height))}
+      catch(err){no(err)}
+      finally{URL.revokeObjectURL(objUrl)}
+    };
+    im.onerror=err=>{URL.revokeObjectURL(objUrl);no(err)};
+    im.src=objUrl;
+  });
+}
 
 function captureVideoToDataUrl(v){
-  const vw=v.videoWidth||640,vh=v.videoHeight||480;
-  const k=Math.min(1,640/Math.max(vw,vh));
-  const c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(vw*k));
-  c.height=Math.max(1,Math.round(vh*k));
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  return c.toDataURL('image/jpeg',.78);
+  return canvasToJpeg(v,v.videoWidth||640,v.videoHeight||480);
 }
 
 function resolvePokemonFromAI(rawText){
@@ -1885,33 +1975,77 @@ function resolvePokemonFromAI(rawText){
 
 let lastScanDataUrl='';
 const scanCache=new Map();
-async function callVisionModel(base64Data,apiKey,signal){
-  const payload={
+function visionPayload(model,b64){
+  const gc={temperature:0};
+  // ปิดโหมดคิดนาน + จำกัดความยาวคำตอบ ทำให้ตอบเร็วขึ้นหลายเท่า
+  if(/gemini-2\.5-flash/.test(model)){gc.thinkingConfig={thinkingBudget:0};gc.maxOutputTokens=40}
+  else if(/gemini-2\.0|gemini-1\.5/.test(model)){gc.maxOutputTokens=40}
+  return{
     contents:[{
       parts:[
         {text:'Identify the Pokémon in this image (card, toy, figure, plush, drawing, or screen). Reply with ONLY its English PokéAPI species name in lowercase with hyphens (e.g. pikachu, mr-mime, charizard), or NONE if there is no Pokémon.'},
-        {inlineData:{mimeType:'image/jpeg',data:base64Data}}
+        {inlineData:{mimeType:'image/jpeg',data:b64}}
       ]
     }],
-    generationConfig:{temperature:0}
+    generationConfig:gc
   };
-  let lastRes=null,lastJson=null;
-  const models=availableVisionModels.length?availableVisionModels:DEFAULT_VISION_MODELS;
-  for(const m of models){
-    const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const r=await fetchWithBackoff(url,{
-      method:'POST',
-      signal,
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    });
-    const j=await r.json().catch(()=>({}));
-    lastRes=r;lastJson=j;
-    if(r.ok)return{ok:true,json:j};
-    // หยุดลองโมเดลอื่นทันทีเฉพาะกรณีคีย์ไม่ถูกต้องหรือถูกบล็อกสิทธิ์ชัดเจน (ส่วน 429/404 ให้ข้ามไปลองโมเดลถัดไป)
-    if(r.status===400||r.status===401||r.status===403)break;
-  }
-  return{ok:false,res:lastRes,json:lastJson};
+}
+const AUTH_ERR=/api key|api_key|permission|expired|not valid|invalid.*key|key.*invalid/i;
+function callVisionModel(base64Data,apiKey,signal){
+  // ยิงโมเดลตัวแรกทันที ถ้าช้าเกิน 2.5 วิ หรือล้มเหลว จะยิงตัวถัดไปคู่ขนานทันที ใครตอบก่อนชนะ
+  const models=(availableVisionModels.length?availableVisionModels:DEFAULT_VISION_MODELS).slice(0,4);
+  return new Promise(resolve=>{
+    const ctls=[];
+    let done=false,next=0,active=0,last={res:null,json:null},timer=null;
+    const onAbort=()=>finish({ok:false,aborted:true});
+    function finish(out){
+      if(done)return;
+      done=true;clearTimeout(timer);
+      ctls.forEach(c=>{try{c.abort()}catch(e){}});
+      if(signal)signal.removeEventListener('abort',onAbort);
+      resolve(out);
+    }
+    if(signal){
+      if(signal.aborted)return resolve({ok:false,aborted:true});
+      signal.addEventListener('abort',onAbort);
+    }
+    function launch(){
+      if(done||next>=models.length)return false;
+      const m=models[next++];
+      active++;
+      const ctl=new AbortController();ctls.push(ctl);
+      const tmo=setTimeout(()=>ctl.abort(),9000);
+      fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+        method:'POST',signal:ctl.signal,
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(visionPayload(m,base64Data))
+      }).then(async r=>({r,j:await r.json().catch(()=>({}))})).then(({r,j})=>{
+        if(done)return;
+        last={res:r,json:j};
+        if(r.ok){
+          const txt=(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').trim();
+          if(txt){
+            try{localStorage.setItem('pk_model',m)}catch(e){}
+            finish({ok:true,json:j});
+          }
+        }else{
+          const msg=j?.error?.message||'';
+          if((r.status===400||r.status===401||r.status===403)&&AUTH_ERR.test(msg))finish({ok:false,res:r,json:j});
+        }
+      }).catch(()=>{}).finally(()=>{
+        clearTimeout(tmo);
+        active--;
+        if(done)return;
+        if(!launch()&&active===0)finish({ok:false,res:last.res,json:last.json});
+      });
+      return true;
+    }
+    function arm(){
+      clearTimeout(timer);
+      timer=setTimeout(()=>{if(!done&&launch())arm()},2500);
+    }
+    launch();arm();
+  });
 }
 
 async function scanDataUrl(d){
@@ -1919,6 +2053,7 @@ async function scanDataUrl(d){
   lastScanDataUrl=d;
   const sr=$('#sr');
   $('#pv').src=d;$('#pv').hidden=false;$('#ph').hidden=true;
+  if($('#btnResetScan'))$('#btnResetScan').hidden=false;
   const userKey=getKey();
   if(!userKey){
     sr.innerHTML='ยังไม่ได้ใส่รหัส Gemini API Key สำหรับสแกนภาพ<br><button type="button" data-open-key style="margin-top:8px;background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">🔑 กดเพื่อใส่ API Key</button>';
@@ -1933,12 +2068,13 @@ async function scanDataUrl(d){
   const base64Data=d.split(',')[1];
   sr.innerHTML='กำลังวิเคราะห์ภาพโปเกมอน...';
   try{
-    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),45000);
+    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),30000);
     let result;
     try{
       result=await callVisionModel(base64Data,userKey,ctl.signal);
     }finally{clearTimeout(tmo)}
 
+    if(result.aborted)throw Object.assign(new Error('abort'),{name:'AbortError'});
     if(!result.ok){
       const status=result.res?.status||0;
       const errMsg=(result.json?.error?.message)||'';
@@ -1950,13 +2086,15 @@ async function scanDataUrl(d){
     const n=resolvePokemonFromAI(rawReply);
     if(!n||n=='none')return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
 
-    let s;
-    try{s=await J(`${A}/pokemon-species/${n}`)}catch(e){
-      return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(n)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+    let sid=N.indexOf(n)+1;
+    if(!sid){
+      try{sid=(await J(`${A}/pokemon-species/${n}`)).id}catch(e){
+        return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(n)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+      }
     }
-    scanCache.set(d,s.id);
+    scanCache.set(d,sid);
     sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(n);
-    show(s.id,true);
+    show(sid,true);
   }catch(e){
     const msg=String((e&&e.message)||'');
     const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button><button type="button" data-open-key>🔑 เปลี่ยน/ตรวจคีย์</button></div>';
@@ -1989,56 +2127,174 @@ $('#sr').addEventListener('click',e=>{
   if(e.target.closest('#reScanBtn')&&lastScanDataUrl)scanWithLaser(()=>scanDataUrl(lastScanDataUrl));
 });
 
-let ms=null,face='environment';
-function stopCam(){if(ms){ms.getTracks().forEach(t=>t.stop());ms=null}$('#vid').hidden=true;$('#snap').classList.remove('live')}
+let ms=null,face='environment',camTok=0,camBusy=false,scanBusy=false;
+const videoReady=v=>v&&v.videoWidth>0&&v.readyState>=2;
+const waitVideoReady=(v,max)=>new Promise(res=>{
+  const t0=Date.now();
+  (function chk(){
+    if(videoReady(v)||Date.now()-t0>max)return res(videoReady(v));
+    setTimeout(chk,80);
+  })();
+});
+function stopCam(){
+  camTok++;camBusy=false;
+  if(ms){
+    try{ms.getTracks().forEach(t=>t.stop())}catch(e){}
+    ms=null;
+  }
+  const v=$('#vid');
+  if(v){
+    try{v.pause()}catch(e){}
+    v.srcObject=null;
+    v.hidden=true;
+    v.classList.remove('mirror');
+  }
+  if($('#camHint'))$('#camHint').hidden=true;
+  $('#snap').classList.remove('live');
+}
 function resetScannerView(){
   stopCam();
   lastScanDataUrl='';
   $('#pv').hidden=true;
   $('#pv').removeAttribute('src');
   $('#ph').hidden=false;
-  $('#sr').textContent='พร้อมสแกนใหม่ แตะปุ่มกลมสีแดงเพื่อเปิดกล้อง หรือกด 🖼️ เลือกรูปภาพ';
+  if($('#btnResetScan'))$('#btnResetScan').hidden=true;
+  $('#sr').textContent='พร้อมสแกนใหม่ แตะปุ่มกลมสีแดงเพื่อเปิดกล้องสด หรือกด 📸 กล้องมือถือ';
 }
-async function startCam(){
+async function getBestCameraStream(preferredFace){
+  const attempts=[
+    {video:{facingMode:{ideal:preferredFace},width:{ideal:960},height:{ideal:720}},audio:false},
+    {video:{facingMode:{ideal:preferredFace}},audio:false},
+    {video:true,audio:false}
+  ];
+  let lastErr=null;
+  for(const constraints of attempts){
+    for(let retry=0;retry<2;retry++){
+      try{
+        return await navigator.mediaDevices.getUserMedia(constraints);
+      }catch(err){
+        lastErr=err;
+        const n=err&&err.name;
+        if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')throw err;
+        if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError'){
+          await new Promise(r=>setTimeout(r,450)); // กล้องยังไม่ถูกปล่อยจากรอบก่อน (พบบ่อยบน Android)
+          continue;
+        }
+        break; // Overconstrained / NotFound → ลองเงื่อนไขถัดไป
+      }
+    }
+  }
+  throw lastErr||new Error('Camera unavailable');
+}
+function flagAltCamera(on){
+  const l=$('#f1')&&$('#f1').parentElement;
+  if(l)l.classList.toggle('attn',!!on);
+}
+async function startCam(silentFallback=false){
   const sr=$('#sr');
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    sr.textContent='เบราว์เซอร์นี้ไม่รองรับการเปิดกล้องสด ระบบจะเปิดกล้องถ่ายรูปของเครื่องแทน';
-    return $('#f1').click();
+  if(!window.isSecureContext&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){
+    sr.innerHTML='เบราว์เซอร์มือถือบล็อกกล้องสดบนการเชื่อมต่อที่ไม่ใช่ HTTPS กรุณากดปุ่ม <b>📸 กล้องมือถือ</b> ด้านล่างแทน';
+    flagAltCamera(true);
+    if(!silentFallback)$('#f1').click();
+    return;
   }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    sr.innerHTML='เบราว์เซอร์นี้ไม่รองรับกล้องสดในหน้าเว็บ กรุณากดปุ่ม <b>📸 กล้องมือถือ</b> ด้านล่าง';
+    flagAltCamera(true);
+    if(!silentFallback)$('#f1').click();
+    return;
+  }
+  stopCam();
+  const tok=++camTok;
+  camBusy=true;
+  flagAltCamera(false);
   try{
-    stopCam();
-    ms=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face}},audio:false});
-    if($('#scan').hidden){stopCam();return}
-    const v=$('#vid');v.srcObject=ms;v.hidden=false;$('#pv').hidden=true;$('#ph').hidden=true;
-    await v.play();
+    sr.textContent='กำลังเปิดกล้อง...';
+    prewarmModels();
+    const stream=await getBestCameraStream(face);
+    if(tok!==camTok||$('#scan').hidden){
+      stream.getTracks().forEach(t=>t.stop());
+      return;
+    }
+    ms=stream;
+    const v=$('#vid');
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    v.muted=true;
+    v.srcObject=ms;
+    v.hidden=false;
+    v.classList.toggle('mirror',face==='user');
+    $('#pv').hidden=true;
+    $('#ph').hidden=true;
+    if($('#btnResetScan'))$('#btnResetScan').hidden=true;
+    try{await v.play()}catch(pe){}
+    if(tok!==camTok)return;
+    await waitVideoReady(v,2500);
+    if(tok!==camTok)return;
     $('#snap').classList.add('live');
-    sr.textContent='เล็งโปเกมอนให้อยู่ในกรอบ แล้วแตะปุ่มสีขาวอีกครั้งเพื่อสแกน';
+    if($('#camHint'))$('#camHint').hidden=false;
+    sr.textContent='เล็งโปเกมอนให้อยู่ในกรอบ แล้วแตะปุ่มสีขาวหรือแตะที่หน้าจอกล้องเพื่อสแกน';
   }catch(e){
+    if(tok!==camTok)return;
     stopCam();
-    sr.textContent='ไม่สามารถเปิดกล้องสดได้ โปรดตรวจสอบสิทธิ์การเข้าถึงกล้อง หรือเลือกใช้รูปจากเครื่อง';
-    $('#f1').click();
+    $('#ph').hidden=false;
+    const n=e&&e.name;
+    let why;
+    if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')
+      why='ยังไม่ได้อนุญาตให้ใช้กล้อง (เปิดสิทธิ์กล้องในการตั้งค่าเบราว์เซอร์/ไอคอนกุญแจข้างช่องที่อยู่เว็บ)';
+    else if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError')
+      why='ไม่พบกล้องบนอุปกรณ์นี้';
+    else if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')
+      why='กล้องกำลังถูกใช้งานโดยแอปอื่น ลองปิดแอปนั้นก่อน';
+    else why='เปิดกล้องสดไม่สำเร็จ';
+    sr.innerHTML=why+'<br>แตะปุ่ม <b>📸 กล้องมือถือ</b> ด้านล่างเพื่อถ่ายรูปสแกนได้ทันที หรือ 🖼️ เลือกรูปจากอัลบั้ม';
+    flagAltCamera(true);
+  }finally{
+    if(tok===camTok)camBusy=false;
   }
 }
-$('#snap').onclick=()=>{
-  if(!ms)return startCam();
+async function takePhotoAndScan(){
+  if(scanBusy||camBusy)return;
   const v=$('#vid');
-  if(!v.videoWidth)return toast('กล้องยังไม่พร้อม โปรดรอสักครู่');
+  if(!ms||v.hidden)return startCam(false);
+  if(!videoReady(v)){
+    toast('กล้องกำลังโฟกัสภาพ...');
+    if(!await waitVideoReady(v,1800)){toast('กล้องยังไม่พร้อม ลองแตะอีกครั้ง');return}
+  }
   const d=captureVideoToDataUrl(v);
   stopCam();
-  scanWithLaser(()=>scanDataUrl(d));
-};
+  scanBusy=true;
+  try{await scanWithLaser(()=>scanDataUrl(d))}finally{scanBusy=false}
+}
+$('#snap').onclick=takePhotoAndScan;
+$('#vid').onclick=takePhotoAndScan;
+$('#btnResetScan').onclick=()=>{resetScannerView();startCam(true)};
 $('#sw').onclick=()=>{
   if(!$('#pv').hidden){
     resetScannerView();
-    toast('รีเซ็ตหน้าจอสแกนแล้ว');
+    startCam(true);
     return;
   }
   face=face=='environment'?'user':'environment';
   toast(face=='user'?'สลับเป็นกล้องหน้า':'สลับเป็นกล้องหลัง');
-  startCam();
+  startCam(true);
 };
 async function scanWithLaser(fn){$('#laser').hidden=false;try{await fn()}finally{$('#laser').hidden=true}}
-$('#f1').onchange=$('#f2').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)scanWithLaser(()=>scanFile(f))};
+$('#f1').onchange=$('#f2').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];
+  e.target.value='';
+  if(!f||scanBusy)return;
+  stopCam();
+  flagAltCamera(false);
+  scanBusy=true;
+  scanWithLaser(()=>scanFile(f)).finally(()=>{scanBusy=false});
+};
+// ปิดกล้องเมื่อแอปไปอยู่เบื้องหลัง/ล็อกจอ และเปิดใหม่อัตโนมัติเมื่อกลับมา (มือถือจะตัดสตรีมกล้องเอง)
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(ms||camBusy)stopCam();return}
+  if(!$('#scan').hidden&&!ms&&!camBusy&&$('#pv').hidden&&!$('#dlg').open&&!scanBusy)startCam(true);
+});
+window.addEventListener('pagehide',stopCam);
 </script>
 </body>
 </html>
