@@ -737,6 +737,11 @@ async function fetchWithBackoff(url,options,maxRetries=2){
   for(let attempt=0;attempt<=maxRetries;attempt++){
     const res=await fetch(url,options);
     if(res.ok)return res;
+    if(res.status===429){
+      const errTxt=await res.clone().text().catch(()=>'');
+      // หากเป็นโควตารายวันเต็ม (Free Tier RPD) ให้ข้ามไปลองโมเดลอื่นทันทีโดยไม่ต้องรอ
+      if(/per day|daily|free_tier|limit:\s*0/i.test(errTxt))return res;
+    }
     if((res.status===429||res.status>=500)&&attempt<maxRetries){
       await new Promise(r=>setTimeout(r,delay));
       delay*=2;
@@ -1757,23 +1762,38 @@ function openKeyDialog(){
 $('#bKey').onclick=openKeyDialog;
 $('#kdlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
 
+const DEFAULT_VISION_MODELS=[
+  'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-2.0-flash-lite',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+  'gemini-3-flash-preview'
+];
+let availableVisionModels=[...DEFAULT_VISION_MODELS];
+
 async function testGeminiKey(apiKey){
-  for(const m of ['gemini-2.5-flash','gemini-2.0-flash','gemini-3-flash-preview']){
-    try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({contents:[{parts:[{text:'Reply OK'}]}],generationConfig:{maxOutputTokens:5}})
-      });
-      const j=await r.json().catch(()=>({}));
-      if(r.ok)return{ok:true,model:m};
-      if(r.status===404)continue;
-      return{ok:false,status:r.status,msg:(j.error&&j.error.message)||('HTTP '+r.status)};
-    }catch(e){
-      return{ok:false,status:0,msg:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้'};
+  try{
+    // ตรวจสอบความถูกต้องของ API Key ผ่านรายการโมเดลโดยไม่หักโควตาการสแกนรายวัน
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&Array.isArray(j.models)){
+      const found=j.models
+        .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini.*flash/i.test(m.name))
+        .map(m=>m.name.replace(/^models\//,''));
+      if(found.length){
+        const ordered=[
+          ...DEFAULT_VISION_MODELS.filter(x=>found.includes(x)),
+          ...found.filter(x=>!DEFAULT_VISION_MODELS.includes(x)&&!/image|tts|audio|live|thinking/i.test(x))
+        ];
+        if(ordered.length)availableVisionModels=ordered;
+      }
+      return{ok:true,model:availableVisionModels[0]||'gemini-2.5-flash-lite'};
     }
+    return{ok:false,status:r.status,msg:(j.error&&j.error.message)||('HTTP '+r.status)};
+  }catch(e){
+    return{ok:false,status:0,msg:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้'};
   }
-  return{ok:false,status:404,msg:'ไม่พบโมเดลที่รองรับสำหรับคีย์นี้'};
 }
 
 $('#ks').onclick=async()=>{
@@ -1786,16 +1806,16 @@ $('#ks').onclick=async()=>{
   const btn=$('#ks');
   btn.disabled=true;
   btn.textContent='⏳ กำลังตรวจสอบคีย์...';
-  $('#kStatus').innerHTML='กำลังบันทึกและทดสอบการเชื่อมต่อกับ Gemini API...';
+  $('#kStatus').innerHTML='กำลังบันทึกและตรวจสอบสิทธิ์ของ API Key...';
   const chk=await testGeminiKey(savedKey);
   btn.disabled=false;
   btn.textContent='💾 บันทึกและทดสอบ';
   if(chk.ok){
-    $('#kStatus').innerHTML=`<span style="color:#4ade80">✅ บันทึกสำเร็จ! คีย์ใช้งานได้ปกติ (${chk.model})</span>`;
+    $('#kStatus').innerHTML=`<span style="color:#4ade80">✅ บันทึกสำเร็จ! คีย์พร้อมใช้งาน (โหมดประหยัดโควตา: ${chk.model})</span>`;
     toast('บันทึกและยืนยัน API Key สำเร็จ');
     setTimeout(()=>$('#kdlg').close(),650);
   }else{
-    $('#kStatus').innerHTML=`<span style="color:#fb7185">❌ บันทึกคีย์แล้ว แต่ทดสอบไม่ผ่าน: ${chk.msg}</span>`;
+    $('#kStatus').innerHTML=`<span style="color:#fb7185">❌ คีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์: ${chk.msg}</span>`;
   }
 };
 $('#kc').onclick=()=>{
@@ -1863,6 +1883,7 @@ function resolvePokemonFromAI(rawText){
 }
 
 let lastScanDataUrl='';
+const scanCache=new Map();
 async function callVisionModel(base64Data,apiKey,signal){
   const payload={
     contents:[{
@@ -1874,7 +1895,8 @@ async function callVisionModel(base64Data,apiKey,signal){
     generationConfig:{temperature:0}
   };
   let lastRes=null,lastJson=null;
-  for(const m of ['gemini-2.5-flash','gemini-2.0-flash','gemini-3-flash-preview']){
+  const models=availableVisionModels.length?availableVisionModels:DEFAULT_VISION_MODELS;
+  for(const m of models){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const r=await fetchWithBackoff(url,{
       method:'POST',
@@ -1885,8 +1907,8 @@ async function callVisionModel(base64Data,apiKey,signal){
     const j=await r.json().catch(()=>({}));
     lastRes=r;lastJson=j;
     if(r.ok)return{ok:true,json:j};
-    // หยุดลองโมเดลอื่นทันทีเฉพาะกรณีคีย์ไม่ถูกต้องหรือถูกบล็อกสิทธิ์ชัดเจน
-    if(r.status===401||r.status===403)break;
+    // หยุดลองโมเดลอื่นทันทีเฉพาะกรณีคีย์ไม่ถูกต้องหรือถูกบล็อกสิทธิ์ชัดเจน (ส่วน 429/404 ให้ข้ามไปลองโมเดลถัดไป)
+    if(r.status===400||r.status===401||r.status===403)break;
   }
   return{ok:false,res:lastRes,json:lastJson};
 }
@@ -1899,6 +1921,12 @@ async function scanDataUrl(d){
   const userKey=getKey();
   if(!userKey){
     sr.innerHTML='ยังไม่ได้ใส่รหัส Gemini API Key สำหรับสแกนภาพ<br><button type="button" data-open-key style="margin-top:8px;background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">🔑 กดเพื่อใส่ API Key</button>';
+    return;
+  }
+  if(scanCache.has(d)){
+    const cachedId=scanCache.get(d);
+    sr.textContent='ตรวจพบโปเกมอน: '+nm(cachedId);
+    show(cachedId,true);
     return;
   }
   const base64Data=d.split(',')[1];
@@ -1925,15 +1953,16 @@ async function scanDataUrl(d){
     try{s=await J(`${A}/pokemon-species/${n}`)}catch(e){
       return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${enToThPhonetic(n)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
     }
+    scanCache.set(d,s.id);
     sr.textContent='ตรวจพบโปเกมอน: '+thNameByEn(n);
     show(s.id,true);
   }catch(e){
     const msg=String((e&&e.message)||'');
-    const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button><button type="button" data-open-key>🔑 ตรวจสอบคีย์</button></div>';
+    const retryHtml='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button type="button" id="reScanBtn">🔄 ลองสแกนอีกครั้ง</button><button type="button" data-open-key>🔑 เปลี่ยน/ตรวจคีย์</button></div>';
     if(e&&e.name=='AbortError'){
       sr.innerHTML='หมดเวลาการเชื่อมต่อ (สัญญาณอินเทอร์เน็ตช้า) โปรดลองใหม่อีกครั้ง'+retryHtml;
     }else if(e?.status===429||/quota|rate limit|resource exhausted/i.test(msg)){
-      sr.innerHTML=`ใช้งานเกินโควตาชั่วคราวของ API Key โปรดรอสักครู่แล้วลองใหม่<br><small style="color:var(--mut)">(${msg})</small>`+retryHtml;
+      sr.innerHTML='โควตาการใช้งานฟรีรายวันของ API Key นี้เต็มชั่วคราว (จำกัด 20 ครั้ง/วันสำหรับรุ่นหลัก) สามารถรอรีเซ็ตอัตโนมัติ หรือสร้างคีย์จากโปรเจกต์ใหม่ใน Google AI Studio ได้เลย'+retryHtml;
     }else if(e?.status===400||e?.status===401||e?.status===403||/API key|permission|expired|invalid/i.test(msg)){
       sr.innerHTML=`ไม่สามารถใช้คีย์นี้ได้: <span style="color:#fb7185">${msg||'รหัสคีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์'}</span>`+retryHtml;
     }else{
