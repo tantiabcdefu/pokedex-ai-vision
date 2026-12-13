@@ -1063,8 +1063,7 @@ function draw(p,s,fromScan=false){
     <button data-a="save">${saved.includes(id)?'⭐ บันทึกแล้ว':'☆ บันทึก'}</button>
     <button data-a="shiny">✨ สีพิเศษ</button>
     ${cry}
-    <button data-a="c0">เทียบ A</button>
-    <button data-a="c1">เทียบ B</button>
+    <button data-a="cmp">⚔️ เปรียบเทียบ</button>
   </div>
   <div class="dtabs">
     <button class="on" data-tab="lore"><i>📟</i>ข้อมูลโปเกเด็ค</button>
@@ -1427,10 +1426,12 @@ $('#dlg').addEventListener('click',e=>{
     if(b){b.classList.toggle('on',autoSpeak);b.textContent=autoSpeak?'อัตโนมัติ: เปิด':'อัตโนมัติ: ปิด'}
     toast(autoSpeak?'เปิดอ่านบรรยายอัตโนมัติแล้ว':'ปิดอ่านบรรยายอัตโนมัติแล้ว');
   }
-  else if(a[0]=='c'){
-    setCmpSlot(+a[1],cur);
+  else if(a=='cmp'){
+    const targetSlot=(!cmpIds[0]||cmpIds[0]===cur)?0:(!cmpIds[1]?1:0);
+    setCmpSlot(targetSlot,cur);
     d.close();tab('cmp');
     if(cmpIds[0]&&cmpIds[1])runCmp();
+    else toast(`เลือก ${nm(cur)} เป็นตัวที่ ${targetSlot+1} แล้ว แตะเลือกอีกตัวได้เลย`);
   }
 });
 
