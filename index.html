@@ -1119,7 +1119,7 @@ async function show(id,fromScan=false){
   try{
     const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
     if(cur!=id)return;
-    draw(p,s,fromScan);
+    draw(p,s,{fromScan});
   }catch(e){
     d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="boot">โหลดข้อมูลไม่สำเร็จ โปรดตรวจสอบอินเทอร์เน็ต<br><br><button data-a="retry">ลองใหม่</button></div></div></div>`;
   }
@@ -1134,7 +1134,8 @@ function openTab(t){
   }
 }
 
-function draw(p,s,fromScan=false){
+function draw(p,s,opts={}){
+  const{fromScan=false,noNarrate=false}=typeof opts==='boolean'?{fromScan:opts}:opts;
   stopVoice();
   S=s;P=p;pid=p.id;
   const ts=p.types.map(t=>t.type.name),id=s.id;
@@ -1231,7 +1232,7 @@ function draw(p,s,fromScan=false){
     }
   }).catch(()=>{});
 
-  if(fromScan||autoSpeak){
+  if(!noNarrate&&(fromScan||autoSpeak)){
     setTimeout(()=>{if(pid===p.id)startPokedexNarration(p,s)},220);
   }
 }
@@ -1534,7 +1535,7 @@ $('#dlg').addEventListener('click',e=>{
     e.target.textContent=k<0?'⭐ บันทึกแล้ว':'☆ บันทึก';
     toast(k<0?'บันทึกในรายการโปรดแล้ว':'นำออกจากรายการโปรดแล้ว');
   }
-  else if(a=='form'){J(`${A}/pokemon/${el.dataset.n}`).then(p=>{shiny=false;draw(p,S)}).catch(()=>toast('โหลดร่างนี้ไม่สำเร็จ'))}
+  else if(a=='form'){J(`${A}/pokemon/${el.dataset.n}`).then(p=>{shiny=false;draw(p,S,{noNarrate:true})}).catch(()=>toast('โหลดร่างนี้ไม่สำเร็จ'))}
   else if(a=='shiny'){shiny=!shiny;$('#art').src=`${SP}other/official-artwork/${shiny?'shiny/':''}${pid}.png`}
   else if(a=='cry'){new Audio(el.dataset.u).play().catch(()=>toast('ไม่สามารถเล่นเสียงร้องได้'))}
   else if(a=='say'){
