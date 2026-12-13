@@ -805,19 +805,38 @@ async function fetchWithBackoff(url,options,maxRetries=2){
 }
 
 // ---------- ระบบเสียงบรรยายผู้หญิงเสียงเดียว (เร็ว เป็นธรรมชาติ อ่านข้อมูลสมุดภาพโปเกเด็ค) ----------
-let curAudio=null,preAudio=null,vTok=0,VOICES=[];
-let autoSpeak=ld('pk_autospeak',true);
+let curAudio=null,vTok=0,synthWd=null;
+let autoSpeak=(()=>{try{return localStorage.getItem('pk_autospeak')!=='false'}catch(e){return true}})();
+const hasSynth=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 
-function loadFemaleVoices(){
-  if(!('speechSynthesis' in window))return;
-  const all=speechSynthesis.getVoices();
-  const th=all.filter(v=>/^th/i.test(v.lang));
-  const female=th.filter(v=>/female|woman|girl|premwadee|kanya|narisa|google|natural|neural/i.test(v.name)&&!/male|niwat|man|boy/i.test(v.name));
-  VOICES=female.length?female:(th.length?th:all);
+// ปลดล็อกระบบเสียงด้วยการแตะครั้งแรก (iOS/Android มือถือบล็อกเสียงที่ไม่ได้เริ่มจากการแตะของผู้ใช้)
+let audioUnlocked=false;
+function unlockAudio(){
+  if(audioUnlocked)return;
+  audioUnlocked=true;
+  try{if(hasSynth()){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  try{
+    const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=');
+    a.volume=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});
+  }catch(e){}
 }
-if('speechSynthesis' in window){
-  loadFemaleVoices();
-  speechSynthesis.onvoiceschanged=loadFemaleVoices;
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+
+function pickThaiVoice(){
+  if(!hasSynth())return null;
+  const th=(speechSynthesis.getVoices()||[]).filter(v=>/^th([-_]|$)/i.test(v.lang||''));
+  if(!th.length)return null;
+  return th.find(v=>/female|woman|premwadee|kanya|narisa|google/i.test(v.name)&&!/\bmale\b|niwat/i.test(v.name))||th[0];
+}
+function waitVoices(ms){
+  return new Promise(res=>{
+    if(!hasSynth())return res();
+    if((speechSynthesis.getVoices()||[]).length)return res();
+    let done=false;
+    const fin=()=>{if(done)return;done=true;try{speechSynthesis.removeEventListener('voiceschanged',fin)}catch(e){}res()};
+    try{speechSynthesis.addEventListener('voiceschanged',fin)}catch(e){}
+    setTimeout(fin,ms);
+  });
 }
 
 function setVoiceUI(playing,statusText){
@@ -832,13 +851,11 @@ function setVoiceUI(playing,statusText){
 
 function stopVoice(){
   vTok++;
-  if(curAudio){curAudio.onended=curAudio.onerror=null;curAudio.pause();curAudio=null}
-  if(preAudio){preAudio.pause();preAudio=null}
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  clearTimeout(synthWd);
+  if(curAudio){curAudio.onended=curAudio.onerror=curAudio.onplaying=null;try{curAudio.pause()}catch(e){}curAudio=null}
+  try{if(hasSynth())speechSynthesis.cancel()}catch(e){}
   setVoiceUI(false,'พร้อมอ่านข้อมูลสมุดภาพโปเกเด็ค');
 }
-
-const ttsFemaleUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t);
 
 function splitNaturalSentences(text,maxLen=165){
   const clean=text.replace(/\s+/g,' ').trim();
@@ -868,75 +885,132 @@ function splitNaturalSentences(text,maxLen=165){
   return out;
 }
 
-function speakBrowserFemale(parts,tok,startIdx=0){
-  if(!('speechSynthesis' in window)){
-    setVoiceUI(false,'เบราว์เซอร์ไม่รองรับเสียงพากย์');
-    return;
-  }
-  loadFemaleVoices();
-  const voice=VOICES[0]||null;
-  const slice=parts.slice(startIdx);
-  if(!slice.length){setVoiceUI(false,'อ่านจบแล้ว');return}
-  slice.forEach((txt,idx)=>{
-    const u=new SpeechSynthesisUtterance(txt);
-    u.lang='th-TH';
-    if(voice)u.voice=voice;
-    u.rate=1.2;
-    u.pitch=1.08;
-    u.onstart=()=>{if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...')};
-    if(idx===slice.length-1){
-      u.onend=u.onerror=()=>{if(tok===vTok)setVoiceUI(false,'อ่านจบแล้ว')};
-    }
-    speechSynthesis.speak(u);
+// วิธีที่ 1: เสียงอ่านภาษาไทยในเครื่อง (speechSynthesis) อ่านทีละประโยคเพื่อกันบั๊ก Chrome มือถือที่เสียงหยุดกลางคัน
+function speakSynth(parts,tok,voice){
+  return new Promise(resolve=>{
+    let i=0;
+    const next=()=>{
+      clearTimeout(synthWd);
+      if(tok!==vTok)return resolve('cancel');
+      if(i>=parts.length)return resolve('done');
+      const txt=parts[i++];
+      const first=i===1;
+      let u;
+      try{u=new SpeechSynthesisUtterance(txt)}catch(e){return resolve('fail')}
+      u.lang=(voice&&voice.lang)?String(voice.lang).replace('_','-'):'th-TH';
+      if(voice)u.voice=voice;
+      u.rate=1.1;u.pitch=1.1;u.volume=1;
+      let fin=false,started=false;
+      const adv=()=>{if(fin)return;fin=true;clearTimeout(synthWd);next()};
+      u.onstart=()=>{
+        started=true;
+        clearTimeout(synthWd);
+        if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
+        synthWd=setTimeout(()=>{try{speechSynthesis.cancel()}catch(e){}adv()},txt.length*170+3500);
+      };
+      u.onend=adv;
+      u.onerror=ev=>{
+        if(fin)return;
+        fin=true;clearTimeout(synthWd);
+        if(tok!==vTok)return resolve('cancel');
+        const er=ev&&ev.error;
+        if(er==='not-allowed')return resolve(first?'blocked':'done');
+        if(er==='interrupted'||er==='canceled')return resolve('cancel');
+        resolve(first&&!started?'fail':'done');
+      };
+      // ไม่เริ่มพูดภายใน 4 วินาที = เบราว์เซอร์นี้เล่นเสียงไม่ได้จริง ให้ข้ามไปวิธีสำรอง
+      synthWd=setTimeout(()=>{
+        if(started||fin)return;
+        fin=true;
+        try{speechSynthesis.cancel()}catch(e){}
+        resolve(first?'fail':'done');
+      },4000);
+      try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+      try{speechSynthesis.speak(u)}catch(e){fin=true;clearTimeout(synthWd);resolve('fail')}
+    };
+    setTimeout(next,60);
   });
 }
 
-function playFemaleChain(parts,tok,i){
-  if(tok!==vTok)return;
-  if(i>=parts.length){
-    curAudio=null;preAudio=null;
-    setVoiceUI(false,'อ่านจบแล้ว');
-    return;
+// วิธีที่ 2: เสียงอ่านจากเซิร์ฟเวอร์ผ่านแท็ก Audio (ใช้ได้แม้เบราว์เซอร์ไม่มี speechSynthesis เช่นเบราว์เซอร์ในแอป LINE/Facebook) ลองสองแหล่งต่อเนื่อง
+const TTS_URLS=[
+  t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t),
+  t=>'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=th&q='+encodeURIComponent(t)
+];
+function playOneClip(txt,tok){
+  return new Promise(resolve=>{
+    let k=0;
+    const tryNext=()=>{
+      if(tok!==vTok)return resolve('cancel');
+      if(k>=TTS_URLS.length)return resolve('fail');
+      const a=new Audio();
+      a.preload='auto';
+      a.src=TTS_URLS[k++](txt);
+      curAudio=a;
+      let settled=false;
+      let to=null;
+      const bad=()=>{
+        if(settled)return;
+        settled=true;clearTimeout(to);
+        a.onended=a.onerror=a.onplaying=null;
+        try{a.pause()}catch(e){}
+        tryNext();
+      };
+      to=setTimeout(bad,7000);
+      a.onplaying=()=>{
+        clearTimeout(to);
+        try{a.playbackRate=1.15}catch(e){}
+        if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
+      };
+      a.onended=()=>{if(settled)return;settled=true;clearTimeout(to);resolve('done')};
+      a.onerror=bad;
+      const pr=a.play();
+      if(pr&&pr.catch)pr.catch(err=>{
+        if(settled)return;
+        if(err&&err.name==='NotAllowedError'){settled=true;clearTimeout(to);resolve('blocked')}
+        else bad();
+      });
+    };
+    tryNext();
+  });
+}
+async function speakAudioChain(parts,tok){
+  for(let i=0;i<parts.length;i++){
+    const r=await playOneClip(parts[i],tok);
+    if(r==='cancel')return'cancel';
+    if(r==='blocked')return i?'done':'blocked';
+    if(r==='fail')return i?'done':'fail';
   }
-  const a=(i>0&&preAudio&&preAudio.dataset?.idx===String(i))?preAudio:new Audio(ttsFemaleUrl(parts[i]));
-  a.playbackRate=1.22;
-  curAudio=a;
-  if(parts[i+1]){
-    preAudio=new Audio(ttsFemaleUrl(parts[i+1]));
-    preAudio.dataset.idx=String(i+1);
-    preAudio.preload='auto';
-  }else{
-    preAudio=null;
-  }
-  let done=false;
-  const to=setTimeout(()=>fail(),6500);
-  const fail=()=>{
-    if(done||tok!==vTok)return;
-    done=true;clearTimeout(to);a.onended=a.onerror=null;a.pause();
-    speakBrowserFemale(parts,tok,i);
-  };
-  a.onplaying=()=>{
-    clearTimeout(to);
-    a.playbackRate=1.22;
-    if(tok===vTok)setVoiceUI(true,'กำลังอ่านข้อมูลสมุดภาพโปเกเด็ค...');
-  };
-  a.onended=()=>{
-    if(done||tok!==vTok)return;
-    done=true;clearTimeout(to);
-    playFemaleChain(parts,tok,i+1);
-  };
-  a.onerror=fail;
-  a.play().catch(fail);
+  return'done';
 }
 
-function startPokedexNarration(p,s){
+async function startPokedexNarration(p,s,explicit){
   if(!p||!s)return;
   stopVoice();
   const tok=vTok;
-  setVoiceUI(true,'กำลังเริ่มอ่านข้อมูลสมุดภาพ...');
+  setVoiceUI(true,'กำลังเตรียมเสียงบรรยาย...');
   const entry=buildPokedexAnimeEntry(p,s);
-  const parts=splitNaturalSentences(entry,165);
-  playFemaleChain(parts,tok,0);
+  let voice=null;
+  if(hasSynth()){
+    await waitVoices(1000);
+    if(tok!==vTok)return;
+    voice=pickThaiVoice();
+  }
+  const synthParts=splitNaturalSentences(entry,110);
+  const audioParts=splitNaturalSentences(entry,165);
+  // มีเสียงไทยในเครื่อง → ใช้ก่อน (เร็ว ไม่ใช้เน็ต) ถ้าไม่มีให้ใช้เสียงออนไลน์ก่อน แล้วค่อยลองเสียงในเครื่องแบบไม่ระบุตัว
+  const order=voice?['synth','audio']:(hasSynth()?['audio','synth']:['audio']);
+  for(const mode of order){
+    if(tok!==vTok)return;
+    const r=await(mode==='synth'?speakSynth(synthParts,tok,voice):speakAudioChain(audioParts,tok));
+    if(tok!==vTok)return;
+    if(r==='done'){setVoiceUI(false,'อ่านจบแล้ว');return}
+    if(r==='cancel'){setVoiceUI(false,'พร้อมอ่านข้อมูลสมุดภาพโปเกเด็ค');return}
+    if(r==='blocked'){setVoiceUI(false,'แตะปุ่ม 🔊 ฟังเสียงบรรยาย เพื่อเริ่มฟัง');return}
+  }
+  setVoiceUI(false,explicit
+    ?'เล่นเสียงไม่ได้ ตรวจสอบว่าไม่ได้เปิดโหมดเงียบ/เสียงสื่อไม่ได้ปิดอยู่ และมีอินเทอร์เน็ต (อ่านข้อความด้านบนแทนได้)'
+    :'แตะ 🔊 เพื่อฟังเสียงบรรยาย');
 }
 
 const bars=p=>p.stats.map(x=>`<div class="sr"><em>${SN[x.stat.name]}</em><b>${x.base_stat}</b><div class="bar"><i style="width:${x.base_stat/2.55}%;background:hsl(${Math.min(x.base_stat,160)*.9},75%,50%)"></i></div></div>`).join('')+`<div class="sr"><em>รวมทั้งหมด</em><b>${p.stats.reduce((a,x)=>a+x.base_stat,0)}</b><span></span></div>`;
@@ -1470,7 +1544,7 @@ $('#dlg').addEventListener('click',e=>{
   else if(a=='say'){
     const btn=$('#btnSay');
     if(btn&&btn.classList.contains('playing'))return stopVoice();
-    if(P&&S)startPokedexNarration(P,S);
+    if(P&&S)startPokedexNarration(P,S,true);
   }
   else if(a=='auto'){
     autoSpeak=!autoSpeak;
