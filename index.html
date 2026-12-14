@@ -315,12 +315,62 @@ nav button{font-size:.82rem;padding:8px 2px}
 }
 @media(max-width:360px){#g{grid-template-columns:repeat(2,1fr)}.row2,.cmp-slots{grid-template-columns:1fr}.ev-grid{grid-template-columns:repeat(2,minmax(82px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== ระบบสมุดสะสมเงาโปเกมอนจากการสแกน (Scanned Silhouette Pokédex) ===== */
+header button.active-hdr{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc;color:#fff;box-shadow:0 0 14px #38bdf888}
+.dex-prog-card{background:linear-gradient(145deg,#0f172a,#172036);border:1px solid #38bdf844;border-radius:20px;padding:13px 14px;margin-bottom:10px;box-shadow:0 8px 24px #0006}
+.dex-prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dex-prog-top h2{font-size:1rem;color:#fde047;display:flex;align-items:center;gap:6px}
+.dex-prog-stats{font-size:.82rem;color:#e2e8f0;font-weight:700}
+.dex-prog-stats b{color:#38bdf8;font-size:.95rem}
+.dex-prog-bar{height:11px;background:#070b14;border-radius:99px;overflow:hidden;border:1px solid #ffffff1c;margin-bottom:8px}
+.dex-prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#818cf8,#fbbf24);border-radius:99px;transition:width .35s ease}
+.dex-prog-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--mut)}
+.dex-backup-btn{min-height:32px;padding:4px 10px;font-size:.74rem;border-radius:99px;background:#ffffff12;border:1px solid #ffffff26;color:#bae6fd}
+.dex-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.dex-chips::-webkit-scrollbar{display:none}
+.dex-chip{flex-shrink:0;min-height:34px;padding:5px 11px;font-size:.76rem;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);color:var(--mut);font-weight:600}
+.dex-chip.on{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc;color:#fff;font-weight:700}
+.dex-chip.reg.on{background:linear-gradient(135deg,#eab308,#f97316);border-color:#fef08a;color:#1f1200}
+#dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.sil-card{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid var(--line);border-radius:22px;transition:transform .18s,box-shadow .18s,border-color .18s;content-visibility:auto;contain-intrinsic-size:98px 136px}
+.sil-card:hover{transform:translateY(-3px);border-color:#38bdf8;box-shadow:0 10px 28px #0284c744}
+.sil-card.unlocked{border-color:#38bdf855;background:linear-gradient(160deg,#0f172a,#17255466)}
+.sil-img-wrap{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 52%,rgba(56,189,248,.28) 0%,rgba(14,165,233,.08) 52%,transparent 74%)}
+.sil-img-wrap.unlocked{background:radial-gradient(circle at 50% 50%,rgba(251,191,36,.22),transparent 70%)}
+.sil-img-wrap img{width:76px;height:76px;image-rendering:pixelated;transition:filter .25s ease,transform .25s ease}
+.sil-card.locked .sil-img-wrap img{filter:brightness(0) drop-shadow(0 0 3px rgba(125,211,252,.65)) drop-shadow(0 4px 6px rgba(0,0,0,.9));opacity:.92}
+.sil-card.unlocked .sil-img-wrap img{filter:drop-shadow(0 6px 8px #0008)}
+.sil-card small{color:var(--mut);font-size:.7rem;margin-top:2px}
+.sil-card .th-nm{font-size:.78rem;font-weight:600;text-align:center;word-break:break-word;line-height:1.25}
+.sil-card.locked .th-nm{color:#7dd3fc;letter-spacing:.12em;font-weight:800}
+.sil-card .en-nm{font-style:normal;font-size:.65rem;color:var(--mut);text-align:center;word-break:break-word;line-height:1.2;margin-top:2px}
+.disc-badge{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:99px;background:#052e16e6;border:1px solid #4ade8088;color:#86efac;font-size:.64rem;font-weight:800;z-index:2;line-height:1.2}
+.disc-badge.live{background:#1e1b4be6;border-color:#7dd3fc99;color:#bae6fd}
+
+/* ป้ายแจ้งเตือนค้นพบโปเกมอนใหม่ในหน้าต่างโปเกเด็ค */
+.new-discovery-banner{margin:0 0 9px;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#422006;font-size:.82rem;font-weight:800;text-align:center;box-shadow:0 0 20px #fbbf2488;animation:popIn .45s cubic-bezier(.18,.89,.32,1.28);position:relative;z-index:2}
+.repeat-discovery-banner{margin:0 0 9px;padding:6px 10px;border-radius:12px;background:#0f172acc;border:1px solid #38bdf866;color:#bae6fd;font-size:.76rem;font-weight:600;text-align:center;position:relative;z-index:2}
+.live-badge{display:inline-block;padding:1px 7px;border-radius:99px;background:#0284c7;color:#fff;font-size:.68rem;font-weight:700;vertical-align:middle}
+@keyframes popIn{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* หน้าต่างเงาปริศนา & หน้าต่างสำรองข้อมูล */
+dialog#unkDlg,dialog#backupDlg{width:min(460px,94vw);background:#0d1424;border:1px solid #38bdf855;border-radius:24px;padding:18px;text-align:center}
+.unk-spot{width:140px;height:140px;margin:8px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(56,189,248,.35) 0%,rgba(2,132,199,.12) 55%,transparent 75%)}
+.unk-spot img{width:118px;height:118px;object-fit:contain;filter:brightness(0) drop-shadow(0 0 6px rgba(125,211,252,.75)) drop-shadow(0 8px 12px #000c)}
+.bk-area{width:100%;min-height:84px;padding:10px;border-radius:12px;background:#070b14;color:#bae6fd;border:1px solid var(--line);font-family:monospace;font-size:.75rem;resize:vertical;margin:8px 0}
+@media(max-width:700px){
+#dg{grid-template-columns:repeat(3,1fr);gap:6px}
+.sil-img-wrap{width:72px;height:72px}.sil-img-wrap img{width:68px;height:68px}.sil-card .th-nm{font-size:.72rem}
+#unkDlg,#backupDlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:18px 14px calc(22px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){#dg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <h1>สมุดภาพโปเกมอน <i>ฉบับภาษาไทย</i></h1>
-<span><button id="bSaved" title="รายการโปเกมอนที่บันทึกไว้">⭐ <b id="nS">0</b></button><button id="bKey" title="ตั้งค่ารหัสเชื่อมต่อปัญญาประดิษฐ์">🔑<u id="kd"></u></button></span>
+<span><button id="bDexCol" title="สมุดสะสมเงาโปเกมอนจากการสแกน">📡 <b id="nD">0</b>/1025</button><button id="bSaved" title="รายการโปเกมอนที่บันทึกไว้">⭐ <b id="nS">0</b></button><button id="bKey" title="ตั้งค่ารหัสเชื่อมต่อปัญญาประดิษฐ์">🔑<u id="kd"></u></button></span>
 </header>
 <nav><button data-t="grid" class="on">🗂️ หน้ารวม</button><button data-t="scan">📷 สแกนภาพ</button><button data-t="cmp">⚔️ เปรียบเทียบ</button></nav>
 <main>
@@ -328,6 +378,29 @@ nav button{font-size:.82rem;padding:8px 2px}
 <input id="q" type="text" placeholder="ค้นหาชื่อโปเกมอน หรือเลขลำดับ เช่น พิคาชู, ลิซาร์ดอน, 25" autocomplete="off">
 <div id="cnt"></div>
 <div id="g"></div>
+</section>
+<section id="dexcol" hidden>
+  <div class="dex-prog-card">
+    <div class="dex-prog-top">
+      <h2>📡 สมุดสะสมเงาจากการสแกน</h2>
+      <span class="dex-prog-stats">ปลดล็อกแล้ว <b id="dcUnlocked">0</b> / 1,025 ตัว (<span id="dcPct">0.0%</span>)</span>
+    </div>
+    <div class="dex-prog-bar"><div id="dcFill" class="dex-prog-fill"></div></div>
+    <div class="dex-prog-sub">
+      <span id="dcLiveStat">📷 สแกนจากกล้องสด: 0 ตัว · 🖼️ จากรูปภาพ: 0 ตัว</span>
+      <button type="button" id="btnBackupDex" class="dex-backup-btn">💾 สำรอง / กู้คืนข้อมูล</button>
+    </div>
+  </div>
+  <input id="dq" type="text" placeholder="ค้นหาเลขลำดับ เช่น #0025 หรือชื่อโปเกมอนที่ปลดล็อกแล้ว" autocomplete="off">
+  <div id="dcStatusTabs" class="dex-chips">
+    <button type="button" class="dex-chip on" data-st="all">ทั้งหมด (1025)</button>
+    <button type="button" class="dex-chip" data-st="unlocked">✅ สแกนแล้ว</button>
+    <button type="button" class="dex-chip" data-st="locked">👤 ยังไม่พบ (เงา)</button>
+    <button type="button" class="dex-chip" data-st="live">📷 กล้องสด</button>
+  </div>
+  <div id="dcRegTabs" class="dex-chips"></div>
+  <div id="dcCnt" style="font-size:.82rem;color:var(--mut);margin:4px 4px 8px"></div>
+  <div id="dg"></div>
 </section>
 <section id="scan" hidden>
 <div class="vf" id="vfBox">
@@ -389,6 +462,26 @@ nav button{font-size:.82rem;padding:8px 2px}
 <div id="kStatus" style="font-size:.8rem;margin:8px 2px 2px;color:var(--mut);line-height:1.5"></div>
 <div class="row2"><button type="button" id="ks" style="background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">💾 บันทึกและทดสอบ</button><button type="button" id="kc">🗑️ ล้างค่า</button></div>
 </dialog>
+<dialog id="unkDlg">
+  <div style="font-size:.78rem;color:#38bdf8;font-weight:700;letter-spacing:.08em">WHO'S THAT POKÉMON?</div>
+  <h3 id="unkTitle" style="font-size:1.15rem;color:#fde047;margin-top:4px">นี่คือโปเกมอนตัวอะไรเอ่ย?</h3>
+  <div class="unk-spot"><img id="unkImg" src="" alt=""></div>
+  <p id="unkDesc" style="font-size:.85rem;color:#cbd5e1;line-height:1.6;margin-bottom:14px"></p>
+  <div class="row2">
+    <button type="button" id="unkGoScan" style="background:linear-gradient(135deg,#ef4444,#f97316);border-color:#fb7185;font-weight:700">📷 เปิดกล้องไปสแกนเลย</button>
+    <button type="button" id="unkClose">ปิดหน้าต่าง</button>
+  </div>
+</dialog>
+<dialog id="backupDlg">
+  <h3 style="font-size:1.05rem;color:#fde047;margin-bottom:6px">💾 สำรองและกู้คืนข้อมูลสมุดสะสม</h3>
+  <p id="bkSummary" style="font-size:.8rem;color:#cbd5e1;line-height:1.5;margin-bottom:6px"></p>
+  <textarea id="bkCode" class="bk-area" placeholder="รหัสสำรองข้อมูลสมุดสะสมของคุณจะแสดงที่นี่ หรือวางรหัสจากเครื่องอื่นเพื่อนำเข้า..."></textarea>
+  <div class="row2">
+    <button type="button" id="bkCopy" style="background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc88;font-weight:700">📋 คัดลอกรหัสสำรอง</button>
+    <button type="button" id="bkImport" style="background:linear-gradient(135deg,#16a34a,#15803d);border-color:#86efac88;font-weight:700">📥 นำเข้าข้อมูล</button>
+  </div>
+  <button type="button" id="bkClose" style="width:100%;margin-top:4px">ปิดหน้าต่าง</button>
+</dialog>
 <div id="toast" hidden></div>
 <script>
 // ป้องกัน Promise ที่ยังไม่ถูกดักจับทำให้หน้าเว็บแจ้งเตือนข้อผิดพลาดโดยไม่จำเป็น
@@ -396,7 +489,7 @@ window.addEventListener('unhandledrejection',e=>{try{e.preventDefault()}catch(er
 
 // ล้าง Service Worker และ Cache เก่าเมื่อเปิดเวอร์ชันใหม่ (ป้องกัน SecurityError ใน iframe)
 (async()=>{
-  const APP_VER='3.9.0';
+  const APP_VER='3.9.1';
   try{
     if('serviceWorker' in navigator&&navigator.serviceWorker?.getRegistrations){
       const regs=await navigator.serviceWorker.getRegistrations();
@@ -650,55 +743,60 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}ca
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const cap=s=>String(s||'').replace(/(^|-|_)\w/g,m=>m.toUpperCase().replace(/[-_]/g,' ')).trim();
 const chip=t=>{const x=getTy(t);return `<span class="t" style="background:${x[1]}">${x[0]}</span>`};
-let N=BASE_SLUGS.slice(),saved=ld('pk_saved',[]),onlySaved=false,cur=0,shiny=false,cards=[];
+let N=BASE_SLUGS.slice(),saved=ld('pk_saved',[]),discovered=ld('pk_discovered',{}),onlySaved=false,cur=0,shiny=false,cards=[],silCards=[];
 const mem={};
-const J=u=>mem[u]||(mem[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete mem[u];throw e}));
-let tt;const toast=m=>{const t=$('#toast');if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 
-// คืนชื่อโปเกมอนภาษาไทยอย่างเป็นทางการ
-const thNameByEn=en=>{
-  if(!en)return'';
-  const k=en.toLowerCase().trim();
-  if(TH_PK[k])return TH_PK[k];
-  const base=getBaseSpeciesSlug(k);
-  if(TH_PK[base])return TH_PK[base];
-  return cap(base);
-};
-const enNameBySlug=en=>{
+// ฟังก์ชันดึงข้อมูล JSON พร้อมหน่วยความจำแคช
+async function J(u){
+  if(mem[u])return mem[u];
+  const r=await fetch(u);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  mem[u]=d;
+  return d;
+}
+
+// ฟังก์ชันแปลงชื่อภาษาอังกฤษและภาษาไทย
+function enNameBySlug(en){
   if(!en)return'';
   const base=getBaseSpeciesSlug(en);
   return EN_DISPLAY_SPECIAL[base]||cap(base);
-};
-const nm=i=>N[i-1]?thNameByEn(N[i-1]):'#'+i;
-const enNm=i=>N[i-1]?enNameBySlug(N[i-1]):'';
+}
+function thNameByEn(en){
+  if(!en)return'';
+  const base=getBaseSpeciesSlug(en);
+  return TH_PK[base]||enNameBySlug(base);
+}
+const nm=id=>{const s=N[id-1]||BASE_SLUGS[id-1]||'';return s?thNameByEn(s):'#'+id};
+const enNm=id=>{const s=N[id-1]||BASE_SLUGS[id-1]||'';return s?enNameBySlug(s):''};
 
-// คำสะกดทางเลือกสำหรับช่วยค้นหาภาษาไทยให้เจอเสมอ
-const TH_SEARCH_ALIAS={
-  pikachu:'ปิกาจู',gengar:'เกงการ์',porygon2:'โพรีกอน 2','porygon-z':'โพรีกอน-แซด โพรีกอน Z',
-  'nidoran-f':'นิโดรันเพศเมีย นิโดรันหญิง','nidoran-m':'นิโดรันเพศผู้ นิโดรันชาย',
-  'type-null':'ไทป์นัล ไทป์:นัล'
-};
-function matchPokemonQuery(i,qRaw){
-  if(!qRaw)return true;
-  const q=qRaw.trim().toLowerCase().replace(/^#/,'').replace(/・/g,' ');
+function matchPokemonQuery(id,q){
   if(!q)return true;
-  if(/^\d+$/.test(q)&&String(i)===String(+q))return true;
-  const slug=(N[i-1]||'').toLowerCase();
-  const baseSlug=getBaseSpeciesSlug(slug);
-  const th=thNameByEn(baseSlug).toLowerCase().replace(/・/g,' ');
-  const enDisp=enNameBySlug(baseSlug).toLowerCase();
-  const alias=(TH_SEARCH_ALIAS[baseSlug]||'').toLowerCase();
-  if(th.includes(q)||enDisp.includes(q)||baseSlug.includes(q)||slug.includes(q)||alias.includes(q))return true;
-  const qCompact=q.replace(/[\s.:'-]+/g,'');
-  if(qCompact&&(th.replace(/[\s.:'-]+/g,'').includes(qCompact)||enDisp.replace(/[\s.:'-]+/g,'').includes(qCompact)))return true;
-  return false;
+  const s=String(q).trim().toLowerCase();
+  if(!s)return true;
+  const numStr=s.replace(/^#/,'');
+  if(/^\d+$/.test(numStr)){
+    return String(id)===String(+numStr)||String(id).padStart(4,'0').includes(numStr);
+  }
+  const th=nm(id).toLowerCase();
+  const en=enNm(id).toLowerCase();
+  const slug=(N[id-1]||'').toLowerCase();
+  return th.includes(s)||en.includes(s)||slug.includes(s);
 }
 
-// =========================================================================================
-// ระบบเสียงร้องของโปเกมอนทุกตัว (รองรับครบทั้ง 1,025 ตัว + ร่างพิเศษ + ทั้ง OGG และ MP3 บน iOS/Android)
-// =========================================================================================
-let sharedCryAudio=null,cryTok=0,activeCryBtn=null,cryTimer=0;
+// แถบแจ้งเตือน Toast
+let toastTimer=0;
+function toast(msg){
+  const t=$('#toast');
+  if(!t)return;
+  t.textContent=msg;
+  t.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.hidden=true},2400);
+}
 
+// ระบบเล่นเสียงร้องของโปเกมอน (Pokémon Cries) รองรับทั้ง OGG และ MP3 บนทุกอุปกรณ์
+let sharedCryAudio=null,cryTok=0,activeCryBtn=null;
 function getSharedCryAudio(){
   if(!sharedCryAudio){
     sharedCryAudio=document.createElement('audio');
@@ -709,142 +807,115 @@ function getSharedCryAudio(){
   return sharedCryAudio;
 }
 
-function clearCryVisuals(){
+function stopCry(){
+  cryTok++;
   if(activeCryBtn){
     activeCryBtn.classList.remove('playing');
     activeCryBtn=null;
   }
   const art=$('#art');
   if(art)art.classList.remove('crying');
-}
-
-function stopCry(){
-  cryTok++;
-  clearTimeout(cryTimer);cryTimer=0;
   if(sharedCryAudio){
     sharedCryAudio.onplaying=sharedCryAudio.onended=sharedCryAudio.onerror=null;
     try{sharedCryAudio.pause();sharedCryAudio.currentTime=0}catch(e){}
   }
-  clearCryVisuals();
 }
 
-function getCryCandidateUrls({id,slug,pObj,mode='latest'}){
-  const urls=[];
-  const add=u=>{if(u&&!urls.includes(u))urls.push(u)};
-  const resolvedSlug=(slug||(pObj&&pObj.name)||(id>=1&&id<=MAX?N[id-1]:'')).toLowerCase().trim();
-  const baseSlug=getBaseSpeciesSlug(resolvedSlug);
-  const baseId=baseSlug&&N.indexOf(baseSlug)>=0?N.indexOf(baseSlug)+1:(pObj?.species?.url?+pObj.species.url.split('/').filter(Boolean).pop():id);
-  const targetId=(pObj&&pObj.id)||id||baseId;
-  const sdForm=toShowdownCrySlug(resolvedSlug);
-  const sdBase=toShowdownCrySlug(baseSlug);
-
-  if(mode==='legacy'){
-    if(CAN_PLAY_OGG){
-      add(pObj?.cries?.legacy);
-      if(baseId)add(`${CRY_OGG_LEGACY}${baseId}.ogg`);
-      add(pObj?.cries?.latest);
-      if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
-    }
-    if(sdBase)add(`${CRY_MP3_SD}${sdBase}.mp3`);
-    if(!CAN_PLAY_OGG){
-      add(pObj?.cries?.legacy);
-      if(baseId)add(`${CRY_OGG_LEGACY}${baseId}.ogg`);
-    }
-    return urls;
-  }
-
-  if(CAN_PLAY_OGG){
-    add(pObj?.cries?.latest);
-    if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
-    if(sdForm)add(`${CRY_MP3_SD}${sdForm}.mp3`);
-    if(sdBase&&sdBase!==sdForm)add(`${CRY_MP3_SD}${sdBase}.mp3`);
-    if(baseId&&baseId!==targetId)add(`${CRY_OGG_LATEST}${baseId}.ogg`);
-  }else{
-    // สำหรับ iOS / Safari ใช้ไฟล์ .mp3 เป็นลำดับแรกเพื่อความรวดเร็วและเล่นได้ทันที 100%
-    if(sdForm)add(`${CRY_MP3_SD}${sdForm}.mp3`);
-    if(sdBase&&sdBase!==sdForm)add(`${CRY_MP3_SD}${sdBase}.mp3`);
-    add(pObj?.cries?.latest);
-    if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
-  }
-  return urls;
-}
-
-function playPokemonCry({id=0,slug='',pObj=null,mode='latest',btn=null,onDone=null,quietFail=false}={}){
+function playPokemonCry({id,slug='',pObj=null,mode='latest',btn=null,quietFail=false,onDone=null}){
   unlockVoiceEngine();
   stopCry();
-  const tok=++cryTok;
-  const urls=getCryCandidateUrls({id,slug,pObj,mode});
-  const finish=(ok)=>{
-    if(tok!==cryTok)return;
-    clearTimeout(cryTimer);cryTimer=0;
-    clearCryVisuals();
-    if(!ok&&!quietFail)toast('ไม่สามารถเล่นเสียงร้องของโปเกมอนตัวนี้ได้');
-    if(typeof onDone==='function')onDone(ok);
-  };
-  if(!urls.length)return finish(false);
+  const tok=cryTok;
+  const sdSlug=toShowdownCrySlug(slug||N[id-1]||BASE_SLUGS[id-1]||'');
+  const oggLatest=(pObj&&pObj.cries&&pObj.cries.latest)||`${CRY_OGG_LATEST}${id}.ogg`;
+  const oggLegacy=(pObj&&pObj.cries&&pObj.cries.legacy)||`${CRY_OGG_LEGACY}${id}.ogg`;
+  const mp3Sd=sdSlug?`${CRY_MP3_SD}${sdSlug}.mp3`:'';
+
+  let urls=[];
+  if(mode==='legacy'){
+    urls=CAN_PLAY_OGG?[oggLegacy,mp3Sd,oggLatest]:[mp3Sd,oggLegacy,oggLatest];
+  }else{
+    urls=CAN_PLAY_OGG?[oggLatest,mp3Sd]:[mp3Sd,oggLatest];
+  }
+  urls=[...new Set(urls.filter(Boolean))];
+  if(!urls.length){if(onDone)onDone();return}
 
   if(btn){
     activeCryBtn=btn;
     btn.classList.add('playing');
   }
   const art=$('#art');
-  if(art&&$('#dlg')?.open)art.classList.add('crying');
+  if(art&&(pid===id||cur===id))art.classList.add('crying');
 
-  const a=getSharedCryAudio();
+  const cleanup=()=>{
+    if(activeCryBtn===btn&&btn)btn.classList.remove('playing');
+    if(activeCryBtn===btn)activeCryBtn=null;
+    const curArt=$('#art');
+    if(curArt)curArt.classList.remove('crying');
+  };
+
   let idx=0;
   const tryNext=()=>{
     if(tok!==cryTok)return;
-    if(idx>=urls.length)return finish(false);
+    if(idx>=urls.length){
+      cleanup();
+      if(!quietFail)toast('ไม่พบไฟล์เสียงร้องของโปเกมอนตัวนี้');
+      if(onDone)onDone();
+      return;
+    }
     const url=urls[idx++];
+    const a=getSharedCryAudio();
     a.onplaying=a.onended=a.onerror=null;
-    clearTimeout(cryTimer);
-    let advanced=false;
-    const next=()=>{
-      if(advanced||tok!==cryTok)return;
-      advanced=true;
-      clearTimeout(cryTimer);
+    a.onended=()=>{
+      if(tok!==cryTok)return;
+      cleanup();
+      if(onDone)onDone();
+    };
+    a.onerror=()=>{
+      if(tok!==cryTok)return;
       tryNext();
     };
-    cryTimer=setTimeout(next,4500);
-    a.onplaying=()=>{
-      clearTimeout(cryTimer);
-      cryTimer=setTimeout(()=>finish(true),6000);
-    };
-    a.onended=()=>finish(true);
-    a.onerror=next;
     try{
       a.src=url;
       a.volume=1;
-      a.playbackRate=1;
-      const p=a.play();
-      if(p&&p.catch)p.catch(next);
-    }catch(e){next()}
+      const pr=a.play();
+      if(pr&&pr.catch)pr.catch(()=>{if(tok===cryTok)tryNext()});
+    }catch(e){
+      tryNext();
+    }
   };
   tryNext();
 }
 
-// ---------- หน้ารวม: แสดงโปเกมอนทั้งหมดพร้อมปุ่มฟังเสียงร้องทุกตัว ----------
-$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><span class="card-cry" role="button" tabindex="0" data-cry-id="${i}" title="ฟังเสียงร้องของโปเกมอน" aria-label="ฟังเสียงร้อง">🔊</span><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span class="th-nm"></span><em class="en-nm"></em></button>`}).join('');
-cards=[...document.querySelectorAll('.c')];
+// สร้างและกรองการ์ดในหน้ารวม (Main Grid)
 function names(){
-  cards.forEach((c,k)=>{
-    const en=N[k]||'';
-    c.querySelector('.th-nm').textContent=en?thNameByEn(en):'';
-    c.querySelector('.en-nm').textContent=en?`(${enNameBySlug(en)})`:'';
-  });
+  const g=$('#g');
+  if(!g)return;
+  g.innerHTML=Array.from({length:MAX},(_,k)=>{
+    const i=k+1;
+    return `<button class="c" data-i="${i}"><span class="card-cry" role="button" tabindex="0" data-cry-id="${i}" title="ฟังเสียงร้องของโปเกมอน" aria-label="ฟังเสียงร้อง">🔊</span><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span>${nm(i)}</span><em class="en-nm">(${enNm(i)})</em></button>`;
+  }).join('');
+  cards=[...document.querySelectorAll('#g .c')];
   filt();
 }
+
 function filt(){
-  const q=$('#q').value;
-  let n=0;
-  cards.forEach((c,k)=>{
-    const i=k+1;
-    const ok=matchPokemonQuery(i,q)&&(!onlySaved||saved.includes(i));
+  if(!cards.length)return;
+  const q=($('#q')?.value||'').trim();
+  let shown=0;
+  for(let i=1;i<=MAX;i++){
+    const c=cards[i-1];
+    if(!c)continue;
+    const ok=(!onlySaved||saved.includes(i))&&matchPokemonQuery(i,q);
     c.hidden=!ok;
-    if(ok)n++;
-  });
-  $('#cnt').textContent=`แสดง ${n} จาก ${MAX} ตัว${onlySaved?' (เฉพาะที่บันทึกไว้)':''}`;
+    if(ok)shown++;
+  }
+  if($('#cnt')){
+    $('#cnt').textContent=onlySaved
+      ?`แสดงรายการที่บันทึกไว้ ${shown} จาก ${saved.length} ตัว`
+      :`แสดง ${shown} จาก ${MAX} ตัว`;
+  }
 }
+
 $('#q').addEventListener('input',filt);
 $('#g').addEventListener('click',e=>{
   const cryEl=e.target.closest('[data-cry-id]');
@@ -855,11 +926,254 @@ $('#g').addEventListener('click',e=>{
     playPokemonCry({id:cid,slug:N[cid-1]||'',btn:cryEl});
     return;
   }
-  const c=e.target.closest('.c');
-  if(c)show(+c.dataset.i);
+  const card=e.target.closest('[data-i]');
+  if(card)show(+card.dataset.i);
 });
+
 $('#bSaved').onclick=()=>{onlySaved=!onlySaved;$('#bSaved').style.background=onlySaved?'#b45309':'';tab('grid');filt()};
 function cnt(){$('#nS').textContent=saved.length}
+
+// =========================================================================================
+// ระบบสมุดสะสมเงาโปเกมอนจากการสแกน (Scanned Silhouette Pokédex 1,025 ตัว)
+// =========================================================================================
+const DEX_REGIONS=[
+  {id:'all',name:'ทั้งหมด',min:1,max:1025},
+  {id:'kanto',name:'คันโต (Gen 1)',min:1,max:151},
+  {id:'johto',name:'โจโตะ (Gen 2)',min:152,max:251},
+  {id:'hoenn',name:'โฮเอ็น (Gen 3)',min:252,max:386},
+  {id:'sinnoh',name:'ชินโอ (Gen 4)',min:387,max:493},
+  {id:'unova',name:'อิชชู (Gen 5)',min:494,max:649},
+  {id:'kalos',name:'คาลอส (Gen 6)',min:650,max:721},
+  {id:'alola',name:'อโลลา (Gen 7)',min:722,max:809},
+  {id:'galar',name:'กาลาร์/ฮิซุย (Gen 8)',min:810,max:905},
+  {id:'paldea',name:'พาลเดีย (Gen 9)',min:906,max:1025}
+];
+let dcStatusFilter='all',dcRegionFilter='all',dcBuilt=false;
+
+function getRegionLabelById(id){
+  const r=DEX_REGIONS.find(x=>x.id!=='all'&&id>=x.min&&id<=x.max);
+  return r?r.name:'ภูมิภาคต่างๆ';
+}
+
+function updateDexColStats(){
+  const keys=Object.keys(discovered).filter(k=>+k>=1&&+k<=MAX&&discovered[k]&&discovered[k].count>0);
+  const total=keys.length;
+  const liveCount=keys.filter(k=>discovered[k].live).length;
+  const photoCount=total-liveCount;
+  const pct=((total/MAX)*100).toFixed(1);
+  if($('#nD'))$('#nD').textContent=total;
+  if($('#dcUnlocked'))$('#dcUnlocked').textContent=total;
+  if($('#dcPct'))$('#dcPct').textContent=pct+'%';
+  if($('#dcFill'))$('#dcFill').style.width=pct+'%';
+  if($('#dcLiveStat'))$('#dcLiveStat').textContent=`📷 สแกนจากกล้องสด: ${liveCount} ตัว · 🖼️ จากรูปภาพ/กล้องมือถือ: ${photoCount} ตัว`;
+}
+
+function recordDiscovered(id,source='photo'){
+  if(!id||id<1||id>MAX)return null;
+  const k=String(id);
+  const prev=discovered[k];
+  const isNew=!prev||!prev.count;
+  const isLive=(source==='live');
+  const upgradedLive=Boolean(prev&&!prev.live&&isLive);
+  const entry={
+    count:(prev?.count||0)+1,
+    live:Boolean(prev?.live||isLive),
+    firstAt:prev?.firstAt||Date.now(),
+    lastAt:Date.now()
+  };
+  discovered[k]=entry;
+  sv('pk_discovered',discovered);
+  updateDexColStats();
+  if(dcBuilt)syncSingleSilCard(id);
+  if(!$('#dexcol').hidden)filterDexCol();
+  return{isNew,count:entry.count,live:entry.live,upgradedLive};
+}
+
+function syncSingleSilCard(id){
+  const card=silCards[id-1];
+  if(!card)return;
+  const info=discovered[String(id)];
+  const en=N[id-1]||'';
+  if(info&&info.count>0){
+    card.classList.remove('locked');
+    card.classList.add('unlocked');
+    card.innerHTML=`
+      <span class="disc-badge${info.live?' live':''}" title="สแกนแล้ว ${info.count} ครั้ง${info.live?' (ยืนยันจากกล้องสด)':''}">✓${info.live?' 📷':''}</span>
+      <span class="card-cry" role="button" tabindex="0" data-cry-id="${id}" title="ฟังเสียงร้องของโปเกมอน" aria-label="ฟังเสียงร้อง">🔊</span>
+      <div class="sil-img-wrap unlocked"><img loading="lazy" decoding="async" src="${SP}${id}.png" alt=""></div>
+      <small>#${String(id).padStart(4,'0')}</small>
+      <span class="th-nm">${en?thNameByEn(en):'#'+id}</span>
+      <em class="en-nm">${en?`(${enNameBySlug(en)})`:''}</em>`;
+  }else{
+    card.classList.remove('unlocked');
+    card.classList.add('locked');
+    card.innerHTML=`
+      <div class="sil-img-wrap"><img loading="lazy" decoding="async" src="${SP}${id}.png" alt=""></div>
+      <small>#${String(id).padStart(4,'0')}</small>
+      <span class="th-nm">???</span>
+      <em class="en-nm">ยังไม่ถูกค้นพบ</em>`;
+  }
+}
+
+function buildDexColOnce(){
+  if(dcBuilt)return;
+  dcBuilt=true;
+  $('#dcRegTabs').innerHTML=DEX_REGIONS.map(r=>`<button type="button" class="dex-chip reg${r.id==='all'?' on':''}" data-reg="${r.id}">${r.name}</button>`).join('');
+  $('#dg').innerHTML=Array.from({length:MAX},(_,k)=>{
+    const i=k+1;
+    const info=discovered[String(i)];
+    const en=N[k]||'';
+    if(info&&info.count>0){
+      return `<button class="sil-card unlocked" data-di="${i}"><span class="disc-badge${info.live?' live':''}" title="สแกนแล้ว ${info.count} ครั้ง">✓${info.live?' 📷':''}</span><span class="card-cry" role="button" tabindex="0" data-cry-id="${i}" title="ฟังเสียงร้องของโปเกมอน" aria-label="ฟังเสียงร้อง">🔊</span><div class="sil-img-wrap unlocked"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""></div><small>#${String(i).padStart(4,'0')}</small><span class="th-nm">${en?thNameByEn(en):'#'+i}</span><em class="en-nm">${en?`(${enNameBySlug(en)})`:''}</em></button>`;
+    }
+    return `<button class="sil-card locked" data-di="${i}"><div class="sil-img-wrap"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""></div><small>#${String(i).padStart(4,'0')}</small><span class="th-nm">???</span><em class="en-nm">ยังไม่ถูกค้นพบ</em></button>`;
+  }).join('');
+  silCards=[...document.querySelectorAll('#dg .sil-card')];
+  filterDexCol();
+}
+
+function filterDexCol(){
+  if(!dcBuilt)return;
+  const q=($('#dq')?.value||'').trim();
+  const reg=DEX_REGIONS.find(r=>r.id===dcRegionFilter)||DEX_REGIONS[0];
+  let shown=0,regUnlocked=0,regTotal=0;
+  for(let i=1;i<=MAX;i++){
+    const card=silCards[i-1];
+    if(!card)continue;
+    const inReg=(i>=reg.min&&i<=reg.max);
+    const info=discovered[String(i)];
+    const isUnlocked=Boolean(info&&info.count>0);
+    if(inReg){
+      regTotal++;
+      if(isUnlocked)regUnlocked++;
+    }
+    let ok=inReg;
+    if(ok&&dcStatusFilter==='unlocked')ok=isUnlocked;
+    else if(ok&&dcStatusFilter==='locked')ok=!isUnlocked;
+    else if(ok&&dcStatusFilter==='live')ok=Boolean(isUnlocked&&info.live);
+    if(ok&&q){
+      const cleanQ=q.toLowerCase().replace(/^#/,'');
+      if(/^\d+$/.test(cleanQ)){
+        ok=String(i)===String(+cleanQ)||String(i).padStart(4,'0').includes(cleanQ);
+      }else{
+        ok=isUnlocked&&matchPokemonQuery(i,q);
+      }
+    }
+    card.hidden=!ok;
+    if(ok)shown++;
+  }
+  $('#dcCnt').textContent=`แสดง ${shown} ตัว · ${reg.name}: ปลดล็อกแล้ว ${regUnlocked}/${regTotal} ตัว`;
+}
+
+$('#bDexCol').onclick=()=>{
+  if(!$('#dexcol').hidden)return tab('grid');
+  tab('dexcol');
+};
+$('#dq').addEventListener('input',filterDexCol);
+$('#dcStatusTabs').onclick=e=>{
+  const b=e.target.closest('[data-st]');
+  if(!b)return;
+  dcStatusFilter=b.dataset.st;
+  document.querySelectorAll('#dcStatusTabs .dex-chip').forEach(x=>x.classList.toggle('on',x===b));
+  filterDexCol();
+};
+$('#dcRegTabs').onclick=e=>{
+  const b=e.target.closest('[data-reg]');
+  if(!b)return;
+  dcRegionFilter=b.dataset.reg;
+  document.querySelectorAll('#dcRegTabs .dex-chip').forEach(x=>x.classList.toggle('on',x===b));
+  filterDexCol();
+};
+$('#dg').addEventListener('click',e=>{
+  const cryEl=e.target.closest('[data-cry-id]');
+  if(cryEl){
+    e.stopPropagation();
+    const cid=+cryEl.dataset.cryId;
+    stopVoice();
+    playPokemonCry({id:cid,slug:N[cid-1]||'',btn:cryEl});
+    return;
+  }
+  const card=e.target.closest('[data-di]');
+  if(!card)return;
+  const id=+card.dataset.di;
+  const info=discovered[String(id)];
+  if(info&&info.count>0){
+    show(id);
+  }else{
+    $('#unkTitle').textContent=`โปเกมอนปริศนา #${String(id).padStart(4,'0')}`;
+    $('#unkImg').src=`${SP}other/official-artwork/${id}.png`;
+    $('#unkImg').onerror=function(){this.onerror=null;this.src=`${SP}${id}.png`};
+    $('#unkDesc').innerHTML=`ภูมิภาค: <b>${getRegionLabelById(id)}</b><br>โปเกมอนตัวนี้ยังไม่ถูกค้นพบในสมุดสะสมของคุณ ใช้กล้องสแกนการ์ด ฟิกเกอร์ ตุ๊กตา หรือหน้าจอเพื่อปลดล็อกภาพสีและข้อมูลฉบับเต็ม!`;
+    safeShowModal($('#unkDlg'));
+  }
+});
+$('#unkClose').onclick=()=>safeCloseModal($('#unkDlg'));
+$('#unkDlg').onclick=e=>{if(e.target===e.currentTarget)safeCloseModal(e.currentTarget)};
+$('#unkGoScan').onclick=()=>{
+  safeCloseModal($('#unkDlg'));
+  tab('scan');
+};
+
+// ระบบสำรองและนำเข้าข้อมูลสมุดสะสม (Backup / Restore)
+$('#btnBackupDex').onclick=()=>{
+  const keys=Object.keys(discovered).filter(k=>+k>=1&&+k<=MAX&&discovered[k]&&discovered[k].count>0);
+  const liveCnt=keys.filter(k=>discovered[k].live).length;
+  $('#bkSummary').innerHTML=`สถานะปัจจุบัน: ปลดล็อกแล้ว <b>${keys.length}</b> / 1,025 ตัว (กล้องสด <b>${liveCnt}</b> ตัว)<br>คัดลอกรหัสด้านล่างเก็บไว้ หรือวางรหัสสำรองเพื่อกู้คืนข้อมูล`;
+  const payload=JSON.stringify({v:1,d:discovered});
+  $('#bkCode').value='PKDEX_SCAN_V1:'+btoa(unescape(encodeURIComponent(payload)));
+  safeShowModal($('#backupDlg'));
+};
+$('#bkClose').onclick=()=>safeCloseModal($('#backupDlg'));
+$('#backupDlg').onclick=e=>{if(e.target===e.currentTarget)safeCloseModal(e.currentTarget)};
+$('#bkCopy').onclick=()=>{
+  const ta=$('#bkCode');
+  if(!ta||!ta.value)return;
+  ta.focus();
+  ta.select();
+  try{
+    document.execCommand('copy');
+    toast('คัดลอกรหัสสำรองข้อมูลเรียบร้อยแล้ว');
+  }catch(e){
+    toast('กรุณากดค้างที่ช่องข้อความเพื่อคัดลอกรหัส');
+  }
+};
+$('#bkImport').onclick=()=>{
+  const raw=($('#bkCode').value||'').trim();
+  if(!raw.startsWith('PKDEX_SCAN_V1:')){
+    return toast('รูปแบบรหัสสำรองข้อมูลไม่ถูกต้อง');
+  }
+  try{
+    const b64=raw.slice('PKDEX_SCAN_V1:'.length).trim();
+    const jsonStr=decodeURIComponent(escape(atob(b64)));
+    const parsed=JSON.parse(jsonStr);
+    if(!parsed||typeof parsed.d!=='object')throw 0;
+    for(const [k,val] of Object.entries(parsed.d)){
+      const id=+k;
+      if(id>=1&&id<=MAX&&val&&val.count>0){
+        const prev=discovered[String(id)];
+        discovered[String(id)]={
+          count:Math.max(prev?.count||0,+val.count||1),
+          live:Boolean(prev?.live||val.live),
+          firstAt:prev?.firstAt||val.firstAt||Date.now(),
+          lastAt:Math.max(prev?.lastAt||0,val.lastAt||Date.now())
+        };
+      }
+    }
+    sv('pk_discovered',discovered);
+    updateDexColStats();
+    if(dcBuilt){
+      for(let i=1;i<=MAX;i++)syncSingleSilCard(i);
+      filterDexCol();
+    }
+    safeCloseModal($('#backupDlg'));
+    toast(`นำเข้าข้อมูลสำเร็จ! รวมปลดล็อกแล้ว ${Object.keys(discovered).length} ตัว`);
+  }catch(e){
+    toast('ไม่สามารถอ่านรหัสสำรองข้อมูลนี้ได้ โปรดตรวจสอบความครบถ้วน');
+  }
+};
+
+updateDexColStats();
+
 (async()=>{
   names();
   try{
@@ -868,6 +1182,10 @@ function cnt(){$('#nS').textContent=saved.length}
       N=r.results.slice(0,MAX).map((x,idx)=>getBaseSpeciesSlug(x.name)||BASE_SLUGS[idx]);
       sv('pk_names',N);
       names();
+      if(dcBuilt){
+        for(let i=1;i<=MAX;i++)if(discovered[String(i)])syncSingleSilCard(i);
+        filterDexCol();
+      }
     }
   }catch(e){}
 })();
@@ -877,8 +1195,10 @@ cnt();
 function tab(t){
   if(t!='scan')stopCam();
   stopCry();
-  ['grid','scan','cmp'].forEach(x=>$('#'+x).hidden=x!=t);
+  ['grid','scan','cmp','dexcol'].forEach(x=>$('#'+x).hidden=x!=t);
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+  if($('#bDexCol'))$('#bDexCol').classList.toggle('active-hdr',t=='dexcol');
+  if(t=='dexcol'){buildDexColOnce();updateDexColStats();filterDexCol()}
   if(t=='cmp')renderCmpSlots();
   if(t=='scan'){prewarmModels();if(!ms&&!camBusy&&$('#pv').hidden)startCam(true)}
 }
@@ -1147,7 +1467,7 @@ const GENUS_EXACT={
   'spiny nut':'เกาลัดหนาม','spiny armor':'เกราะหนาม','bubble frog':'กบฟองสบู่',
   digging:'ขุดดิน','tiny robin':'นกโรบินน้อย',scorching:'แผดเผา',scatterdust:'โปรยผง',
   scale:'เกล็ดผีเสื้อ','lion cub':'ลูกสิงโต','single bloom':'ดอกไม้เดี่ยว',garden:'สวนดอกไม้',
-  mount:'พาหนะขี่',dauntless:'ไม่เกรงกลัว',poodle:'พุดเดิล',restraint:'ยับยั้งชั่งใจ',
+  mount:'พาหนะขี่',dauntless:'ไม่เกรงขาม',poodle:'พุดเดิล',restraint:'ยับยั้งชั่งใจ',
   sword:'ดาบ',perfume:'น้ำหอม',fragrance:'กลิ่นหอม',
   'cotton candy':'สายไหม',meringue:'เมอแรงก์',revolving:'หมุนวน',overturning:'พลิกคว่ำ','two-handed':'สองมือ',
   collective:'รวมร่าง','mock kelp':'สาหร่ายจำลอง',water:'สายน้ำ','big-jawed':'ขากรรไกรใหญ่','royal heir':'รัชทายาท',
@@ -1354,8 +1674,35 @@ function stopVoice(){
 
 const ttsFemaleUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t);
 
+// แปลงข้อความให้เหมาะสำหรับเสียงอ่านภาษาไทย (ตัดวงเล็บภาษาอังกฤษล้วนออก และแปลงคำย่อเฉพาะทางเป็นคำอ่านไทย)
+function toThaiSpeechScript(text){
+  let s=String(text||'');
+  // ตัดวงเล็บที่มีเฉพาะภาษาอังกฤษ/ตัวเลขกำกับหลังคำไทย เช่น (Aura), (Paradox), (DNA), (Virtual)
+  s=s.replace(/\s*\([A-Za-z0-9\s:.'-]+\)/g,'');
+  const phoneticMap=[
+    [/\bDNA\b/gi,'ดีเอ็นเอ'],
+    [/\bRNA\b/gi,'อาร์เอ็นเอ'],
+    [/\bUV\b/gi,'ยูวี'],
+    [/\bPSI\b/gi,'ไซ'],
+    [/\bUFO\b/gi,'ยูเอฟโอ'],
+    [/\bAI\b/gi,'เอไอ'],
+    [/\bIQ\b/gi,'ไอคิว'],
+    [/\bRKS\b/gi,'อาร์เคเอส'],
+    [/\bHP\b/gi,'เอชพี'],
+    [/\bPP\b/gi,'พีพี'],
+    [/\bUltra Beast\b/gi,'อัลตราบีสต์'],
+    [/\bParadox\b/gi,'พาราด็อกซ์'],
+    [/\bAura\b/gi,'ออร่า'],
+    [/\bTerastal\b/gi,'เทรัสตัล'],
+    [/\bGigantamax\b/gi,'กิกันตะแมกซ์'],
+    [/\bEternamax\b/gi,'อีเทอร์นาแมกซ์']
+  ];
+  for(const [re,thRead] of phoneticMap)s=s.replace(re,thRead);
+  return s.replace(/\s+/g,' ').trim();
+}
+
 function splitNaturalSentences(text,maxLen=160){
-  const clean=String(text||'').replace(/\s+/g,' ').trim();
+  const clean=toThaiSpeechScript(text);
   if(!clean)return[];
   const rawParts=clean.split(/(?<=[.!?])\s+|\s+(?=เมื่อ|โดย|หาก|นอกจากนี้|และ|ซึ่ง|ทำให้|ส่วน|ใน)/g).filter(Boolean);
   const out=[];
@@ -1666,7 +2013,7 @@ function buildPokedexAnimeEntry(p,s){
 let S=null,P=null,pid=0;
 const bar0=()=>`<div class="dx-bar"><span class="lens"></span><i class="led r"></i><i class="led y"></i><i class="led g"></i><b>POKÉDEX</b><button class="x" data-a="close" aria-label="ปิด">✕</button></div>`;
 
-async function show(id,fromScan=false){
+async function show(id,fromScan=false,scanResult=null){
   unlockVoiceEngine();
   stopVoice();
   stopCry();
@@ -1677,7 +2024,7 @@ async function show(id,fromScan=false){
   try{
     const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
     if(cur!=id)return;
-    draw(p,s,{fromScan});
+    draw(p,s,{fromScan,scanResult});
   }catch(e){
     d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="boot">โหลดข้อมูลไม่สำเร็จ โปรดตรวจสอบอินเทอร์เน็ต<br><br><button data-a="retry">ลองใหม่</button></div></div></div>`;
   }
@@ -1919,7 +2266,7 @@ function getFormDetailInfo(p,s){
 }
 
 function draw(p,s,opts={}){
-  const{fromScan=false,noNarrate=false}=typeof opts==='boolean'?{fromScan:opts}:opts;
+  const{fromScan=false,noNarrate=false,scanResult=null}=typeof opts==='boolean'?{fromScan:opts}:opts;
   stopVoice();
   stopCry();
   S=s;P=p;pid=p.id;
@@ -1965,9 +2312,18 @@ function draw(p,s,opts={}){
   // ปุ่มเสียงร้องของโปเกมอนมีให้กดฟังได้ครบทุกตัว และมีเสียงคลาสสิกสำหรับโปเกมอนยุคแรก (#1–#649)
   const hasLegacy=Boolean(p.cries?.legacy)||id<=649;
   const cryBtns=`<button type="button" data-a="cry" data-mode="latest">🔊 เสียงร้อง</button>${hasLegacy?'<button type="button" data-a="cry" data-mode="legacy">🕹️ เสียงคลาสสิก</button>':''}`;
+  const discInfo=discovered[String(id)];
+  const discBannerHtml=scanResult
+    ?(scanResult.isNew
+        ?`<div class="new-discovery-banner">✨ ค้นพบโปเกมอนใหม่! บันทึกลงสมุดสะสมแล้ว ${scanResult.live?'<span class="live-badge">📷 Live Scan</span>':''}</div>`
+        :`<div class="repeat-discovery-banner">📡 สแกนสะสมแล้ว <b>${scanResult.count}</b> ครั้ง${scanResult.upgradedLive?' · 🎉 อัปเกรดเป็น 📷 Verified Live Scan!':(scanResult.live?' · <span class="live-badge">📷 Verified Live</span>':'')}</div>`)
+    :(discInfo&&discInfo.count>0
+        ?`<div class="repeat-discovery-banner">✓ ปลดล็อกในสมุดสะสมแล้ว (${discInfo.count} ครั้ง)${discInfo.live?' · <span class="live-badge">📷 Verified Live</span>':''}</div>`
+        :'');
 
   $('#dlg').innerHTML=`<div class="dex" style="--tc:${getTy(ts[0])[1]}">${bar0()}
   <div class="scr">
+    ${discBannerHtml}
     <div class="scr-top"><span>#${String(id).padStart(4,'0')}</span><span>${getSpecialClass(s)}</span></div>
     <img id="art" data-a="cry" data-mode="latest" title="แตะที่รูปเพื่อฟังเสียงร้องของโปเกมอน" src="${artSrc}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${artBase}'}else{this.onerror=null;this.src='${SP}${pid}.png'}" alt="">
     <h2>${thNameByEn(s.name)}${form?` <small>(${form})</small>`:''}</h2>
@@ -3005,7 +3361,7 @@ function renderScanError(e,live){
   }
 }
 
-async function scanDataUrl(d){
+async function scanDataUrl(d,source='photo'){
   if(!d)return;
   lastScanDataUrl=d;
   const sr=$('#sr');
@@ -3017,8 +3373,9 @@ async function scanDataUrl(d){
   }
   if(scanCache.has(d)){
     const cachedId=scanCache.get(d);
+    const scanRes=recordDiscovered(cachedId,source);
     sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(nm(cachedId));
-    show(cachedId,true);
+    show(cachedId,true,scanRes);
     return;
   }
   sr.innerHTML='กำลังวิเคราะห์ภาพโปเกมอน...';
@@ -3027,18 +3384,19 @@ async function scanDataUrl(d){
     if(r.none)return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
     if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${cap(r.unknown)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
     scanCache.set(d,r.id);
+    const scanRes=recordDiscovered(r.id,source);
     sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(thNameByEn(r.name));
-    show(r.id,true);
+    show(r.id,true,scanRes);
   }catch(e){renderScanError(e,false)}
 }
 
-async function scanFile(f){
+async function scanFile(f,source='photo'){
   if(!f)return;
   const sr=$('#sr');
   sr.textContent='กำลังเตรียมรูปภาพ...';
   try{
     const d=await shrinkFileToDataUrl(f);
-    await scanDataUrl(d);
+    await scanDataUrl(d,source);
   }catch(e){
     sr.textContent='ไม่สามารถเปิดไฟล์รูปภาพนี้ได้ โปรดเลือกรูปใหม่อีกครั้ง';
   }
@@ -3244,8 +3602,9 @@ async function autoCapture(tok,sig){
       $('#pv').src=d;$('#pv').hidden=false;
       if($('#btnResetScan'))$('#btnResetScan').hidden=false;
       stopCam();
+      const scanRes=recordDiscovered(r.id,'live');
       sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(thNameByEn(r.name));
-      show(r.id,true);
+      show(r.id,true,scanRes);
       return;
     }
     sr.textContent=autoTries>=AUTO_MAX
@@ -3271,7 +3630,7 @@ async function takePhotoAndScan(){
   const d=captureVideoToDataUrl(v);
   stopCam();
   scanBusy=true;
-  try{await scanWithLaser(()=>scanDataUrl(d))}finally{scanBusy=false}
+  try{await scanWithLaser(()=>scanDataUrl(d,'live'))}finally{scanBusy=false}
 }
 $('#snap').onclick=takePhotoAndScan;
 $('#vid').onclick=takePhotoAndScan;
@@ -3296,13 +3655,14 @@ $('#sw').onclick=()=>{
 async function scanWithLaser(fn){$('#laser').hidden=false;try{await fn()}finally{$('#laser').hidden=true}}
 $('#f1').onchange=$('#f2').onchange=e=>{
   unlockVoiceEngine();
+  const isNativeCam=e.target.id==='f1';
   const f=e.target.files&&e.target.files[0];
   e.target.value='';
   if(!f||scanBusy)return;
   stopCam();
   flagAltCamera(false);
   scanBusy=true;
-  scanWithLaser(()=>scanFile(f)).finally(()=>{scanBusy=false});
+  scanWithLaser(()=>scanFile(f,isNativeCam?'camera':'photo')).finally(()=>{scanBusy=false});
 };
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(ms||camBusy)stopCam();return}
