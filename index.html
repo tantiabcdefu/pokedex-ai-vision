@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://pokeapi.co" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://play.pokemonshowdown.com" crossorigin>
 <title>สมุดภาพโปเกมอน ฉบับภาษาไทยสมบูรณ์ v3</title>
 <style>
 :root{--bg:#0b0f19;--card:#151c2c;--line:#263149;--tx:#f1f5f9;--mut:#94a3b8;--red:#dc2626;--blue:#38bdf8;--gold:#fbbf24;--green:#4ade80}
@@ -40,12 +41,14 @@ input:focus{border-color:var(--blue)}
 #q{padding:13px 16px;border-radius:99px}
 #cnt{font-size:.82rem;color:var(--mut);margin:8px 4px}
 #g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.c{display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:.15s;content-visibility:auto;contain-intrinsic-size:98px 134px}
+.c{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:.15s;content-visibility:auto;contain-intrinsic-size:98px 134px}
 .c:hover{border-color:var(--blue);transform:translateY(-2px)}
 .c img{width:80px;height:80px;image-rendering:pixelated;background:radial-gradient(#1e293b,transparent 70%)}
 .c small{color:var(--mut);font-size:.7rem}
 .c span{font-size:.78rem;font-weight:600;text-align:center;word-break:break-word;line-height:1.25}
 .c .en-nm{font-style:normal;font-size:.66rem;color:var(--mut);text-align:center;word-break:break-word;line-height:1.2;margin-top:2px}
+.card-cry{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#0f172ad9;border:1px solid #ffffff2b;color:#38bdf8;font-size:.78rem;display:grid;place-items:center;z-index:2;transition:transform .15s,background .15s,border-color .15s;touch-action:manipulation;user-select:none}
+.card-cry:hover,.card-cry.playing{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border-color:#7dd3fc;transform:scale(1.1);box-shadow:0 0 12px #38bdf899}
 dialog{width:min(620px,94vw);max-height:92vh;background:#10172a;color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#000b}
 .ld{text-align:center;padding:30px;color:var(--mut);line-height:1.6}
@@ -170,7 +173,9 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 .scr{position:relative;overflow:hidden;text-align:center;padding:12px 12px 14px;border-radius:20px;border:6px solid #1f2937;color:#d1fae5;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--tc,#38bdf8) 55%,#06281f),#04141a 72%);box-shadow:inset 0 0 40px #000a}
 .scr:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000030 2px 3px)}
 .scr-top{display:flex;justify-content:space-between;font-size:.78rem;color:#6ee7b7;letter-spacing:.06em;position:relative;z-index:1}
-.scr img{width:min(56vw,230px);height:min(56vw,230px);object-fit:contain;filter:drop-shadow(0 10px 14px #000a);position:relative;z-index:1}
+.scr img{width:min(56vw,230px);height:min(56vw,230px);object-fit:contain;filter:drop-shadow(0 10px 14px #000a);position:relative;z-index:1;cursor:pointer;transition:transform .2s}
+.scr img.crying{animation:cryPulse .45s ease-in-out infinite alternate}
+@keyframes cryPulse{0%{transform:scale(1) rotate(0deg)}100%{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 0 18px #38bdf8cc)}}
 .scr h2{font-size:1.5rem;margin:0;color:#fff;text-shadow:0 0 14px #34d39988;position:relative;z-index:1}
 .scr h2 small{font-size:.8rem;color:#a7f3d0}
 .scr .scr-en{font-size:.9rem;font-weight:600;color:#bae6fd;margin:2px 0 3px;letter-spacing:.2px;position:relative;z-index:1}
@@ -200,7 +205,9 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 .btn-auto.on{background:#22c55e26;border-color:#4ade8066;color:#86efac}
 
 .dacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:9px 0 4px}
-.dacts button{flex:1 1 22%;padding:7px 6px;font-size:.76rem;border-radius:14px;background:#0004;border:1px solid #fff4;color:#fff;min-height:38px}
+.dacts button{flex:1 1 28%;padding:7px 6px;font-size:.76rem;border-radius:14px;background:#0004;border:1px solid #fff4;color:#fff;min-height:38px;transition:.15s}
+.dacts button.playing,.cmp-cry-btn.playing{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#7dd3fc;color:#fff;font-weight:700;box-shadow:0 0 14px #38bdf899}
+.cmp-cry-btn{margin-top:6px;padding:4px 12px;min-height:32px;font-size:.74rem;border-radius:99px;background:#ffffff14;border:1px solid #ffffff2e;color:#e2e8f0;display:inline-flex;align-items:center;gap:4px}
 .dtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .dtabs button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.78rem;padding:9px 4px;line-height:1.2;border-radius:16px;background:#7f1d1d;border:2px solid #fca5a577;color:#fff;box-shadow:0 3px 0 #450a0a;min-height:42px}
 .dtabs i{font-style:normal;font-size:1rem}
@@ -218,9 +225,11 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 
 /* ===== กล่องข้อมูลโปเกเด็คฉบับการ์ตูน / เว็บทางการ ===== */
 .dex-entry-card{padding:13px 15px;border-radius:18px;background:linear-gradient(145deg,#0f172a,#172036);border:1.5px solid color-mix(in srgb,var(--tc,#38bdf8) 45%,#ffffff22);box-shadow:inset 0 1px 0 #ffffff1a,0 8px 24px #0006;margin-bottom:11px}
-.dex-entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:.78rem;color:var(--gold);font-weight:700}
+.dex-entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:.78rem;color:var(--gold);font-weight:700;flex-wrap:wrap}
 .dex-entry-tag{padding:2px 8px;border-radius:99px;background:#38bdf822;color:var(--blue);font-size:.69rem;font-weight:600}
 .dex-entry-text{font-size:.94rem;line-height:1.8;color:#f8fafc;letter-spacing:.1px}
+.dex-en-ref{margin-top:9px;padding-top:8px;border-top:1px dashed #ffffff1f;font-size:.77rem;line-height:1.55;color:#94a3b8}
+.dex-en-ref b{color:#7dd3fc;font-weight:600}
 
 /* ===== กล่องรายละเอียดแต่ละฟอร์ม (Form Details & Trigger) ===== */
 .form-card{margin-top:9px;padding:11px 13px;border-radius:16px;background:linear-gradient(145deg,#121c33,#182440);border:1px solid #38bdf844}
@@ -283,6 +292,7 @@ header button{padding:6px 9px;min-height:38px;font-size:.82rem}
 main{padding:10px 10px calc(98px + env(safe-area-inset-bottom))}
 #g{grid-template-columns:repeat(3,1fr);gap:6px}
 .c img{width:72px;height:72px}.c span{font-size:.72rem}
+.card-cry{width:26px;height:26px;font-size:.72rem;top:5px;right:5px}
 #dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0}
 .dex{min-height:100dvh;border-radius:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .dx-bar{border-radius:0;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -381,15 +391,18 @@ nav button{font-size:.82rem;padding:8px 2px}
 </dialog>
 <div id="toast" hidden></div>
 <script>
-// บังคับล้าง Service Worker และ Cache เก่าทันทีเมื่อเปิดเวอร์ชั่นใหม่ ป้องกันหน้าเว็บเวอร์ชั่นเก่าค้าง
+// ป้องกัน Promise ที่ยังไม่ถูกดักจับทำให้หน้าเว็บแจ้งเตือนข้อผิดพลาดโดยไม่จำเป็น
+window.addEventListener('unhandledrejection',e=>{try{e.preventDefault()}catch(err){}});
+
+// ล้าง Service Worker และ Cache เก่าเมื่อเปิดเวอร์ชันใหม่ (ป้องกัน SecurityError ใน iframe)
 (async()=>{
-  const APP_VER='3.7.1';
+  const APP_VER='3.9.0';
   try{
-    if('serviceWorker' in navigator){
+    if('serviceWorker' in navigator&&navigator.serviceWorker?.getRegistrations){
       const regs=await navigator.serviceWorker.getRegistrations();
       for(const r of regs)await r.unregister();
     }
-    if('caches' in window){
+    if('caches' in window&&window.caches?.keys){
       const keys=await caches.keys();
       for(const k of keys)await caches.delete(k);
     }
@@ -401,6 +414,43 @@ nav button{font-size:.82rem;padding:8px 2px}
 
 const $=s=>document.querySelector(s);
 const A='https://pokeapi.co/api/v2',SP='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/',MAX=1025;
+const CRY_OGG_LATEST='https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/';
+const CRY_OGG_LEGACY='https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/';
+const CRY_MP3_SD='https://play.pokemonshowdown.com/audio/cries/';
+
+// ตรวจสอบการรองรับไฟล์เสียง .ogg ของเบราว์เซอร์ (Safari / iOS จะใช้ .mp3 เป็นหลักโดยอัตโนมัติ)
+const CAN_PLAY_OGG=(()=>{
+  try{
+    const a=document.createElement('audio');
+    return !!(a.canPlayType&&a.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/i,''));
+  }catch(e){return false}
+})();
+
+// Helper สำหรับเปิด/ปิด Dialog อย่างปลอดภัยในทุกเบราว์เซอร์และ iframe
+function safeShowModal(dlg){
+  if(!dlg)return;
+  try{
+    if(!dlg.open)dlg.showModal();
+  }catch(e){
+    try{dlg.setAttribute('open','')}catch(err){}
+  }
+}
+function safeCloseModal(dlg){
+  if(!dlg)return;
+  if(dlg.id==='dlg'){
+    stopVoice();
+    stopCry();
+    cur=0;
+    document.body.style.overflow='';
+    document.documentElement.style.overflow='';
+  }
+  try{
+    if(dlg.open)dlg.close();
+    else dlg.removeAttribute('open');
+  }catch(e){
+    try{dlg.removeAttribute('open')}catch(err){}
+  }
+}
 
 // ธาตุทั้ง 18 ชนิดในภาษาไทย
 const TY={
@@ -408,10 +458,10 @@ const TY={
   grass:['หญ้า','#5fa83a'],ice:['น้ำแข็ง','#5bb5b1'],fighting:['ต่อสู้','#c22e28'],poison:['พิษ','#a33ea1'],
   ground:['ดิน','#b8933a'],flying:['บิน','#8a72e0'],psychic:['พลังจิต','#f95587'],bug:['แมลง','#a6b91a'],
   rock:['หิน','#9c8a2a'],ghost:['ผี','#735797'],dragon:['มังกร','#6f35fc'],dark:['ความมืด','#705746'],
-  steel:['เหล็ก','#8a8aa8'],fairy:['ภูต','#d685ad']
+  steel:['เหล็ก','#8a8aa8'],fairy:['ภูต','#d685ad'],
+  stellar:['สเตลลาร์','#40b5a5'],unknown:['ไม่ทราบ','#68a090']
 };
-TY.stellar=['สเตลลาร์','#40b5a5'];
-TY.unknown=['ไม่ทราบ','#68a090'];
+const getTy=t=>TY[t]||TY.unknown;
 
 // ตารางแพ้ทางธาตุ [โจมตีแล้วได้ x2, x0.5, x0]
 const CH={
@@ -426,7 +476,7 @@ const CH={
   steel:['ice rock fairy','fire water electric steel',''],fairy:['fighting dragon dark','fire poison steel','']
 };
 
-// ชื่อค่าพลังภาษาไทยล้วน
+// ชื่อค่าพลังภาษาไทย
 const SN={
   hp:'พลังชีวิต',
   attack:'โจมตี',
@@ -436,7 +486,7 @@ const SN={
   speed:'ความเร็ว'
 };
 
-// พจนานุกรมชื่อโปเกมอนภาษาไทยอย่างเป็นทางการ (ครอบคลุมทุกเจเนอเรชัน)
+// พจนานุกรมชื่อโปเกมอนภาษาไทยอย่างเป็นทางการ (ครบทั้ง 1,025 ตัวตามลำดับสมุดภาพแห่งชาติ)
 const TH_PK={
 bulbasaur:'ฟุชิกิดาเนะ',ivysaur:'ฟุชิกิโซ',venusaur:'ฟุชิกิบานะ',charmander:'ฮิโตคาเงะ',charmeleon:'ลิซาร์โดะ',charizard:'ลิซาร์ดอน',squirtle:'เซนิกาเมะ',wartortle:'คาเมล',blastoise:'คาเม็กซ์',
 caterpie:'คาเตอร์ปี',metapod:'ทรานเซล',butterfree:'บัตเตอร์ฟรี',weedle:'บีเดิล',kakuna:'โคคูน',beedrill:'สเปียร์',pidgey:'ป็อปโปะ',pidgeotto:'พีเจียน',pidgeot:'พีเจียต',
@@ -531,7 +581,7 @@ const EN_DISPLAY_SPECIAL={
   'wo-chien':'Wo-Chien','chien-pao':'Chien-Pao','ting-lu':'Ting-Lu','chi-yu':'Chi-Yu'
 };
 
-// แปลงชื่อที่ติดชื่อร่างเริ่มต้นจาก API (เช่น deoxys-normal, giratina-altered, mimikyu-disguised) กลับเป็นชื่อสายพันธุ์หลัก
+// แปลงชื่อที่ติดชื่อร่างเริ่มต้นจาก API กลับเป็นชื่อสายพันธุ์หลัก
 function getBaseSpeciesSlug(en){
   if(!en)return'';
   const k=en.toLowerCase().trim();
@@ -544,20 +594,19 @@ function getBaseSpeciesSlug(en){
   return k;
 }
 
-// ระบบถอดเสียงภาษาอังกฤษเป็นคำอ่านภาษาไทยที่ถูกต้องตามอักขรวิธี
-const PC={};
-// คำศัพท์เฉพาะทางและคำย่อที่คงรูปภาษาอังกฤษไว้เสมอ ไม่ถอดเสียงเป็นภาษาไทย
-const EN_KEEP_TERMS={
-  dna:'DNA',rna:'RNA',uv:'UV',ufo:'UFO',psi:'PSI',ai:'AI',cpu:'CPU',gpu:'GPU',
-  iq:'IQ',led:'LED',gps:'GPS',wifi:'Wi-Fi','wi-fi':'Wi-Fi','3d':'3D',
-  hp:'HP',pp:'PP',ko:'KO',tm:'TM',hm:'HM',tr:'TR',rks:'RKS',
-  co2:'CO2',h2o:'H2O',x:'X',y:'Y',z:'Z',
-  eon:'Eon',aura:'Aura',prism:'Prism',virtual:'Virtual',paradox:'Paradox',
-  mega:'Mega',gigantamax:'Gigantamax',primal:'Primal',ultra:'Ultra',
-  terastal:'Terastal',eternamax:'Eternamax',zen:'Zen'
-};
+// แปลงชื่อ PokéAPI slug เป็นชื่อไฟล์เสียง .mp3 ของ Pokémon Showdown สำหรับรองรับทุกเบราว์เซอร์ (รวม iOS/Safari)
+function toShowdownCrySlug(slug){
+  if(!slug)return'';
+  const k=slug.toLowerCase().trim();
+  const base=getBaseSpeciesSlug(k);
+  const baseClean=base.replace(/[^a-z0-9]/g,'');
+  if(k===base)return baseClean;
+  const formRaw=k.slice(base.length).replace(/^-+/,'');
+  const formClean=formRaw.replace(/[^a-z0-9]/g,'');
+  return formClean?`${baseClean}-${formClean}`:baseClean;
+}
 
-// แปลงคำทับศัพท์ภาษาไทยที่เพี้ยนให้กลับเป็นคำภาษาอังกฤษที่เหมาะสมโดยอัตโนมัติ
+// ทำความสะอาดคำศัพท์เฉพาะทางในข้อความภาษาไทยให้ถูกต้องตามมาตรฐานโปเกมอน ไม่ทับศัพท์เพี้ยน
 function normalizeEnTermsInThai(str){
   if(!str)return'';
   let s=String(str);
@@ -594,54 +643,27 @@ function normalizeEnTermsInThai(str){
     [/อีเทอร์นาแมกซ์/g,'Eternamax']
   ];
   for(const [re,rep] of rules)s=s.replace(re,rep);
-  return s;
+  return s.replace(/\s+/g,' ').trim();
 }
 
-function enToThPhonetic(en){
-  if(!en)return'';
-  const k=en.toLowerCase().trim();
-  if(EN_KEEP_TERMS[k])return EN_KEEP_TERMS[k];
-  if(TH_PK[k])return TH_PK[k];
-  const base=getBaseSpeciesSlug(k);
-  if(TH_PK[base])return TH_PK[base];
-  if(PC[k]!=null)return PC[k];
-  return PC[k]=enToThPhonetic0(k);
-}
-function enToThPhonetic0(k){
-  const clean=k.toLowerCase().trim();
-  if(EN_KEEP_TERMS[clean])return EN_KEEP_TERMS[clean];
-  const tokens=clean.split(/[\s_]+/);
-  if(tokens.length>1){
-    return tokens.map(tok=>EN_KEEP_TERMS[tok]||enToThPhonetic0(tok)).join(' ');
-  }
-  let s=clean.replace(/[-_]+/g,' ').trim();
-  const sylRules=[
-    [/tion/g,'ชัน'],[/sion/g,'ชัน'],[/ous/g,'อัส'],[/ious/g,'เอียส'],
-    [/sh/g,'ช'],[/ch/g,'ช'],[/th/g,'ธ'],[/ph/g,'ฟ'],[/qu/g,'คว'],[/ck/g,'ค'],[/gh/g,''],
-    [/ee/g,'อี'],[/oo/g,'อู'],[/ea/g,'อี'],[/ai/g,'เอ'],[/ay/g,'เอ'],[/ei/g,'เอ'],[/ey/g,'เอย์'],
-    [/ou/g,'เอา'],[/ow/g,'าว'],[/au/g,'ออ'],[/aw/g,'ออ'],[/oa/g,'โอ'],[/oi/g,'อย'],[/oy/g,'อย'],
-    [/ia/g,'เอีย'],[/io/g,'อิโอ'],[/eo/g,'อีโอ'],[/ur/g,'เออร์'],[/er/g,'เออร์'],[/ir/g,'เออร์'],[/or/g,'ออร์'],[/ar/g,'อาร์'],
-    [/a/g,'า'],[/e/g,'เ'],[/i/g,'ิ'],[/o/g,'โ'],[/u/g,'ุ'],[/y/g,'ี'],
-    [/b/g,'บ'],[/c/g,'ค'],[/d/g,'ด'],[/f/g,'ฟ'],[/g/g,'ก'],[/h/g,'ฮ'],[/j/g,'จ'],[/k/g,'ค'],
-    [/l/g,'ล'],[/m/g,'ม'],[/n/g,'น'],[/p/g,'พ'],[/r/g,'ร'],[/s/g,'ซ'],[/t/g,'ท'],[/v/g,'ว'],[/w/g,'ว'],[/x/g,'กซ์'],[/z/g,'ซ']
-  ];
-  for(const [re,rep] of sylRules)s=s.replace(re,rep);
-  s=s.replace(/([ก-ฮ])([เแโไใ])/g,'$2$1');
-  s=s.replace(/(^|\s|[เแโไใ])([าิีึืุู])/g,'$1อ$2');
-  s=s.replace(/\s+/g,' ').trim();
-  return s;
-}
-
-const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const cap=s=>s.replace(/(^|-)\w/g,m=>m.toUpperCase().replace('-',' ')).trim();
-const chip=t=>`<span class="t" style="background:${TY[t][1]}">${TY[t][0]}</span>`;
+const cap=s=>String(s||'').replace(/(^|-|_)\w/g,m=>m.toUpperCase().replace(/[-_]/g,' ')).trim();
+const chip=t=>{const x=getTy(t);return `<span class="t" style="background:${x[1]}">${x[0]}</span>`};
 let N=BASE_SLUGS.slice(),saved=ld('pk_saved',[]),onlySaved=false,cur=0,shiny=false,cards=[];
 const mem={};
 const J=u=>mem[u]||(mem[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete mem[u];throw e}));
-let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
+let tt;const toast=m=>{const t=$('#toast');if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 
-const thNameByEn=en=>en?enToThPhonetic(en):'';
+// คืนชื่อโปเกมอนภาษาไทยอย่างเป็นทางการ
+const thNameByEn=en=>{
+  if(!en)return'';
+  const k=en.toLowerCase().trim();
+  if(TH_PK[k])return TH_PK[k];
+  const base=getBaseSpeciesSlug(k);
+  if(TH_PK[base])return TH_PK[base];
+  return cap(base);
+};
 const enNameBySlug=en=>{
   if(!en)return'';
   const base=getBaseSpeciesSlug(en);
@@ -672,8 +694,137 @@ function matchPokemonQuery(i,qRaw){
   return false;
 }
 
-// ---------- หน้ารวม: แสดงโปเกมอนทั้งหมด ----------
-$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span class="th-nm"></span><em class="en-nm"></em></button>`}).join('');
+// =========================================================================================
+// ระบบเสียงร้องของโปเกมอนทุกตัว (รองรับครบทั้ง 1,025 ตัว + ร่างพิเศษ + ทั้ง OGG และ MP3 บน iOS/Android)
+// =========================================================================================
+let sharedCryAudio=null,cryTok=0,activeCryBtn=null,cryTimer=0;
+
+function getSharedCryAudio(){
+  if(!sharedCryAudio){
+    sharedCryAudio=document.createElement('audio');
+    sharedCryAudio.setAttribute('playsinline','');
+    sharedCryAudio.setAttribute('webkit-playsinline','');
+    sharedCryAudio.preload='auto';
+  }
+  return sharedCryAudio;
+}
+
+function clearCryVisuals(){
+  if(activeCryBtn){
+    activeCryBtn.classList.remove('playing');
+    activeCryBtn=null;
+  }
+  const art=$('#art');
+  if(art)art.classList.remove('crying');
+}
+
+function stopCry(){
+  cryTok++;
+  clearTimeout(cryTimer);cryTimer=0;
+  if(sharedCryAudio){
+    sharedCryAudio.onplaying=sharedCryAudio.onended=sharedCryAudio.onerror=null;
+    try{sharedCryAudio.pause();sharedCryAudio.currentTime=0}catch(e){}
+  }
+  clearCryVisuals();
+}
+
+function getCryCandidateUrls({id,slug,pObj,mode='latest'}){
+  const urls=[];
+  const add=u=>{if(u&&!urls.includes(u))urls.push(u)};
+  const resolvedSlug=(slug||(pObj&&pObj.name)||(id>=1&&id<=MAX?N[id-1]:'')).toLowerCase().trim();
+  const baseSlug=getBaseSpeciesSlug(resolvedSlug);
+  const baseId=baseSlug&&N.indexOf(baseSlug)>=0?N.indexOf(baseSlug)+1:(pObj?.species?.url?+pObj.species.url.split('/').filter(Boolean).pop():id);
+  const targetId=(pObj&&pObj.id)||id||baseId;
+  const sdForm=toShowdownCrySlug(resolvedSlug);
+  const sdBase=toShowdownCrySlug(baseSlug);
+
+  if(mode==='legacy'){
+    if(CAN_PLAY_OGG){
+      add(pObj?.cries?.legacy);
+      if(baseId)add(`${CRY_OGG_LEGACY}${baseId}.ogg`);
+      add(pObj?.cries?.latest);
+      if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
+    }
+    if(sdBase)add(`${CRY_MP3_SD}${sdBase}.mp3`);
+    if(!CAN_PLAY_OGG){
+      add(pObj?.cries?.legacy);
+      if(baseId)add(`${CRY_OGG_LEGACY}${baseId}.ogg`);
+    }
+    return urls;
+  }
+
+  if(CAN_PLAY_OGG){
+    add(pObj?.cries?.latest);
+    if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
+    if(sdForm)add(`${CRY_MP3_SD}${sdForm}.mp3`);
+    if(sdBase&&sdBase!==sdForm)add(`${CRY_MP3_SD}${sdBase}.mp3`);
+    if(baseId&&baseId!==targetId)add(`${CRY_OGG_LATEST}${baseId}.ogg`);
+  }else{
+    // สำหรับ iOS / Safari ใช้ไฟล์ .mp3 เป็นลำดับแรกเพื่อความรวดเร็วและเล่นได้ทันที 100%
+    if(sdForm)add(`${CRY_MP3_SD}${sdForm}.mp3`);
+    if(sdBase&&sdBase!==sdForm)add(`${CRY_MP3_SD}${sdBase}.mp3`);
+    add(pObj?.cries?.latest);
+    if(targetId)add(`${CRY_OGG_LATEST}${targetId}.ogg`);
+  }
+  return urls;
+}
+
+function playPokemonCry({id=0,slug='',pObj=null,mode='latest',btn=null,onDone=null,quietFail=false}={}){
+  unlockVoiceEngine();
+  stopCry();
+  const tok=++cryTok;
+  const urls=getCryCandidateUrls({id,slug,pObj,mode});
+  const finish=(ok)=>{
+    if(tok!==cryTok)return;
+    clearTimeout(cryTimer);cryTimer=0;
+    clearCryVisuals();
+    if(!ok&&!quietFail)toast('ไม่สามารถเล่นเสียงร้องของโปเกมอนตัวนี้ได้');
+    if(typeof onDone==='function')onDone(ok);
+  };
+  if(!urls.length)return finish(false);
+
+  if(btn){
+    activeCryBtn=btn;
+    btn.classList.add('playing');
+  }
+  const art=$('#art');
+  if(art&&$('#dlg')?.open)art.classList.add('crying');
+
+  const a=getSharedCryAudio();
+  let idx=0;
+  const tryNext=()=>{
+    if(tok!==cryTok)return;
+    if(idx>=urls.length)return finish(false);
+    const url=urls[idx++];
+    a.onplaying=a.onended=a.onerror=null;
+    clearTimeout(cryTimer);
+    let advanced=false;
+    const next=()=>{
+      if(advanced||tok!==cryTok)return;
+      advanced=true;
+      clearTimeout(cryTimer);
+      tryNext();
+    };
+    cryTimer=setTimeout(next,4500);
+    a.onplaying=()=>{
+      clearTimeout(cryTimer);
+      cryTimer=setTimeout(()=>finish(true),6000);
+    };
+    a.onended=()=>finish(true);
+    a.onerror=next;
+    try{
+      a.src=url;
+      a.volume=1;
+      a.playbackRate=1;
+      const p=a.play();
+      if(p&&p.catch)p.catch(next);
+    }catch(e){next()}
+  };
+  tryNext();
+}
+
+// ---------- หน้ารวม: แสดงโปเกมอนทั้งหมดพร้อมปุ่มฟังเสียงร้องทุกตัว ----------
+$('#g').innerHTML=Array.from({length:MAX},(_,k)=>{const i=k+1;return `<button class="c" data-i="${i}"><span class="card-cry" role="button" tabindex="0" data-cry-id="${i}" title="ฟังเสียงร้องของโปเกมอน" aria-label="ฟังเสียงร้อง">🔊</span><img loading="lazy" decoding="async" src="${SP}${i}.png" alt=""><small>#${String(i).padStart(4,'0')}</small><span class="th-nm"></span><em class="en-nm"></em></button>`}).join('');
 cards=[...document.querySelectorAll('.c')];
 function names(){
   cards.forEach((c,k)=>{
@@ -695,7 +846,18 @@ function filt(){
   $('#cnt').textContent=`แสดง ${n} จาก ${MAX} ตัว${onlySaved?' (เฉพาะที่บันทึกไว้)':''}`;
 }
 $('#q').addEventListener('input',filt);
-$('#g').addEventListener('click',e=>{const c=e.target.closest('.c');if(c)show(+c.dataset.i)});
+$('#g').addEventListener('click',e=>{
+  const cryEl=e.target.closest('[data-cry-id]');
+  if(cryEl){
+    e.stopPropagation();
+    const cid=+cryEl.dataset.cryId;
+    stopVoice();
+    playPokemonCry({id:cid,slug:N[cid-1]||'',btn:cryEl});
+    return;
+  }
+  const c=e.target.closest('.c');
+  if(c)show(+c.dataset.i);
+});
 $('#bSaved').onclick=()=>{onlySaved=!onlySaved;$('#bSaved').style.background=onlySaved?'#b45309':'';tab('grid');filt()};
 function cnt(){$('#nS').textContent=saved.length}
 (async()=>{
@@ -714,6 +876,7 @@ cnt();
 // ---------- แถบเมนู ----------
 function tab(t){
   if(t!='scan')stopCam();
+  stopCry();
   ['grid','scan','cmp'].forEach(x=>$('#'+x).hidden=x!=t);
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
   if(t=='cmp')renderCmpSlots();
@@ -721,7 +884,7 @@ function tab(t){
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 
-// ---------- พจนานุกรมคำศัพท์ภาษาไทยทันที & ชื่อภาค / ชื่อท่า / ชื่อความสามารถพิเศษภาษาอังกฤษ ----------
+// ---------- พจนานุกรมคำศัพท์ร่าง/ฟอร์ม และชื่อภาค / ชื่อท่า / ชื่อความสามารถพิเศษ ----------
 const FT={
   mega:'Mega',gmax:'Gigantamax',alola:'อโลลา',galar:'กาลาร์',hisui:'ฮิซุย',paldea:'พาลเดีย',primal:'Primal',
   x:'X',y:'Y',z:'Z',origin:'ออริจิน',therian:'สัตว์ศักดิ์สิทธิ์',incarnate:'ร่างอวตาร',
@@ -748,7 +911,12 @@ const FT={
   family:'ครอบครัว',of:'',four:'4 ตัว',three:'3 ตัว',two:'2 ข้อ',segment:'ปล้อง',
   gulping:'คาบปลา',gorging:'คาบพิคาชู',key:'กุญแจ',mode:'โหมด',build:'รูปแบบ',
   sprinting:'วิ่งเต็มฝีเท้า',swimming:'ว่ายน้ำ',gliding:'ร่อนเวหา',limited:'จำกัดพลัง',
-  apex:'จ้าวเวหา',ultimate:'ขั้นสุดยอด',combat:'ต่อสู้',blaze:'เปลวเพลิง',aqua:'สายน้ำ'
+  apex:'จ้าวเวหา',ultimate:'ขั้นสุดยอด',combat:'ต่อสู้',blaze:'เปลวเพลิง',aqua:'สายน้ำ',
+  'antique':'ของแท้โบราณ','phony':'ของเลียนแบบ','artisan':'งานฝีมือชั้นครู','counterfeit':'ของเลียนแบบ',
+  'masterpiece':'ชั้นเลิศ','unremarkable':'ธรรมดา','bobsled':'เลื่อนหิมะ','sun':'ตะวัน','rain':'สายฝน','snowy':'หิมะ',
+  '10-percent':'10%','50-percent':'50%','natural':'ธรรมชาติ','heart':'หัวใจ','star':'ดวงดาว',
+  'diamond':'เพชร','debutante':'คุณหนู','matron':'คุณนาย','dandy':'เจ้าสำอาง','la-reine':'ราชินี',
+  'kabuki':'คาบูกิ','pharaoh':'ฟาโรห์','mane':'แผงคอ','wings':'ปีก'
 };
 const fname=(n,sp)=>{
   const r=n.replace(sp,'').replace(/^-/,'');
@@ -758,7 +926,7 @@ const fname=(n,sp)=>{
   const out=r.split('-').map(w=>{
     if(FT[w]!=null)return FT[w];
     if(/^[a-z]$/.test(w))return w.toUpperCase();
-    return enToThPhonetic(w);
+    return cap(w);
   }).filter(Boolean).join(' ');
   return normalizeEnTermsInThai(out)||'ร่างปกติ';
 };
@@ -813,7 +981,7 @@ const AB_EN_SPECIAL={
 };
 const abTh=en=>AB_EN_SPECIAL[en]||cap(en);
 
-// พจนานุกรมคำอธิบายความสามารถพิเศษภาษาไทยทันที (ชื่อความสามารถเป็นอังกฤษ คำอธิบายเป็นไทย)
+// พจนานุกรมคำอธิบายความสามารถพิเศษภาษาไทย
 const AB_DESC_TH={
   overgrow:'เมื่อพลังชีวิตลดลงต่ำกว่า 1 ใน 3 พลังโจมตีของท่าธาตุหญ้าจะเพิ่มขึ้น 1.5 เท่า',
   blaze:'เมื่อพลังชีวิตลดลงต่ำกว่า 1 ใน 3 พลังโจมตีของท่าธาตุไฟจะเพิ่มขึ้น 1.5 เท่า',
@@ -872,60 +1040,221 @@ function abDescTh(en,isHidden){
     :`ความสามารถพิเศษประจำตัวของ ${abTh(en)} ช่วยเสริมศักยภาพในการต่อสู้และการปรับตัวเข้ากับสภาพแวดล้อม`);
 }
 
-// พจนานุกรมคำศัพท์หมวดหมู่สายพันธุ์โปเกมอนภาษาไทย (คงศัพท์เฉพาะภาษาอังกฤษที่เหมาะสม)
-const GENUS_WORDS={
-  seed:'เมล็ดพืช',lizard:'กิ้งก่า',flame:'เปลวไฟ',tiny:'ตัวน้อย',turtle:'เต่า',shellfish:'หอยมีเปลือก',
-  worm:'หนอน',cocoon:'ดักแด้',hairy:'ขนปุย',bug:'แมลง',poison:'พิษ',bee:'ผึ้ง',bird:'นก',mouse:'หนู',
-  snake:'งู',cobra:'งูเห่า',drill:'สว่าน',fairy:'ภูต',fox:'จิ้งจอก',balloon:'บอลลูน',bat:'ค้างคาว',
-  weed:'วัชพืช',flower:'ดอกไม้',mushroom:'เห็ด',insect:'แมลงปีกแข็ง',mole:'ตัวตุ่น',scratch:'แมวข่วน',
-  cat:'แมว',duck:'เป็ด',pig:'หมู',monkey:'ลิง',puppy:'ลูกสุนัข',legendary:'ในตำนาน',tadpole:'ลูกอ๊อด',
-  psi:'PSI',dna:'DNA',eon:'Eon',prism:'Prism',paradox:'Paradox',
-  superpower:'จอมพลัง',flycatcher:'กินแมลง',jellyfish:'แมงกะพรุน',rock:'ศิลา',
-  megaton:'เมกะตัน',fire:'อัคคี',horse:'อาชา',dopey:'เหม่อลอย',hermit:'ปูเสฉวน',crab:'ปู',
-  magnet:'แม่เหล็ก',wild:'ป่า',twin:'แฝด',sea:'ทะเล',lion:'สิงโต',sludge:'โคลนพิษ',bivalve:'หอยสองฝา',
-  gas:'แก๊สพิษ',shadow:'เงา',hypnosis:'สะกดจิต',river:'แม่น้ำ',pincer:'ก้ามหนีบ',ball:'ทรงกลม',
-  egg:'ไข่',coconut:'มะพร้าว',lonely:'โดดเดี่ยว',bone:'กระดูก',keeper:'ผู้พิทักษ์',kicking:'นักเตะ',
-  punching:'นักชก',licking:'ลิ้นยาว',spikes:'หนามแหลม',vine:'เถาวัลย์',parent:'คุณแม่',dragon:'มังกร',
-  goldfish:'ปลาทอง',star:'ดวงดาว',shape:'รูปทรง',mysterious:'ลึกลับ',barrier:'กำแพงจิต',mantis:'ตั๊กแตนตำข้าว',
-  human:'คล้ายมนุษย์',electric:'ไฟฟ้า',spitfire:'พ่นไฟ',stag:'ด้วงกว่าง',beetle:'ด้วง',bull:'กระทิง',
-  fish:'ปลา',atrocious:'ดุร้าย',transport:'พาหนะ',transform:'แปลงร่าง',evolution:'วิวัฒนาการ',
-  bubble:'ฟองสบู่',jet:'ความเร็วสูง',lightning:'สายฟ้า',virtual:'Virtual',spiral:'เปลือกหอยวน',
-  fossil:'ฟอสซิลโบราณ',sleeping:'จอมหลับ',freeze:'เยือกแข็ง',genetic:'พันธุกรรม',new:'สายพันธุ์ใหม่',
-  species:'ลึกลับ',leaf:'ใบไม้',herb:'สมุนไพร',wool:'ขนแกะ',light:'แสงสว่าง',bell:'กระดิ่ง',
-  sun:'ดวงอาทิตย์',moon:'จันทรา',darkness:'ความมืด',iron:'เหล็กกล้า',armor:'เกราะเหล็ก',
-  bear:'หมี',ice:'น้ำแข็ง',snow:'หิมะ',hound:'สุนัขล่าเนื้อ',dark:'ความมืดมิด',king:'ราชา',
-  queen:'ราชินี',knight:'อัศวิน',sword:'ดาบ',shield:'โล่',wolf:'หมาป่า',foxes:'จิ้งจอก',
-  owl:'นกฮูก',crow:'อีกา',frog:'กบ',toad:'คางคก',spider:'แมงมุม',ant:'มด',shark:'ฉลาม',whale:'วาฬ',
-  dolphin:'โลมา',penguin:'เพนกวิน',seal:'แมวน้ำ',walrus:'วอลรัส',deer:'กวาง',rabbit:'กระต่าย',
-  dog:'สุนัข',lioncub:'ลูกสิงโต',tiger:'เสือ',panda:'แพนด้า',koala:'โคอาลา',sloth:'สลอธ',
-  crocodile:'จระเข้',hippo:'ฮิปโป',elephant:'ช้าง',rhino:'แรด',giraffe:'ยีราฟ',camel:'อูฐ',
-  sheep:'แกะ',cow:'วัว',chicken:'ไก่',eagle:'อินทรี',hawk:'เหยี่ยว',falcon:'เหยี่ยวเวหา',
-  swan:'หงส์',pelican:'นกกระทุง',flamingos:'ฟลามิงโก',apple:'แอปเปิล',cake:'ขนมเค้ก',cream:'ครีม',
-  tea:'ชา',lamp:'ตะเกียง',candle:'เทียน',gear:'ฟันเฟือง',magnetism:'แม่เหล็กไฟฟ้า',crystal:'ผลึกแก้ว',
-  meteorite:'อุกกาบาต',comet:'ดาวหาง',continent:'ทวีป',ocean:'มหาสมุทร',sky:'ท้องนภา',
-  time:'กาลเวลา',space:'มิติอวกาศ',antimatter:'ปฏิสสาร',alpha:'ผู้สร้างสรรพสิ่ง',victory:'แห่งชัยชนะ',
-  'tiny turtle':'เต่าน้อย','sea lion':'สิงโตทะเล','hermit crab':'ปูเสฉวน','wild duck':'เป็ดป่า',
-  'poison gas':'แก๊สพิษ','new species':'สายพันธุ์ใหม่','sky high':'ท้องนภา','deep sea':'ทะเลลึก',
-  aurora:'แสงเหนือ',rainbow:'สายรุ้ง',diving:'ดำน้ำ',temporal:'กาลเวลา',spatial:'มิติอวกาศ',
-  renegade:'ผู้ทรยศ',creation:'ผู้สร้างสรรพสิ่ง',embrace:'โอบกอด',aura:'Aura',
-  ninja:'นินจา',disguise:'ปลอมตัว',stealth:'ล่องหน'
+// พจนานุกรมหมวดหมู่สายพันธุ์โปเกมอนภาษาไทยฉบับสมบูรณ์ (Genera)
+const GENUS_EXACT={
+  seed:'เมล็ดพืช',lizard:'กิ้งก่า',flame:'เปลวไฟ','tiny turtle':'เต่าน้อย',turtle:'เต่า',
+  shellfish:'หอยมีเปลือก',worm:'หนอน',cocoon:'ดักแด้',butterfly:'ผีเสื้อ','hairy bug':'แมลงขนปุย',
+  'poison bee':'ผึ้งพิษ','tiny bird':'นกตัวน้อย',bird:'นก',mouse:'หนู',beak:'จะงอยปาก',
+  snake:'งู',cobra:'งูเห่า','poison pin':'เข็มพิษ',drill:'สว่าน',fairy:'ภูต',
+  fox:'จิ้งจอก',balloon:'บอลลูน',bat:'ค้างคาว',weed:'วัชพืช',flower:'ดอกไม้',
+  mushroom:'เห็ด',insect:'แมลง','poison moth':'ผีเสื้อกลางคืนพิษ',mole:'ตัวตุ่น','scratch cat':'แมวข่วน',
+  'classy cat':'แมวผู้ดี',duck:'เป็ด','pig monkey':'ลิงหมู',puppy:'ลูกสุนัข',legendary:'ในตำนาน',
+  tadpole:'ลูกอ๊อด',psi:'พลังจิต PSI',superpower:'จอมพลัง',flycatcher:'ดักจับแมลง',jellyfish:'แมงกะพรุน',
+  rock:'ศิลา',megaton:'เมกะตัน','fire horse':'ม้าเพลิง',dopey:'เหม่อลอย','hermit crab':'ปูเสฉวน',
+  magnet:'แม่เหล็ก','wild duck':'เป็ดป่า','twin bird':'นกแฝด','triple bird':'นกสามหัว','sea lion':'สิงโตทะเล',
+  sludge:'โคลนพิษ',bivalve:'หอยสองฝา',gas:'แก๊สพิษ',shadow:'เงา','rock snake':'งูศิลา',
+  hypnosis:'สะกดจิต','river crab':'ปูแม่น้ำ',pincer:'ก้ามหนีบ',ball:'ทรงกลม',egg:'ไข่',
+  coconut:'มะพร้าว',lonely:'โดดเดี่ยว','bone keeper':'ผู้พิทักษ์กระดูก',kicking:'นักเตะ',punching:'นักชก',
+  licking:'ลิ้นยาว','poison gas':'แก๊สพิษ',spikes:'หนามแหลม',vine:'เถาวัลย์',parent:'คุณแม่',
+  dragon:'มังกร',goldfish:'ปลาทอง','star shape':'รูปดาว',mysterious:'ลึกลับ',barrier:'กำแพงพลังจิต',
+  mantis:'ตั๊กแตนตำข้าว','human shape':'คล้ายมนุษย์',electric:'ไฟฟ้า',spitfire:'พ่นไฟ','stag beetle':'ด้วงกว่าง',
+  'wild bull':'กระทิงป่า',fish:'ปลา',atrocious:'ดุร้าย',transport:'พาหนะ',transform:'แปลงร่าง',
+  evolution:'วิวัฒนาการ','bubble jet':'ไอพ่นฟองสบู่',lightning:'สายฟ้า',virtual:'เสมือนจริง (Virtual)',spiral:'เปลือกหอยวน',
+  fossil:'ฟอสซิลโบราณ',sleeping:'จอมหลับ',freeze:'เยือกแข็ง',genetic:'พันธุกรรม','new species':'สายพันธุ์ใหม่',
+  leaf:'ใบไม้',herb:'สมุนไพร','fire mouse':'หนูไฟ','big jaw':'ขากรรไกรใหญ่',scout:'ลาดตระเวน',
+  'long body':'ลำตัวยาว',owl:'นกฮูก','five star':'ห้าดาว','string spit':'พ่นใย','long leg':'ขายาว',
+  angler:'ปลาตกเบ็ด',light:'แสงสว่าง','tiny mouse':'หนูน้อย','spike ball':'ลูกบอลหนาม',
+  happiness:'ความสุข',mystic:'ลี้ลับ',wool:'ขนแกะ',sun:'ดวงอาทิตย์',
+  'aqua mouse':'หนูน้ำ','aqua rabbit':'กระต่ายน้ำ',imitation:'เลียนแบบ',frog:'กบ',cottonweed:'ปุยฝ้าย',
+  'long tail':'หางยาว',sunflora:'ดอกทานตะวัน','clear wing':'ปีกใส','water fish':'ปลาน้ำจืด','moonlight':'แสงจันทร์',
+  darkness:'ความมืด',royal:'ราชวงศ์',screech:'เสียงหวีดร้อง',symbol:'สัญลักษณ์',patient:'อดทน',
+  'long neck':'คอยาว',bagworm:'หนอนปลอก','land snake':'งูดิน','fly scorpion':'แมงป่องบิน','iron snake':'งูเหล็ก',
+  mold:'เชื้อรา','single horn':'เขาเดี่ยว','sharp claw':'กรงเล็บคม','little bear':'ลูกหมี',hibernator:'จำศีล',
+  lava:'ลาวา',pig:'หมู',swine:'หมูป่า',coral:'ปะการัง',jet:'ความเร็วสูง',
+  delivery:'ส่งของ',kite:'ว่าว',armor:'เกราะเหล็ก',dark:'ความมืดมิด','long nose':'จมูกยาว',
+  'big horn':'เขาใหญ่',painter:'จิตรกร',scuffle:'ต่อสู้',handstand:'ยืนกลับหัว',kiss:'จุมพิต',
+  'live coal':'ถ่านคุไฟ','milk cow':'วัวนม',thunder:'สายฟ้า',aurora:'แสงเหนือ','rock skin':'ผิวศิลา',
+  'hard shell':'เปลือกแข็ง',diving:'ดำน้ำ',rainbow:'สายรุ้ง','time travel':'ข้ามกาลเวลา',
+  'wood gecko':'ตุ๊กแกป่า',chick:'ลูกเจี๊ยบ','young fowl':'ไก่รุ่น',blaze:'เปลวเพลิง','mud fish':'ปลาโคลน',
+  bite:'กัดขย้ำ',tiny:'ตัวน้อย',rush:'พุ่งชน',wing:'ปีก','water weed':'สาหร่ายน้ำ',
+  jolly:'ร่าเริง',carefree:'ไร้กังวล',acorn:'ลูกโอ๊ก',wily:'เจ้าเล่ห์',wicked:'ชั่วร้าย',
+  'tiny swallow':'นกนางแอ่นน้อย',swallow:'นกนางแอ่น',seagull:'นกนางนวล','water bird':'นกน้ำ',feeling:'รับรู้ความรู้สึก',
+  emotion:'อารมณ์',embrace:'โอบกอด','pond skater':'จิงโจ้น้ำ',eyeball:'ลูกตา',
+  slacker:'เกียจคร้าน','wild monkey':'ลิงป่า',lazy:'จอมขี้เกียจ',trainee:'ฝึกหัด',ninja:'นินจา',
+  shed:'ลอกคราบ',whisper:'กระซิบ','big voice':'เสียงดัง',loud:'เสียงกึกก้อง',guts:'ใจสู้',
+  'arm thrust':'ฝ่ามือพิฆาต','polka dot':'ลายจุด',compass:'เข็มทิศ',kitten:'ลูกแมว',prim:'เจ้าระเบียบ',
+  deceiver:'จอมหลอกลวง','iron armor':'เกราะเหล็ก',meditate:'ทำสมาธิ',discharge:'ปล่อยประจุ',cheering:'ส่งเสียงเชียร์',
+  firefly:'หิ่งห้อย',thorn:'หนามกุหลาบ',stomach:'กระเพาะ','poison bag':'ถุงพิษ',savage:'ดุร้าย',
+  brutal:'โหดเหี้ยม','ball whale':'วาฬทรงกลม','float whale':'วาฬลอยตัว',numb:'เฉื่อยชา',eruption:'ปะทุ',
+  coal:'ถ่านหิน',bounce:'กระเด้ง',manipulate:'ชักใย','spot panda':'แพนด้าลายจุด','ant pit':'กับดักมด',
+  vibration:'คลื่นสั่นสะเทือน',cactus:'กระบองเพชร',scarecrow:'หุ่นไล่กา','cotton bird':'นกปุยฝ้าย',humming:'ฮัมเพลง',
+  'cat ferret':'พังพอนแมว','fang snake':'งูเขี้ยวพิษ',meteorite:'อุกกาบาต',whiskers:'หนวดยาว',ruffian:'อันธพาล',
+  rogue:'จอมโจร','clay doll':'ตุ๊กตาดินเผา','sea lily':'พลับพลึงทะเล',barnacle:'เพรียงหิน','old shrimp':'กุ้งโบราณ',
+  plate:'แผ่นเกราะ',tender:'อ่อนโยน',weather:'สภาพอากาศ','color swap':'เปลี่ยนสี',
+  puppet:'หุ่นเชิด',marionette:'หุ่นกระบอก',requiem:'บทสวดวิญญาณ',beckon:'กวักมือเรียก',fruit:'ผลไม้',
+  'wind chime':'กระดิ่งลม',disaster:'ภัยพิบัติ',bright:'สดใส','snow hat':'หมวกหิมะ',face:'ใบหน้า',
+  clap:'ปรบมือ','ball roll':'กลิ้งตัว','ice break':'ทลายน้ำแข็ง','deep sea':'ทะเลลึก',
+  'south sea':'ทะเลใต้',longevity:'อายุยืน',rendezvous:'นัดพบ','rock head':'หัวศิลา',endurance:'อดทน',
+  'iron ball':'ลูกตุ้มเหล็ก','iron claw':'กรงเล็บเหล็ก','iron leg':'ขาเหล็ก','rock peak':'ยอดผาศิลา',
+  iceberg:'ภูเขาน้ำแข็ง',iron:'เหล็กกล้า',eon:'นิรันดร์ (Eon)','sea basin':'แอ่งมหาสมุทร',continent:'ทวีป',
+  'sky high':'ท้องนภา',wish:'อธิษฐาน',dna:'พันธุกรรม DNA',
+  'tiny leaf':'ใบไม้น้อย',grove:'พุ่มไม้',chimp:'ลิงชิมแปนซี',playful:'ขี้เล่น',
+  penguin:'เพนกวิน',emperor:'จักรพรรดิ',starling:'นกกิ้งโครง',predator:'นักล่า',plump:'อ้วนกลม',
+  beaver:'บีเวอร์',cricket:'จิ้งหรีด',flash:'ประกายแสง',spark:'ประกายไฟ','gleam eyes':'นัยน์ตาเปล่งประกาย',
+  bud:'ดอกตูม',bouquet:'ช่อดอกไม้','head butt':'พุ่งชน',shield:'โล่ป้องกัน',
+  moth:'ผีเสื้อกลางคืน','tiny bee':'ผึ้งน้อย',beehive:'รังผึ้ง','ele squirrel':'กระรอกไฟฟ้า','sea weasel':'พังพอนทะเล',
+  cherry:'เชอร์รี',blossom:'ดอกไม้บาน','sea slug':'ทากทะเล',
+  blimp:'เรือเหาะ',rabbit:'กระต่าย',magical:'เวทมนตร์','big boss':'เจ้าพ่อ',catty:'เจ้าเล่ห์',
+  'tiger cat':'แมวเสือ',bell:'กระดิ่ง',skunk:'สกั๊งค์',bronze:'สัมฤทธิ์','bronze bell':'ระฆังสัมฤทธิ์',
+  bonsai:'บอนไซ',mime:'ละครใบ้',playhouse:'บ้านตุ๊กตา','music note':'โน้ตดนตรี',forbidden:'ต้องห้าม',
+  'land shark':'ฉลามบก',cave:'ถ้ำลึก',mach:'ความเร็วเหนือเสียง','big eater':'จอมตะกละ',emanation:'แผ่ออร่า',
+  aura:'คลื่นออร่า (Aura)',hippo:'ฮิปโป','heavyweight':'รุ่นเฮฟวีเวต',scorpion:'แมงป่อง','ogre scorpio':'แมงป่องยักษ์',
+  'toxic mouth':'ปากพิษ','wing fish':'ปลาปีกผีเสื้อ',neon:'นีออน',
+  'frost tree':'ต้นไม้น้ำแข็ง','magnet area':'สนามแม่เหล็ก',
+  thunderbolt:'สายฟ้าฟาด',blast:'ระเบิดเพลิง',jubilee:'เฉลิมฉลอง',
+  'fresh snow':'หิมะแรก','fang scorpio':'แมงป่องเขี้ยวพิษ','twin tusk':'งาคู่',blade:'ใบดาบ',
+  gripper:'ผู้ยึดจับ','snow land':'ดินแดนหิมะ',plasma:'พลาสมา',knowledge:'ความรู้',
+  willpower:'เจตจำนง',temporal:'กาลเวลา',spatial:'มิติอวกาศ','lava dome':'โดมลาวา',
+  colossal:'มหึมา',renegade:'ผู้ทรยศ',lunar:'จันทรา','sea drifter':'ผู้ล่องทะเล',seafaring:'นักเดินเรือ',
+  'pitch-black':'รัตติกาล',gratitude:'ความกตัญญู',alpha:'ผู้สร้างสรรพสิ่ง',
+  victory:'แห่งชัยชนะ','grass snake':'งูหญ้า','fire pig':'หมูไฟ','mega fire pig':'หมูไฟยักษ์',
+  'sea otter':'นากทะเล',discipline:'ฝึกวินัย',formidable:'น่าเกรงขาม',lookout:'เฝ้าระวัง',
+  loyal:'ซื่อสัตย์','big-hearted':'ใจกว้าง',devious:'เจ้าเล่ห์',cruel:'โหดเหี้ยม','grass monkey':'ลิงหญ้า',
+  'thorn monkey':'ลิงหนาม','high temp':'ความร้อนสูง',ember:'ถ่านไฟ',spray:'ละอองน้ำ',geyser:'น้ำพุร้อน',
+  'dream eater':'ผู้กินความฝัน',drowsing:'ง่วงซึม','tiny pigeon':'นกพิราบน้อย','wild pigeon':'นกพิราบป่า',proud:'หยิ่งทระนง',
+  electrified:'ประจุไฟฟ้า',mantle:'ชั้นหิน',ore:'แร่ดิบ',compressed:'อัดแน่น',
+  courting:'เกี้ยวพาราสี',subterranean:'ใต้พิภพ',hearing:'การได้ยิน',muscular:'กล้ามเนื้อแกร่ง',
+  judo:'ยูโด',karate:'คาราเต้',sewing:'ตัดเย็บ','leaf-wrapped':'ห่อใบไม้',
+  nurturing:'เลี้ยงดู',centipede:'ตะขาบ',curlipede:'ตะขาบม้วนตัว',megapede:'ตะขาบยักษ์','cotton puff':'ปุยฝ้าย',
+  windveiled:'สายลมคลุม',bulb:'หัวพืช',flowering:'ออกดอก',hostile:'ดุร้าย','desert croc':'จระเข้ทะเลทราย',
+  intimidation:'ข่มขู่',zen:'วิถีเซน','rock inn':'โรงแรมศิลา','stone home':'บ้านหิน',
+  shedding:'ลอกคราบ',hoodlum:'นักเลง',avianoid:'วิหคโบราณ',spirit:'วิญญาณ',coffin:'โลงศพ',
+  prototurtle:'เต่าดึกดำบรรพ์','first bird':'นกยุคแรกเริ่ม','trash bag':'ถุงขยะ','trash heap':'กองขยะ','tricky fox':'จิ้งจอกเจ้าเล่ห์',
+  'illusion fox':'จิ้งจอกมายา',chinchilla:'ชินชิลา',scarf:'ผ้าพันคอ',fixation:'จ้องเขม็ง',
+  'astral body':'กายทิพย์',cell:'เซลล์',mitosis:'แบ่งเซลล์',multiplying:'ทวีคูณ',
+  'white bird':'นกขาว','icy snow':'หิมะเยือกแข็ง',snowstorm:'พายุหิมะ',season:'ฤดูกาล',
+  'sky squirrel':'กระรอกเวหา',clamping:'หนีบแน่น',cavalry:'อัศวินม้าเหล็ก',floating:'ล่องลอย',
+  caring:'เอื้ออาทร',attaching:'เกาะติด',elespider:'แมงมุมไฟฟ้า','thorn seed':'เมล็ดหนาม','thorn pod':'ฝักหนาม',
+  gear:'ฟันเฟือง',elefish:'ปลาไหลไฟฟ้า',cerebral:'พลังสมอง',candle:'เทียนไข',lamp:'ตะเกียง',
+  luring:'ล่อวิญญาณ',tusk:'งาแหลม','axe jaw':'ขากรรไกรขวาน',chill:'เยือกเย็น',freezing:'เยือกแข็ง',
+  crystallizing:'ตกผลึก',snail:'หอยทาก','shell out':'สลัดเปลือก',trap:'กับดัก','martial arts':'ศิลปะการต่อสู้',
+  automaton:'หุ่นยนต์กลไก','sharp blade':'คมดาบ','sword blade':'ใบดาบ','bash buffalo':'กระทิงพุ่งชน',eaglet:'ลูกอินทรี',
+  valiant:'กล้าหาญ',diapered:'สวมผ้าอ้อม','bone vulture':'แร้งกระดูก',anteater:'ตัวกินมด','iron ant':'มดเหล็ก',
+  irate:'เกรี้ยวกราด',torch:'คบเพลิง',
+  'iron will':'เจตจำนงเหล็ก',cavern:'ถ้ำศิลา',grassland:'ทุ่งหญ้า',cyclone:'พายุหมุน',bolt:'สายฟ้า',
+  'vast white':'ขาวบริสุทธิ์','deep black':'ดำทมิฬ',abundance:'ความอุดมสมบูรณ์',boundary:'เขตแดน',colt:'ลูกม้า',
+  melody:'ท่วงทำนอง',paleozoic:'มหายุคพาลีโอโซอิก',
+  'spiny nut':'เกาลัดหนาม','spiny armor':'เกราะหนาม','bubble frog':'กบฟองสบู่',
+  digging:'ขุดดิน','tiny robin':'นกโรบินน้อย',scorching:'แผดเผา',scatterdust:'โปรยผง',
+  scale:'เกล็ดผีเสื้อ','lion cub':'ลูกสิงโต','single bloom':'ดอกไม้เดี่ยว',garden:'สวนดอกไม้',
+  mount:'พาหนะขี่',dauntless:'ไม่เกรงกลัว',poodle:'พุดเดิล',restraint:'ยับยั้งชั่งใจ',
+  sword:'ดาบ',perfume:'น้ำหอม',fragrance:'กลิ่นหอม',
+  'cotton candy':'สายไหม',meringue:'เมอแรงก์',revolving:'หมุนวน',overturning:'พลิกคว่ำ','two-handed':'สองมือ',
+  collective:'รวมร่าง','mock kelp':'สาหร่ายจำลอง',water:'สายน้ำ','big-jawed':'ขากรรไกรใหญ่','royal heir':'รัชทายาท',
+  despot:'จอมเผด็จการ',tundra:'ทุนดรา',attendant:'ผู้ติดตาม',wrestling:'มวยปล้ำ',antenna:'เสาอากาศ',
+  jewel:'อัญมณี','soft tissue':'เนื้อเยื่ออ่อน','key ring':'พวงกุญแจ',stump:'ตอไม้',
+  'elder tree':'ต้นไม้เฒ่า',pumpkin:'ฟักทอง','ice chunk':'ก้อนน้ำแข็ง','sound wave':'คลื่นเสียง',
+  life:'ชีวิต',destruction:'การทำลายล้าง',order:'ระเบียบสมดุล',mischief:'จอมซน',
+  djinn:'จินนี่',steam:'ไอน้ำ',
+  'grass quill':'ขนนกหญ้า','blade quill':'ขนนกใบมีด','arrow quill':'ขนนกลูกศร','fire cat':'แมวไฟ',
+  heel:'นักมวยปล้ำอธรรม','pop star':'ป๊อปสตาร์',soloist:'นักร้องเดี่ยว',woodpecker:'นกหัวขวาน',
+  cannon:'ปืนใหญ่',loitering:'เตร็ดเตร่',stakeout:'ซุ่มดู',larva:'ตัวอ่อน',battery:'แบตเตอรี่',
+  boxing:'นักมวย','woolly crab':'ปูขนปุย',dancing:'นักเต้น','bee fly':'แมลงวันผึ้ง',
+  wolf:'หมาป่า','small fry':'ปลาตัวเล็ก','brutal star':'ปลาดาวโหด',
+  'strong legs':'ขาแข็งแรง','draft horse':'ม้าลากจูง','water bubble':'ฟองน้ำ','sickle grass':'หญ้าเคียว','bloom sickle':'เคียวดอกไม้',
+  illuminating:'เรืองแสง','toxic lizard':'กิ้งก่าพิษ',flailing:'แกว่งแขน','strong arm':'แขนทรงพลัง',
+  'flower picker':'คนเก็บดอกไม้',sage:'ปราชญ์',teamwork:'ทำงานเป็นทีม','turn tail':'วิ่งหนี','hard scale':'เกล็ดแข็ง',
+  'sand heap':'กองทราย','sand castle':'ปราสาททราย','sea cucumber':'ปลิงทะเล',synthetic:'สังเคราะห์',meteor:'อุกกาบาต',
+  'blast turtle':'เต่าระเบิด','roly-poly':'ตัวม้วนกลม',disguise:'ปลอมตัว','gnash teeth':'กัดฟัน',
+  placid:'สงบนิ่ง','sea creeper':'สาหร่ายทะเล',scaly:'เกล็ดแข็ง','land spirit':'เทพผู้พิทักษ์เกาะ',nebula:'เนบิวลา',
+  protostar:'ดาวฤกษ์แรกเกิด',sunne:'สุริยัน',moone:'จันทรา',parasite:'ปรสิต',swollen:'กล้ามโต',
+  lissome:'เพรียวบาง',glowing:'ส่องแสง',launch:'ยิงจรวด','drawn sword':'ดาบชักออก',junkivore:'จอมเขมือบ',
+  prism:'ปริซึม',artificial:'จักรกลประดิษฐ์',gloomdweller:'ผู้อาศัยในเงามืด',rampart:'ป้อมปราการ',
+  fireworks:'ดอกไม้ไฟ',thunderclap:'เสียงฟ้าร้อง','hex nut':'น็อตหกเหลี่ยม',
+  beat:'จังหวะกลอง',drummer:'มือกลอง',soccer:'นักฟุตบอล',
+  striker:'กองหน้า','water lizard':'กิ้งก่าน้ำ','secret agent':'สายลับ',cheeky:'แก้มป่อง',greedy:'จอมตะกละ',
+  raven:'อีกาดำ',radome:'โดมเรดาร์','seven stars':'เจ็ดดาว',
+  cotton:'ปุยฝ้าย',sheep:'แกะ',snapping:'งับเหยื่อ',
+  'apple core':'แกนแอปเปิล','apple wing':'ปีกแอปเปิล','apple nectar':'น้ำหวานแอปเปิล',
+  'sand snake':'งูทราย',gulp:'กลืนเหยื่อ',skewer:'เสียบแทง',baby:'ทารก',
+  punk:'พังก์ร็อก',radiator:'แผงทำความร้อน',calm:'สงบนิ่ง',serene:'เยือกเย็น',silent:'เงียบสงบ',
+  wimpy:'ขี้ขลาด',bulk:'ร่างยักษ์',meowth:'แมวเหมียว',
+  comedian:'นักแสดงตลก',grudge:'อาฆาตแค้น',cream:'ครีมสด',
+  formation:'จัดขบวน',urchin:'เม่นทะเล','frost moth':'ผีเสื้อน้ำแข็ง',megalith:'หินยักษ์',
+  'two-sided':'สองบุคลิก',copperderm:'ช้างทองแดง',
+  lingering:'วนเวียน',caretaker:'ผู้ดูแล',stealth:'ล่องหน',warrior:'นักรบ',gigantic:'มหึมา',
+  wrestler:'นักมวยปล้ำ','forest monkey':'ลิงป่า','high speed':'ความเร็วสูง','dragon orb':'ลูกแก้วมังกร',
+  'wild horse':'ม้าป่า','swift horse':'ม้าฝีเท้าจัด',king:'ราชา',axe:'ขวาน',
+  peat:'ดินพรุ','big fin':'ครีบใหญ่','free climb':'นักปีนผา',pin:'เข็มพิษ','love-hate':'ความรักและความเกลียด',
+  'grass cat':'แมวหญ้า','fire croc':'จระเข้ไฟ',singer:'นักร้อง',duckling:'ลูกเป็ด',dancer:'นักเต้น',
+  hog:'หมู',grasshopper:'ตั๊กแตน',
+  'hands-on':'ลงมือทำ',couple:'คู่รัก',family:'ครอบครัว',
+  dog:'สุนัข',olive:'มะกอก',parakeet:'นกแก้ว','rock salt':'เกลือหิน',
+  'fire child':'เด็กน้อยแห่งไฟ','fire blades':'ดาบเพลิง','ele tadpole':'ลูกอ๊อดไฟฟ้า','ele frog':'กบไฟฟ้า',
+  'storm petrel':'นกนางแอ่นพายุ',frigatebird:'นกโจรสลัด',rascal:'จอมซน',boss:'หัวหน้าใหญ่',
+  'toxic mouse':'หนูพิษ','toxic monkey':'ลิงพิษ',tumbleweed:'วัชพืชกลิ้ง',woodear:'เห็ดหูหนู',
+  'ambush crab':'ปูดักซุ่ม',habanero:'พริกฮาบาเนโร','spicy pepper':'พริกเผ็ดร้อน',rolling:'กลิ้งตัว',
+  scarab:'ด้วงสคารับ',metalsmith:'ช่างตีเหล็ก',hammer:'ค้อนยักษ์',
+  'garden eel':'ปลาไหลสวน',dropping:'ทิ้งดิ่ง',dolphin:'โลมา',hero:'ฮีโร',
+  'single-cyl':'สูบเดียว','multi-cyl':'หลายสูบ',earthworm:'ไส้เดือนดิน',
+  ghost:'ผี',flamingo:'นกฟลามิงโก','terra whale':'วาฬบก',
+  jettison:'สลัดน้ำหนัก','big catfish':'ปลาดุกยักษ์',mimicry:'เลียนแบบ','spiny fish':'ปลาหนาม',
+  'big blade':'ดาบใหญ่',
+  paradox:'พาราด็อกซ์ (Paradox)','ice fin':'ครีบน้ำแข็ง','ice dragon':'มังกรน้ำแข็ง',
+  'coin chest':'หีบเหรียญ','coin hunter':'นักล่าเหรียญ',entity:'สิ่งมีชีวิตลึกลับ',
+  ruinous:'แห่งหายนะ','iron serpent':'อสรพิษเหล็ก','winged king':'ราชันมีปีก',
+  matcha:'มัทฉะ',retainer:'ผู้ติดตาม',mask:'หน้ากาก',alloy:'โลหะผสม',
+  'seven-headed':'เจ็ดหัว',tera:'เทรัสตัล (Tera)',subjugation:'ผู้บงการ'
+};
+
+const GENUS_WORD_TH={
+  tiny:'ตัวน้อย',little:'ตัวเล็ก',small:'ขนาดเล็ก',big:'ขนาดใหญ่',large:'ขนาดใหญ่',huge:'มหึมา',giant:'ยักษ์',
+  fire:'ไฟ',flame:'เปลวไฟ',water:'น้ำ',aqua:'สายน้ำ',ice:'น้ำแข็ง',snow:'หิมะ',frost:'เยือกแข็ง',
+  electric:'ไฟฟ้า',thunder:'สายฟ้า',lightning:'สายฟ้า',grass:'หญ้า',leaf:'ใบไม้',plant:'พืช',
+  rock:'ศิลา',stone:'หิน',iron:'เหล็ก',steel:'เหล็กกล้า',metal:'โลหะ',poison:'พิษ',toxic:'พิษร้าย',
+  dark:'ความมืด',shadow:'เงา',ghost:'ผี',spirit:'วิญญาณ',dragon:'มังกร',fairy:'ภูต',
+  psychic:'พลังจิต',magic:'เวทมนตร์',wild:'ป่า',sea:'ทะเล',ocean:'มหาสมุทร',river:'แม่น้ำ',
+  deep:'น้ำลึก',land:'บก',sky:'เวหา',wind:'สายลม',storm:'พายุ',sun:'สุริยัน',moon:'จันทรา',
+  star:'ดวงดาว',light:'แสงสว่าง',gold:'ทองคำ',silver:'เงิน',crystal:'ผลึกแก้ว',
+  bird:'นก',owl:'นกฮูก',duck:'เป็ด',swallow:'นกนางแอ่น',crow:'อีกา',eagle:'อินทรี',
+  cat:'แมว',dog:'สุนัข',puppy:'ลูกสุนัข',fox:'จิ้งจอก',wolf:'หมาป่า',bear:'หมี',
+  mouse:'หนู',rat:'หนู',rabbit:'กระต่าย',squirrel:'กระรอก',monkey:'ลิง',ape:'วานร',
+  pig:'หมู',boar:'หมูป่า',bull:'กระทิง',cow:'วัว',horse:'ม้า',deer:'กวาง',sheep:'แกะ',
+  snake:'งู',serpent:'อสรพิษ',lizard:'กิ้งก่า',gecko:'ตุ๊กแก',turtle:'เต่า',tortoise:'เต่าบก',
+  frog:'กบ',toad:'คางคก',fish:'ปลา',shark:'ฉลาม',whale:'วาฬ',dolphin:'โลมา',
+  crab:'ปู',shrimp:'กุ้ง',snail:'หอยทาก',shell:'เปลือกหอย',worm:'หนอน',bug:'แมลง',
+  bee:'ผึ้ง',ant:'มด',spider:'แมงมุม',scorpion:'แมงป่อง',beetle:'ด้วง',butterfly:'ผีเสื้อ',moth:'ผีเสื้อกลางคืน',
+  flower:'ดอกไม้',seed:'เมล็ดพืช',tree:'ต้นไม้',vine:'เถาวัลย์',mushroom:'เห็ด',
+  sword:'ดาบ',blade:'ใบดาบ',shield:'โล่',armor:'เกราะ',hammer:'ค้อน',cannon:'ปืนใหญ่',
+  ball:'ทรงกลม',bell:'กระดิ่ง',mask:'หน้ากาก',crown:'มงกุฎ',jewel:'อัญมณี',
+  king:'ราชา',queen:'ราชินี',knight:'อัศวิน',warrior:'นักรบ',ninja:'นินจา',
+  twin:'แฝด',single:'เดี่ยว',long:'ยาว',sharp:'คมกริบ',hard:'แข็งแกร่ง',soft:'อ่อนนุ่ม',
+  super:'จอมพลัง',royal:'ราชวงศ์',ancient:'โบราณ',new:'สายพันธุ์ใหม่',old:'ดึกดำบรรพ์'
 };
 
 function thaiGenus(p,s){
   const gObj=(s&&s.genera||[]).find(g=>g.language&&g.language.name==='en');
-  const firstType=p&&p.types&&p.types[0]?TY[p.types[0].type.name][0]:'';
+  const firstType=p&&p.types&&p.types[0]?getTy(p.types[0].type.name)[0]:'';
   if(!gObj||!gObj.genus)return firstType?`โปเกมอนธาตุ${firstType}`:'โปเกมอน';
   const raw=gObj.genus.replace(/\s*Pok[eé]mon$/i,'').trim().toLowerCase();
-  if(!raw)return 'โปเกมอน';
-  let body=GENUS_WORDS[raw];
-  if(!body){
-    body=raw.split(/[\s-]+/).map(w=>GENUS_WORDS[w]||EN_KEEP_TERMS[w]||enToThPhonetic(w)).filter(Boolean).join('');
+  if(!raw)return'โปเกมอน';
+  if(GENUS_EXACT[raw]){
+    const b=GENUS_EXACT[raw];
+    return normalizeEnTermsInThai('โปเกมอน'+(/^[A-Za-z0-9]/.test(b)?' ':'')+b);
   }
-  const sep=/^[A-Za-z0-9]/.test(body)?' ':'';
-  return normalizeEnTermsInThai('โปเกมอน'+sep+body);
+  const parts=raw.split(/[\s-]+/).filter(Boolean);
+  if(parts.length===2&&GENUS_WORD_TH[parts[0]]&&GENUS_WORD_TH[parts[1]]){
+    const body=GENUS_WORD_TH[parts[1]]+GENUS_WORD_TH[parts[0]];
+    return normalizeEnTermsInThai('โปเกมอน'+body);
+  }
+  const mapped=parts.map(w=>GENUS_WORD_TH[w]||GENUS_EXACT[w]||'').filter(Boolean);
+  if(mapped.length===parts.length){
+    return normalizeEnTermsInThai('โปเกมอน'+mapped.join(''));
+  }
+  return normalizeEnTermsInThai(`โปเกมอน (${cap(raw)})`);
 }
 
-// ---------- ระบบเรียกใช้ Gemini API พร้อม Exponential Backoff และหน่วยความจำสำรองสำหรับมือถือ ----------
+// ---------- ระบบเรียกใช้ Gemini API พร้อมหน่วยความจำสำรอง ----------
 let memKey='';
 const cleanKey=k=>String(k||'').replace(/[\s\u200B-\u200D\uFEFF"']+/g,'').trim();
 const getKey=()=>{
@@ -941,23 +1270,6 @@ const setKey=raw=>{
   try{if(k)sessionStorage.setItem('pk_key',k);else sessionStorage.removeItem('pk_key')}catch(e){}
   return k;
 };
-async function fetchWithBackoff(url,options,maxRetries=2){
-  let delay=1000;
-  for(let attempt=0;attempt<=maxRetries;attempt++){
-    const res=await fetch(url,options);
-    if(res.ok)return res;
-    if(res.status===429){
-      const errTxt=await res.clone().text().catch(()=>'');
-      if(/per day|daily|free_tier|limit:\s*0/i.test(errTxt))return res;
-    }
-    if((res.status===429||res.status>=500)&&attempt<maxRetries){
-      await new Promise(r=>setTimeout(r,delay));
-      delay*=2;
-      continue;
-    }
-    return res;
-  }
-}
 
 // =========================================================================================
 // ระบบเสียงบรรยายผู้หญิงเสียงเดียว (เร็ว เป็นธรรมชาติ อ่านข้อมูลสมุดภาพโปเกเด็ค รองรับมือถือทุกระบบ)
@@ -967,7 +1279,6 @@ let autoSpeak=ld('pk_autospeak',true);
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const TTS_RATE=isIOS?1.12:1.2;
 
-// ปลดล็อกระบบเสียงบน iOS Safari และเบราว์เซอร์มือถือเมื่อผู้ใช้แตะหน้าจอครั้งแรก
 let voiceUnlocked=false;
 function getSharedAudio(){
   if(!sharedTtsAudio){
@@ -980,14 +1291,18 @@ function getSharedAudio(){
 }
 function unlockVoiceEngine(){
   const a=getSharedAudio();
+  const c=getSharedCryAudio();
   if(!voiceUnlocked){
     voiceUnlocked=true;
-    try{
-      a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
-      a.volume=0;
-      const p=a.play();
-      if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.volume=1}).catch(()=>{a.volume=1});
-    }catch(e){a.volume=1}
+    const silentWav='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
+    [a,c].forEach(el=>{
+      try{
+        el.src=silentWav;
+        el.volume=0;
+        const p=el.play();
+        if(p&&p.then)p.then(()=>{el.pause();el.currentTime=0;el.volume=1}).catch(()=>{el.volume=1});
+      }catch(e){el.volume=1}
+    });
     if('speechSynthesis' in window){
       try{
         const u=new SpeechSynthesisUtterance('');
@@ -1001,10 +1316,12 @@ function unlockVoiceEngine(){
 
 function loadFemaleVoices(){
   if(!('speechSynthesis' in window))return;
-  const all=speechSynthesis.getVoices();
-  const th=all.filter(v=>/^th/i.test(v.lang));
-  const female=th.filter(v=>/female|woman|girl|premwadee|kanya|narisa|google|natural|neural/i.test(v.name)&&!/male|niwat|man|boy|pattara/i.test(v.name));
-  VOICES=female.length?female:(th.length?th:all);
+  try{
+    const all=speechSynthesis.getVoices();
+    const th=all.filter(v=>/^th/i.test(v.lang));
+    const female=th.filter(v=>/female|woman|girl|premwadee|kanya|narisa|google|natural|neural/i.test(v.name)&&!/male|niwat|man|boy|pattara/i.test(v.name));
+    VOICES=female.length?female:(th.length?th:all);
+  }catch(e){}
 }
 if('speechSynthesis' in window){
   loadFemaleVoices();
@@ -1038,7 +1355,8 @@ function stopVoice(){
 const ttsFemaleUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(t);
 
 function splitNaturalSentences(text,maxLen=160){
-  const clean=text.replace(/\s+/g,' ').trim();
+  const clean=String(text||'').replace(/\s+/g,' ').trim();
+  if(!clean)return[];
   const rawParts=clean.split(/(?<=[.!?])\s+|\s+(?=เมื่อ|โดย|หาก|นอกจากนี้|และ|ซึ่ง|ทำให้|ส่วน|ใน)/g).filter(Boolean);
   const out=[];
   let buf='';
@@ -1080,7 +1398,6 @@ function speakBrowserFemale(parts,tok,startIdx=0){
     if(speechSynthesis.paused)speechSynthesis.resume();
   }catch(e){}
 
-  // ป้องกัน speechSynthesis หยุดชะงักกลางคันบน Android/iOS เมื่ออ่านข้อความยาว
   clearInterval(ttsWatchdog);
   ttsWatchdog=setInterval(()=>{
     if(tok!==vTok)return clearInterval(ttsWatchdog);
@@ -1114,7 +1431,6 @@ function playFemaleChain(parts,tok,i){
     setVoiceUI(false,'อ่านจบแล้ว');
     return;
   }
-  // ใช้ Audio element ตัวเดิมที่ถูกปลดล็อกแล้วเพื่อให้เล่นต่อเนื่องทุกประโยคบน iOS/Android โดยไม่ถูกบล็อก
   const a=getSharedAudio();
   a.onplaying=a.onended=a.onerror=null;
   clearTimeout(ttsFallbackTimer);
@@ -1155,15 +1471,17 @@ function playFemaleChain(parts,tok,i){
 function startPokedexNarration(p,s){
   if(!p||!s)return;
   unlockVoiceEngine();
+  stopCry();
   stopVoice();
   const tok=vTok;
   setVoiceUI(true,'กำลังเริ่มอ่านข้อมูลสมุดภาพ...');
-  const entry=buildPokedexAnimeEntry(p,s);
+  const el=$('#dexEntryText');
+  const entry=(el&&el.textContent.trim())||buildPokedexAnimeEntry(p,s);
   const parts=splitNaturalSentences(entry,160);
   playFemaleChain(parts,tok,0);
 }
 
-const bars=p=>p.stats.map(x=>`<div class="sr"><em>${SN[x.stat.name]}</em><b>${x.base_stat}</b><div class="bar"><i style="width:${x.base_stat/2.55}%;background:hsl(${Math.min(x.base_stat,160)*.9},75%,50%)"></i></div></div>`).join('')+`<div class="sr"><em>รวมทั้งหมด</em><b>${p.stats.reduce((a,x)=>a+x.base_stat,0)}</b><span></span></div>`;
+const bars=p=>p.stats.map(x=>`<div class="sr"><em>${SN[x.stat.name]||cap(x.stat.name)}</em><b>${x.base_stat}</b><div class="bar"><i style="width:${x.base_stat/2.55}%;background:hsl(${Math.min(x.base_stat,160)*.9},75%,50%)"></i></div></div>`).join('')+`<div class="sr"><em>รวมทั้งหมด</em><b>${p.stats.reduce((a,x)=>a+x.base_stat,0)}</b><span></span></div>`;
 
 function weak(ts){
   const g={};
@@ -1217,15 +1535,25 @@ function getBattleRole(p){
 // บันทึกสมุดภาพโปเกเด็คฉบับการ์ตูนและเว็บทางการ
 const ANIME_DEX_TH={
   1:'ฟุชิกิดาเนะ โปเกมอนเมล็ดพืช บนหลังมีเมล็ดพันธุ์แปลกประหลาดฝังอยู่ตั้งแต่เกิด เมล็ดนี้จะดูดซับสารอาหารและเติบโตขึ้นพร้อมกับร่างกายของมัน สามารถฟาดแส้ด้วยท่า Vine Whip และยิงลำแสง Solar Beam ได้อย่างรุนแรง',
+  2:'ฟุชิกิโซ โปเกมอนเมล็ดพืช เมื่อดอกตูมบนหลังเริ่มเติบโตใหญ่ขึ้น มันจะไม่สามารถยืนสองขาได้อีกต่อไป และจะส่งกลิ่นหอมหวานออกมาเมื่อใกล้ถึงเวลาที่ดอกไม้จะบานเต็มที่',
+  3:'ฟุชิกิบานะ โปเกมอนเมล็ดพืช ดอกไม้ขนาดยักษ์บนหลังจะดูดซับแสงอาทิตย์เพื่อเปลี่ยนเป็นพลังงาน ทำให้เคลื่อนไหวได้กระฉับกระเฉงยิ่งขึ้นในวันที่แดดจ้า',
   4:'ฮิโตคาเงะ โปเกมอนกิ้งก่า เปลวไฟที่ปลายหางเป็นตัวบ่งบอกอารมณ์และพลังชีวิต หากแข็งแรงเปลวไฟจะลุกโชติช่วง สามารถพ่นลูกไฟร้อนแรงด้วยท่า Ember และ Flamethrower',
+  5:'ลิซาร์โดะ โปเกมอนเปลวไฟ มีนิสัยดุร้ายและชอบการต่อสู้ เมื่อตื่นเต้นจะสะบัดหางพ่นเปลวไฟสีขาวอมฟ้าที่ร้อนจัดเผาผลาญทุกสิ่งรอบตัว',
   6:'ลิซาร์ดอน โปเกมอนเปลวไฟ มันจะบินออกตามหาคู่ต่อสู้ที่แข็งแกร่งไปทั่วท้องฟ้า ลมหายใจอันร้อนแรงสามารถหลอมละลายก้อนหินขนาดใหญ่ได้ และปล่อยท่าโจมตีสุดทรงพลังอย่าง Flamethrower และ Fire Blast',
   7:'เซนิกาเมะ โปเกมอนเต่าน้อย เมื่อรู้สึกถึงอันตรายจะหดแขนขาเข้าไปในกระดองที่แข็งแกร่ง แล้วพ่นน้ำแรงดันสูงออกจากปากด้วยท่า Water Gun เพื่อโต้กลับอย่างแม่นยำ',
+  8:'คาเมล โปเกมอนเต่า หางที่ปกคลุมด้วยขนฟูหนาเป็นสัญลักษณ์แห่งอายุยืนยาว เมื่อว่ายน้ำจะใช้หูและหางช่วยทรงตัวและควบคุมทิศทางได้อย่างคล่องแคล่ว',
   9:'คาเม็กซ์ โปเกมอนหอยมีเปลือก ปืนใหญ่คู่บนกระดองสามารถยิงกระสุนน้ำแรงดันมหาศาลเจาะทะลุแผ่นเหล็กหนาได้ มีท่าไม้ตายอย่าง Hydro Pump ที่รุนแรงราวกับพายุคลื่นยักษ์',
+  12:'บัตเตอร์ฟรี โปเกมอนผีเสื้อ ปีกขนาดใหญ่เคลือบด้วยเกล็ดผงกันน้ำทำให้สามารถบินฝ่าสายฝนเพื่อออกหาน้ำหวานจากดอกไม้ได้แม้อยู่ห่างไกล',
+  18:'พีเจียต โปเกมอนนก สามารถกางปีกอันงดงามเพื่อข่มขู่ศัตรู และบินโฉบด้วยความเร็วสูงถึง 2 มัคเพื่อจับเหยื่อในน้ำได้อย่างแม่นยำ',
   25:'พิคาชู โปเกมอนหนู ถุงแก้มสีแดงทั้งสองข้างเป็นแหล่งกักเก็บพลังงานไฟฟ้า เมื่อโกรธหรือตื่นเต้นจะปล่อยกระแสไฟฟ้าแรงสูงออกมาผ่านท่า Thunderbolt และ Quick Attack',
   26:'ไรชู โปเกมอนหนู หางยาวของมันทำหน้าที่เป็นสายดินคอยระบายไฟฟ้าส่วนเกินลงสู่พื้นดิน เมื่อชาร์จไฟฟ้าเต็มที่หูทั้งสองข้างจะตั้งชันและปลดปล่อยท่า Thunder อันทรงพลัง',
+  38:'คิวคอน โปเกมอนจิ้งจอก มีสติปัญญาเฉลียวฉลาดและอาฆาตแรง เชื่อกันว่าหางทั้งเก้าเส้นบรรจุพลังลึกลับที่ทำให้มีอายุยืนยาวนับพันปี',
   39:'พูริน โปเกมอนบอลลูน ดวงตากลมโตเป็นประกายดึงดูดความสนใจของคู่ต่อสู้ ก่อนจะสูดลมหายใจเข้าเต็มปอดแล้วร้องเพลงกล่อมด้วยท่า Sing ทำให้ทุกคนที่ได้ยินหลับสนิททันที',
   52:'เนียส โปเกมอนแมวข่วน ชื่นชอบของที่ส่องแสงระยิบระยับเป็นพิเศษ มักออกเดินเตร่ในยามค่ำคืนเพื่อเก็บเหรียญที่ตกหล่น และจู่โจมอย่างว่องไวด้วยท่า Scratch และ Pay Day',
   54:'โคดัก โปเกมอนเป็ด มักมีอาการปวดหัวอยู่ตลอดเวลา ยิ่งปวดหัวรุนแรงขึ้นเท่าไร พลังจิตลึกลับที่หลับใหลอยู่ภายในจะยิ่งตื่นขึ้นและปลดปล่อยท่า Confusion หรือ Psychic ออกมาโดยไม่รู้ตัว',
+  59:'วินดี โปเกมอนในตำนาน วิ่งทะยานไปตามทุ่งหญ้าได้อย่างสง่างามดุจสายลม จนได้รับการยกย่องในตำนานโบราณว่าเป็นโปเกมอนศักดิ์สิทธิ์',
+  65:'ฟูดิน โปเกมอนพลังจิต PSI มีเซลล์สมองที่แบ่งตัวเพิ่มขึ้นอย่างต่อเนื่องจนมีความฉลาดล้ำเลิศเหนือซูเปอร์คอมพิวเตอร์ และเชี่ยวชาญการใช้พลังจิตขั้นสูง',
+  68:'ไคริกี โปเกมอนจอมพลัง แขนทั้งสี่ข้างสามารถออกหมัดได้รวดเร็วถึง 1,000 หมัดภายในเวลาเพียง 2 วินาที พร้อมแรงเหวี่ยงมหาศาล',
   94:'เก็งการ์ โปเกมอนเงา ชอบแอบซ่อนตัวอยู่ในเงามืดของเหยื่อในยามค่ำคืน ทำให้บรรยากาศรอบข้างเย็นยะเยือกลงฉับพลัน และโจมตีจากความมืดด้วยท่า Shadow Ball',
   130:'เกียราดอส โปเกมอนดุร้าย เมื่ออาละวาดขึ้นมาจะเผาผลาญทุกสิ่งที่ขวางหน้าจนราบคาบ พลังทำลายล้างมหาศาลจากท่า Hydro Pump และ Hyper Beam ทำให้เป็นที่หวาดกลัวไปทั่วท้องทะเล',
   131:'ลาพลาซ โปเกมอนพาหนะ มีสติปัญญาเฉลียวฉลาดและเข้าใจภาษามนุษย์ ชอบพาผู้คนและโปเกมอนข้ามทะเลไปบนหลังอย่างนุ่มนวล พร้อมควบคุมความเย็นด้วยท่า Ice Beam',
@@ -1234,26 +1562,100 @@ const ANIME_DEX_TH={
   149:'ไคริว โปเกมอนมังกร แม้จะมีรูปร่างใหญ่โตแต่บินรอบโลกได้ภายในเวลาเพียง 16 ชั่วโมง มีจิตใจอ่อนโยนคอยช่วยเหลือผู้ประสบภัยทางทะเล แต่เมื่อโกรธจะใช้ท่า Outrage และ Hyper Beam อย่างน่าเกรงขาม',
   150:'มิวทู โปเกมอนพันธุกรรม ถูกสร้างขึ้นจากการตัดต่อพันธุกรรมของมิว มีพลังจิตสูงส่งเหนือจินตนาการ สามารถบดขยี้คู่ต่อสู้ได้ในพริบตาด้วยท่า Psystrike และ Aura Sphere',
   151:'มิว โปเกมอนสายพันธุ์ใหม่ เชื่อกันว่ามียีนของโปเกมอนทุกชนิดอยู่ในร่างกาย สามารถใช้ท่าโจมตีได้แทบทุกท่า และปรากฏตัวเฉพาะต่อหน้าผู้ที่มีจิตใจบริสุทธิ์เท่านั้น',
+  196:'เอฟี โปเกมอนดวงอาทิตย์ ขนละเอียดทั่วตัวช่วยรับรู้การเปลี่ยนแปลงของกระแสลม ทำให้อ่านสภาพอากาศและการเคลื่อนไหวของคู่ต่อสู้ได้ล่วงหน้า',
+  197:'แบล็กกี โปเกมอนแสงจันทร์ เมื่ออาบแสงจันทร์ วงแหวนบนลำตัวจะส่องประกายเรืองแสงและปลุกพลังลึกลับให้ตื่นขึ้นในยามค่ำคืน',
+  212:'ฮัซซัม โปเกมอนก้ามหนีบ ร่างกายที่แข็งแกร่งดุจเหล็กกล้าไม่ได้รับผลกระทบจากการโจมตีธรรมดา ใช้ก้ามขนาดใหญ่ที่มีลวดลายคล้ายดวงตาข่มขู่และบดขยี้ศัตรู',
   248:'บันกิราส โปเกมอนเกราะเหล็ก ร่างกายที่หุ้มด้วยเกราะแข็งแกร่งทนทานต่อการโจมตีทุกรูปแบบ เมื่อออกอาละวาดสามารถถล่มภูเขาทั้งลูกให้เปลี่ยนรูปร่างได้ด้วยท่า Stone Edge และ Earthquake',
+  249:'ลูเกีย โปเกมอนดำน้ำ นอนหลับใหลอยู่ใต้ก้นทะเลลึกเพื่อสะกดพลังอันมหาศาล เพราะเพียงแค่กระพือปีกเบาๆ ก็สามารถก่อให้เกิดพายุรุนแรงนานถึง 40 วัน',
+  250:'โฮโอ โปเกมอนสายรุ้ง ขนเจ็ดสีที่ส่องประกายระยิบระยับเมื่อบินผ่านท้องฟ้า เชื่อกันว่าจะปรากฏตัวเฉพาะต่อหน้าเทรนเนอร์ที่มีจิตใจบริสุทธิ์เท่านั้น',
+  257:'บาชาโมะ โปเกมอนเปลวเพลิง เมื่อเผชิญหน้ากับคู่ต่อสู้ที่แข็งแกร่ง เปลวไฟอันร้อนแรงจะปะทุออกมาจากข้อมือและข้อเท้า พร้อมกระโดดข้ามตึกสูงได้อย่างง่ายดาย',
   282:'เซอร์ไนท์ โปเกมอนโอบกอด มีพลังในการมองเห็นอนาคตและยอมสละชีวิตเพื่อปกป้องเทรนเนอร์ที่รัก สามารถสร้างหลุมดำขนาดเล็กด้วยพลังจิตผ่านท่า Psychic และ Moonblast',
+  376:'เมทากรอส โปเกมอนขาเหล็ก เกิดจากการรวมร่างของเมแทงสองตัว ทำให้มีสมองถึงสี่ส่วนที่ประมวลผลได้รวดเร็วเหนือซูเปอร์คอมพิวเตอร์',
+  382:'ไคออกา โปเกมอนแอ่งมหาสมุทร ในตำนานเล่าว่าเป็นผู้ขยายอาณาเขตของท้องทะเลด้วยการเรียกเมฆฝนปกคลุมทั่วท้องฟ้าและก่อให้เกิดฝนตกหนักไม่หยุด',
+  383:'กราดอน โปเกมอนทวีป ในตำนานเล่าว่าเป็นผู้สร้างผืนแผ่นดินให้ขยายกว้างขึ้นด้วยการแผ่ความร้อนสูงจนระเหยน้ำทะเลให้เหือดแห้ง',
   384:'เรควอซา โปเกมอนท้องนภา อาศัยอยู่ในชั้นโอโซนเหนือเมฆมาหลายร้อยล้านปี คอยสงบศึกการปะทะกันระหว่างไคออกาและกราดอนด้วยท่า Dragon Ascent อันเกรียงไกร',
   445:'กาเบรียส โปเกมอนความเร็วสูง เมื่อพับลำตัวและยื่นปีกออกจะพุ่งทะยานด้วยความเร็วเหนือเสียงราวกับเครื่องบินเจ็ต โจมตีศัตรูอย่างเฉียบคมด้วยท่า Dragon Claw และ Earthquake',
-  448:'ลูคาริโอ โปเกมอนคลื่นพลัง สามารถตรวจจับและอ่านความรู้สึกของสิ่งมีชีวิตผ่านคลื่นออร่าได้จากระยะไกล รวบรวมพลังออร่าไว้ที่ฝ่ามือแล้วยิงออกไปเป็นท่า Aura Sphere',
+  448:'ลูคาริโอ โปเกมอนคลื่นออร่า (Aura) สามารถตรวจจับและอ่านความรู้สึกของสิ่งมีชีวิตผ่านคลื่นออร่าได้จากระยะไกล รวบรวมพลังออร่าไว้ที่ฝ่ามือแล้วยิงออกไปเป็นท่า Aura Sphere',
+  483:'ดีอัลกา โปเกมอนกาลเวลา มีพลังในการควบคุมกระแสเวลาให้เดินหน้า ถอยหลัง หรือหยุดนิ่ง ได้รับการบูชาในฐานะเทพเจ้าแห่งกาลเวลาในตำนานของภูมิภาคชินโอ',
+  484:'พัลเกีย โปเกมอนมิติอวกาศ มีความสามารถในการบิดเบือนมิติอวกาศและสร้างมิติคู่ขนาน ได้รับการบูชาในฐานะเทพเจ้าแห่งอวกาศในตำนานของภูมิภาคชินโอ',
+  487:'กิราตินา โปเกมอนผู้ทรยศ อาศัยอยู่ในโลกกลับด้านที่กฎเกณฑ์ทุกอย่างตรงข้ามกับโลกปกติ คอยเฝ้ามองโลกเดิมอย่างเงียบเชียบ',
+  493:'อาร์เซอุส โปเกมอนผู้สร้างสรรพสิ่ง ในตำนานเล่าว่าถือกำเนิดขึ้นจากไข่ท่ามกลางความว่างเปล่า ก่อนจะสร้างโลกและจักรวาลขึ้นมาด้วยแขนทั้งหนึ่งพันข้าง',
+  571:'โซโรอาร์ค โปเกมอนจิ้งจอกมายา สามารถสร้างภาพลวงตาที่สมจริงจนหลอกตาคนจำนวนมากได้พร้อมกัน เพื่อปกป้องฝูงและถิ่นที่อยู่อาศัยของตน',
+  643:'เรชิรัม โปเกมอนขาวบริสุทธิ์ สามารถแผ่ความร้อนจากหางจนเผาผลาญบรรยากาศรอบโลกให้เปลี่ยนแปลงได้ คอยช่วยเหลือผู้ที่ยึดมั่นในความจริง',
+  644:'เซครอม โปเกมอนดำทมิฬ สร้างกระแสไฟฟ้ามหาศาลจากเครื่องกำเนิดไฟฟ้าในหาง คอยช่วยเหลือผู้ที่มุ่งมั่นสร้างโลกแห่งอุดมคติ',
   658:'เก็กโคงะ โปเกมอนนินจา เคลื่อนไหวว่องไวดุจเงาพราย สร้างดาวกระจายจากน้ำอัดแน่นที่คมกริบตัดผ่านโลหะได้ด้วยท่า Water Shuriken',
+  700:'นิมเฟีย โปเกมอนโอบกอด ส่งคลื่นออร่าอันอ่อนโยนออกจากหนวดรูปโบว์เพื่อคลายความตึงเครียดและสงบจิตใจของคู่ต่อสู้',
   778:'มิมิคคิว โปเกมอนปลอมตัว อาศัยอยู่ใต้ผ้าคลุมที่เลียนแบบรูปร่างของพิคาชูเพราะอยากสนิทสนมกับผู้คน ผ้าคลุมของมันช่วยรับการโจมตีครั้งแรกด้วยความสามารถ Disguise และสวนกลับด้วยท่า Play Rough',
-  887:'โดราพัลท์ โปเกมอนล่องหน ยิงโดราเมชิยะที่ซ่อนอยู่ในช่องบนหัวออกไปราวกับขีปนาวุธความเร็วเหนือเสียงผ่านท่า Dragon Darts'
+  887:'โดราพัลท์ โปเกมอนล่องหน ยิงโดราเมชิยะที่ซ่อนอยู่ในช่องบนหัวออกไปราวกับขีปนาวุธความเร็วเหนือเสียงผ่านท่า Dragon Darts',
+  888:'ซาเชียน โปเกมอนนักรบ ได้รับการขนานนามว่าเป็นดาบแห่งราชา สามารถฟาดฟันศัตรูด้วยความเร็วสูงจนสายตามองตามไม่ทัน',
+  889:'ซามาเซนตา โปเกมอนนักรบ ได้รับการขนานนามว่าเป็นโล่แห่งราชา สามารถปัดป้องการโจมตีทุกรูปแบบด้วยเกราะสีทองอันแข็งแกร่ง',
+  1007:'โคไรดอน โปเกมอน Paradox มีพละกำลังมหาศาลสามารถแยกแผ่นดินได้ด้วยหมัดเดียว ถูกกล่าวถึงในบันทึกโบราณในชื่อราชันมีปีก',
+  1008:'มิไรดอน โปเกมอน Paradox ลอยตัวเหนือพื้นด้วยพลังงานไฟฟ้าอันล้ำสมัย ถูกกล่าวถึงในบันทึกโบราณในชื่ออสรพิษเหล็ก'
 };
 
+function getOfficialEnglishFlavor(s){
+  const entries=(s&&s.flavor_text_entries)||[];
+  const enList=entries.filter(e=>e.language&&e.language.name==='en'&&e.flavor_text);
+  if(!enList.length)return null;
+  const best=enList[enList.length-1];
+  const cleanText=best.flavor_text.replace(/[\f\n\r\t]+/g,' ').replace(/\s+/g,' ').trim();
+  return{text:cleanText,version:best.version?verTh(best.version.name):''};
+}
+
+const dexAiCache=ld('pk_dex_th_cache',{});
+async function enhanceDexEntryWithAI(p,s,enFlavor){
+  const apiKey=getKey();
+  if(!apiKey||!enFlavor||!enFlavor.text)return;
+  const cacheKey=String(s.id);
+  const el=$('#dexEntryText');
+  if(dexAiCache[cacheKey]){
+    if(el&&pid===p.id)el.textContent=normalizeEnTermsInThai(dexAiCache[cacheKey]);
+    return;
+  }
+  const thName=thNameByEn(s.name);
+  const genus=thaiGenus(p,s);
+  const prompt=`แปลคำอธิบายสมุดภาพโปเกมอน (Pokédex) ต่อไปนี้เป็นภาษาไทยให้สละสลวย เป็นธรรมชาติเหมือนเสียงพากย์อนิเมะโปเกมอนของไทย:
+ชื่อโปเกมอน: ${thName} (${enNameBySlug(s.name)})
+หมวดหมู่: ${genus}
+ต้นฉบับภาษาอังกฤษ: "${enFlavor.text}"
+
+กติกาสำคัญ:
+- ตอบเฉพาะข้อความคำบรรยายภาษาไทย 1-2 ประโยคเท่านั้น ไม่ต้องมีหัวข้อหรือเครื่องหมายคำพูด
+- ใช้ชื่อโปเกมอนภาษาไทยว่า "${thName}"
+- ห้ามแปลทับศัพท์คำศัพท์เฉพาะทางหรือชื่อท่าโจมตีให้เพี้ยน เช่น DNA, UV, PSI, Paradox, Aura ให้คงภาษาอังกฤษไว้`;
+  try{
+    const m=availableVisionModels[0]||'gemini-2.5-flash-lite';
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt}]}],
+        generationConfig:{temperature:0.2,maxOutputTokens:220}
+      })
+    });
+    if(!r.ok)return;
+    const j=await r.json().catch(()=>({}));
+    const raw=(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').trim().replace(/^["'“”]+|["'“”]+$/g,'');
+    if(raw&&raw.length>=15){
+      const clean=normalizeEnTermsInThai(raw);
+      dexAiCache[cacheKey]=clean;
+      sv('pk_dex_th_cache',dexAiCache);
+      if($('#dexEntryText')&&pid===p.id)$('#dexEntryText').textContent=clean;
+    }
+  }catch(e){}
+}
+
 function buildPokedexAnimeEntry(p,s){
+  if(dexAiCache[String(s.id)])return normalizeEnTermsInThai(dexAiCache[String(s.id)]);
   if(ANIME_DEX_TH[s.id])return normalizeEnTermsInThai(ANIME_DEX_TH[s.id]);
   const name=thNameByEn(s.name).replace(/♀/g,'เพศเมีย').replace(/♂/g,'เพศผู้');
   const genus=thaiGenus(p,s);
-  const ts=p.types.map(t=>TY[t.type.name][0]);
+  const ts=p.types.map(t=>getTy(t.type.name)[0]);
   const typeDesc=ts.length>1?`ธาตุ${ts[0]}และธาตุ${ts[1]}`:`ธาตุ${ts[0]}`;
   const genCode=(s.generation?.name||'').split('-')[1]||'';
   const region=GEN_REGION[genCode]||'ภูมิภาคต่างๆ';
-  const hab=s.habitat?(HB[s.habitat.name]||enToThPhonetic(s.habitat.name)):'สภาพแวดล้อมตามธรรมชาติ';
-  const shape=s.shape?(SHAPE_TH[s.shape.name]||''):'โครงสร้างร่างกายเฉพาะตัว';
+  const hab=s.habitat&&HB[s.habitat.name]?HB[s.habitat.name]:'สภาพแวดล้อมตามธรรมชาติ';
+  const shape=s.shape&&SHAPE_TH[s.shape.name]?SHAPE_TH[s.shape.name]:'โครงสร้างร่างกายเฉพาะตัว';
   const absEn=p.abilities.map(a=>abTh(a.ability.name)).join(' และ ');
   const sampleMoves=(p.moves||[]).slice(0,3).map(m=>moveTh(m.move.name));
   const movePhrase=sampleMoves.length?`สามารถใช้ท่าโจมตีอย่าง ${sampleMoves.join(', ')} ได้อย่างคล่องแคล่ว`:`เชี่ยวชาญการใช้ท่าโจมตี${typeDesc}`;
@@ -1267,10 +1669,11 @@ const bar0=()=>`<div class="dx-bar"><span class="lens"></span><i class="led r"><
 async function show(id,fromScan=false){
   unlockVoiceEngine();
   stopVoice();
+  stopCry();
   cur=id;shiny=false;
   const d=$('#dlg');
-  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><img src="${SP}other/official-artwork/${id}.png" onerror="this.onerror=null;this.src='${SP}${id}.png'" alt=""><h2>${nm(id)}</h2><div class="scr-en">(${enNm(id)})</div><div class="boot" style="padding:14px 10px">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
-  if(!d.open)d.showModal();
+  d.innerHTML=`<div class="dex">${bar0()}<div class="scr"><div class="scr-top"><span>#${String(id).padStart(4,'0')}</span></div><img id="art" src="${SP}other/official-artwork/${id}.png" onerror="this.onerror=null;this.src='${SP}${id}.png'" alt=""><h2>${nm(id)}</h2><div class="scr-en">(${enNm(id)})</div><div class="boot" style="padding:14px 10px">กำลังเชื่อมต่อสมุดภาพ...</div></div></div>`;
+  safeShowModal(d);
   try{
     const[p,s]=await Promise.all([J(`${A}/pokemon/${id}`),J(`${A}/pokemon-species/${id}`)]);
     if(cur!=id)return;
@@ -1285,13 +1688,11 @@ function openTab(t){
   document.querySelectorAll('.dp').forEach(x=>x.hidden=x.id!='p-'+t);
   if(t=='evo'){
     evo(S);
-    if(!$('#mvBox').innerHTML)renderMoves(P);
+    if($('#mvBox')&&!$('#mvBox').innerHTML)renderMoves(P);
   }
 }
 
-// =========================================================================================
-// ระบบข้อมูลรายละเอียดแต่ละฟอร์ม: เงื่อนไขการเปลี่ยนฟอร์ม & ความพิเศษของฟอร์ม
-// =========================================================================================
+// ระบบข้อมูลรายละเอียดแต่ละฟอร์ม
 const SPECIFIC_FORM_INFO={
   'charizard-mega-x':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Charizardite X แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'เปลี่ยนธาตุจาก ไฟ/บิน เป็น ไฟ/มังกร เปลวไฟร้อนแรงขึ้นจนกลายเป็นสีฟ้า เพิ่มค่าโจมตีกายภาพและได้ความสามารถ Tough Claws ที่เสริมท่าสัมผัสตัวแรงขึ้น 30%'},
   'charizard-mega-y':{cat:'วิวัฒนาการเมก้า (Mega Evolution)',cond:'ถือไอเทม Charizardite Y แล้วกดวิวัฒนาการเมก้าในการต่อสู้',spec:'คงธาตุ ไฟ/บิน แต่เพิ่มค่าโจมตีพิเศษอย่างมหาศาล และได้ความสามารถ Drought เรียกแสงแดดจ้าทันทีเมื่อลงสนาม ทำให้ท่าไฟแรงขึ้นและยิง Solar Beam ได้ในเทิร์นเดียว'},
@@ -1339,7 +1740,7 @@ function getFormDetailInfo(p,s){
   const base=s.name.toLowerCase();
   const suffix=full.replace(base,'').replace(/^-/,'');
   const title=suffix?fname(full,base):'ร่างปกติ (Standard Form)';
-  const ts=p.types.map(t=>TY[t.type.name][0]).join(' / ');
+  const ts=p.types.map(t=>getTy(t.type.name)[0]).join(' / ');
   const bst=p.stats.reduce((a,b)=>b.base_stat+a,0);
   const abs=p.abilities.map(a=>abTh(a.ability.name)).join(', ');
 
@@ -1450,7 +1851,7 @@ function getFormDetailInfo(p,s){
     return{
       title,
       category:'ร่างพระจันทร์สีเลือด (Bloodmoon)',
-      condition:'กิราตินา/กาจิกุมะที่ล่องลอยข้ามทะเลมายังดินแดนคิตาคามิและอาบแสงจันทร์สีเลือดจนกลายพันธุ์เป็นสายพันธุ์พิเศษ (ไม่สามารถเปลี่ยนกลับร่างเดิมได้)',
+      condition:'กาจิกุมะที่ล่องลอยข้ามทะเลมายังดินแดนคิตาคามิและอาบแสงจันทร์สีเลือดจนกลายพันธุ์เป็นสายพันธุ์พิเศษ (ไม่สามารถเปลี่ยนกลับร่างเดิมได้)',
       special:`เปลี่ยนจากสายโจมตีกายภาพเป็นสายโจมตีพิเศษเต็มตัว ได้ความสามารถ Mind's Eye ที่โจมตีโดนธาตุผีได้ และมีท่าไม้ตาย Blood Moon`
     };
   }
@@ -1520,6 +1921,7 @@ function getFormDetailInfo(p,s){
 function draw(p,s,opts={}){
   const{fromScan=false,noNarrate=false}=typeof opts==='boolean'?{fromScan:opts}:opts;
   stopVoice();
+  stopCry();
   S=s;P=p;pid=p.id;
   const ts=p.types.map(t=>t.type.name),id=s.id;
   const gn=thaiGenus(p,s);
@@ -1529,6 +1931,8 @@ function draw(p,s,opts={}){
   const artBase=`${SP}other/official-artwork/${id}.png`;
   const bst=p.stats.reduce((a,b)=>b.base_stat+a,0);
   const dexEntryText=buildPokedexAnimeEntry(p,s);
+  const enFlavor=getOfficialEnglishFlavor(s);
+  const enRefHtml=enFlavor?`<div class="dex-en-ref"><b>ข้อมูลทางการ${enFlavor.version?' ('+enFlavor.version+')':''}:</b> “${enFlavor.text}”</div>`:'';
 
   const absHtml=p.abilities.map(a=>`<div class="de"><small><b>${abTh(a.ability.name)}</b> <span class="ab-tag${a.is_hidden?' hid':''}">${a.is_hidden?'ความสามารถซ่อน':'ความสามารถปกติ'}</span></small><p>${abDescTh(a.ability.name,a.is_hidden)}</p></div>`).join('');
 
@@ -1558,12 +1962,14 @@ function draw(p,s,opts={}){
     const vid=v.pokemon.url.split('/').filter(Boolean).pop();
     return `<button class="fm${v.pokemon.name==p.name?' on':''}" data-a="form" data-n="${v.pokemon.name}"><img src="${SP}other/official-artwork/${vid}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${SP}${vid}.png'}else{this.onerror=null;this.src='${artBase}'}" alt=""><span>${fname(v.pokemon.name,s.name)}</span></button>`}).join('')}</div><div id="allFormsDetail"></div>`:'';
 
-  const cry=p.cries&&p.cries.latest?`<button data-a="cry" data-u="${p.cries.latest}">🔊 เสียงร้อง</button>`:'';
+  // ปุ่มเสียงร้องของโปเกมอนมีให้กดฟังได้ครบทุกตัว และมีเสียงคลาสสิกสำหรับโปเกมอนยุคแรก (#1–#649)
+  const hasLegacy=Boolean(p.cries?.legacy)||id<=649;
+  const cryBtns=`<button type="button" data-a="cry" data-mode="latest">🔊 เสียงร้อง</button>${hasLegacy?'<button type="button" data-a="cry" data-mode="legacy">🕹️ เสียงคลาสสิก</button>':''}`;
 
-  $('#dlg').innerHTML=`<div class="dex" style="--tc:${TY[ts[0]][1]}">${bar0()}
+  $('#dlg').innerHTML=`<div class="dex" style="--tc:${getTy(ts[0])[1]}">${bar0()}
   <div class="scr">
     <div class="scr-top"><span>#${String(id).padStart(4,'0')}</span><span>${getSpecialClass(s)}</span></div>
-    <img id="art" src="${artSrc}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${artBase}'}else{this.onerror=null;this.src='${SP}${pid}.png'}" alt="">
+    <img id="art" data-a="cry" data-mode="latest" title="แตะที่รูปเพื่อฟังเสียงร้องของโปเกมอน" src="${artSrc}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${artBase}'}else{this.onerror=null;this.src='${SP}${pid}.png'}" alt="">
     <h2>${thNameByEn(s.name)}${form?` <small>(${form})</small>`:''}</h2>
     <div class="scr-en">(${enNameBySlug(s.name)})</div>
     <p class="gn">${gn}</p>
@@ -1580,10 +1986,10 @@ function draw(p,s,opts={}){
     </div>
   </div>
   <div class="dacts">
-    <button data-a="save">${saved.includes(id)?'⭐ บันทึกแล้ว':'☆ บันทึก'}</button>
-    <button data-a="shiny">✨ สีพิเศษ</button>
-    ${cry}
-    <button data-a="cmp">⚔️ เปรียบเทียบ</button>
+    ${cryBtns}
+    <button type="button" data-a="shiny">✨ สีพิเศษ</button>
+    <button type="button" data-a="save">${saved.includes(id)?'⭐ บันทึกแล้ว':'☆ บันทึก'}</button>
+    <button type="button" data-a="cmp">⚔️ เปรียบเทียบ</button>
   </div>
   <div class="dtabs">
     <button class="on" data-tab="lore"><i>📟</i>ข้อมูลโปเกเด็ค</button>
@@ -1593,7 +1999,8 @@ function draw(p,s,opts={}){
   <div class="dp" id="p-lore">
     <div class="dex-entry-card">
       <div class="dex-entry-head"><span>📟 บันทึกสมุดภาพโปเกเด็ค</span><span class="dex-entry-tag">${gn}</span></div>
-      <p class="dex-entry-text">${dexEntryText}</p>
+      <p id="dexEntryText" class="dex-entry-text">${dexEntryText}</p>
+      ${enRefHtml}
       ${currentFormCardHtml}
     </div>
     <div class="sz">
@@ -1621,6 +2028,10 @@ function draw(p,s,opts={}){
   </div>
   </div>`;
 
+  if(!ANIME_DEX_TH[s.id]&&!dexAiCache[String(s.id)]&&enFlavor){
+    enhanceDexEntryWithAI(p,s,enFlavor);
+  }
+
   if(s.varieties.length>1){
     Promise.all(s.varieties.map(v=>J(`${A}/pokemon/${v.pokemon.name}`))).then(vList=>{
       const box=$('#allFormsDetail');
@@ -1637,20 +2048,34 @@ function draw(p,s,opts={}){
     }).catch(()=>{});
   }
 
-  J(s.evolution_chain.url).catch(()=>{});
-  if(p.forms.length>1)Promise.all(p.forms.map(x=>J(x.url))).then(fs=>{
-    fs=fs.filter(x=>x.sprites&&x.sprites.front_default);
+  if(s.evolution_chain?.url)J(s.evolution_chain.url).catch(()=>{});
+  if(p.forms&&p.forms.length>1)Promise.all(p.forms.map(x=>J(x.url))).then(fs=>{
+    fs=fs.filter(x=>x&&x.sprites&&x.sprites.front_default);
     if(pid==p.id&&$('#cf')&&fs.length>1){
       $('#cf').innerHTML=`<div class="subh">🎨 ลวดลายและฟอร์มย่อย (${fs.length}) แตะเพื่อดูรูป</div><div class="fms">${fs.map(x=>`<button class="fm" data-s="${x.sprites.front_default}"><img src="${x.sprites.front_default}" alt=""><span>${fname(x.form_name||x.name,s.name)}</span></button>`).join('')}</div>`;
     }
   }).catch(()=>{});
 
+  // เล่นเสียงร้องของโปเกมอนนำก่อน แล้วตามด้วยเสียงบรรยายสมุดภาพโปเกเด็คแบบในอนิเมะ
   if(!noNarrate&&(fromScan||autoSpeak)){
-    setTimeout(()=>{if(pid===p.id)startPokedexNarration(p,s)},220);
+    const openPid=p.id;
+    setTimeout(()=>{
+      if(pid!==openPid)return;
+      playPokemonCry({
+        id:openPid,
+        slug:p.name,
+        pObj:p,
+        mode:'latest',
+        quietFail:true,
+        onDone:()=>{
+          if(pid===openPid)startPokedexNarration(p,s);
+        }
+      });
+    },180);
   }
 }
 
-// ---------- สายวิวัฒนาการ (เงื่อนไขภาษาไทย ชื่อท่าภาษาอังกฤษ) ----------
+// ---------- สายวิวัฒนาการ ----------
 const ITEM_TH={
   'fire-stone':'หินไฟ','water-stone':'หินน้ำ','thunder-stone':'หินสายฟ้า','leaf-stone':'หินใบไม้',
   'moon-stone':'หินพระจันทร์','sun-stone':'หินพระอาทิตย์','shiny-stone':'หินแสง','dusk-stone':'หินมืด',
@@ -1662,9 +2087,13 @@ const ITEM_TH={
   'tart-apple':'แอปเปิลเปรี้ยว','sweet-apple':'แอปเปิลหวาน','cracked-pot':'กาน้ำร้าว','chipped-pot':'กาน้ำบิ่น',
   'galarica-cuff':'กำไลกาลาริกา','galarica-wreath':'พวงมาลัยกาลาริกา','black-augurite':'หินแร่ดำ','peat-block':'ก้อนพรุ',
   'auspicious-armor':'ชุดเกราะมงคล','malicious-armor':'ชุดเกราะอาฆาต','syrupy-apple':'แอปเปิลน้ำเชื่อม',
-  'unremarkable-teacup':'ถ้วยชาธรรมดา','masterpiece-teacup':'ถ้วยชาชั้นเลิศ','metal-alloy':'โลหะผสม'
+  'unremarkable-teacup':'ถ้วยชาธรรมดา','masterpiece-teacup':'ถ้วยชาชั้นเลิศ','metal-alloy':'โลหะผสม',
+  'linking-cord':'สายเชื่อมต่อ','scroll-of-darkness':'คัมภีร์แห่งความมืด','scroll-of-waters':'คัมภีร์แห่งสายน้ำ',
+  'leaders-crest':'ตราผู้นำ','berry-sweet':'ขนมหวานเบอร์รี','strawberry-sweet':'ขนมหวานสตรอว์เบอร์รี',
+  'love-sweet':'ขนมหวานหัวใจ','clover-sweet':'ขนมหวานโคลเวอร์','flower-sweet':'ขนมหวานดอกไม้',
+  'star-sweet':'ขนมหวานดวงดาว','ribbon-sweet':'ขนมหวานริบบิ้น'
 };
-const itemTh=n=>ITEM_TH[n]||enToThPhonetic(n);
+const itemTh=n=>ITEM_TH[n]||cap(n);
 
 const REGIONAL_EVO_TAG={
   perrserker:'ร่างกาลาร์',obstagoon:'ร่างกาลาร์',sirfetchd:'ร่างกาลาร์',cursola:'ร่างกาลาร์',
@@ -1768,7 +2197,7 @@ async function evo(s){
   }
 }
 
-// ---------- แสดงท่าโจมตี (ชื่อท่าและชื่อภาคเป็นภาษาอังกฤษ คำอธิบายเป็นภาษาไทยทันที) ----------
+// ---------- แสดงท่าโจมตี ----------
 const VER_GROUP_ORDER=[
   'scarlet-violet','the-teal-mask','the-indigo-disk',
   'legends-arceus','brilliant-diamond-and-shining-pearl',
@@ -1832,7 +2261,7 @@ function buildMoveDescTh(m){
 
 function renderMoves(p){
   const box=$('#mvBox');
-  if(!box)return;
+  if(!box||!p)return;
   if(!p.moves||!p.moves.length){
     box.innerHTML='<p class="p">ไม่พบข้อมูลท่าโจมตีสำหรับโปเกมอนตัวนี้</p>';
     return;
@@ -1929,28 +2358,33 @@ async function showMoveDetail(mName,mUrl){
   }
 }
 
-$('#dlg').addEventListener('close',()=>{stopVoice();cur=0;document.body.style.overflow='';document.documentElement.style.overflow=''});
+$('#dlg').addEventListener('close',()=>{stopVoice();stopCry();cur=0;document.body.style.overflow='';document.documentElement.style.overflow=''});
 $('#dlg').addEventListener('click',e=>{
   const d=e.currentTarget;
-  if(e.target==d)return d.close();
+  if(e.target==d)return safeCloseModal(d);
   const tb=e.target.closest('[data-tab]');if(tb)return openTab(tb.dataset.tab);
   const sp=e.target.closest('[data-s]');if(sp){$('#art').src=sp.dataset.s;return}
   const ev=e.target.closest('[data-e]');if(ev)return show(+ev.dataset.e);
   const el=e.target.closest('[data-a]');if(!el)return;
   const a=el.dataset.a;
-  if(a=='close')d.close();
+  if(a=='close')safeCloseModal(d);
   else if(a=='retry'){delete mem[`${A}/pokemon/${cur}`];delete mem[`${A}/pokemon-species/${cur}`];show(cur)}
   else if(a=='reEvo'){if(S){delete mem[S.evolution_chain?.url];$('#evo').textContent='กำลังโหลดสายวิวัฒนาการ...';evo(S)}}
   else if(a=='save'){
     const k=saved.indexOf(cur);
     k<0?saved.push(cur):saved.splice(k,1);
-    sv('pk_saved',saved);cnt();
-    e.target.textContent=k<0?'⭐ บันทึกแล้ว':'☆ บันทึก';
+    sv('pk_saved',saved);cnt();if(onlySaved)filt();
+    el.textContent=k<0?'⭐ บันทึกแล้ว':'☆ บันทึก';
     toast(k<0?'บันทึกในรายการโปรดแล้ว':'นำออกจากรายการโปรดแล้ว');
   }
   else if(a=='form'){J(`${A}/pokemon/${el.dataset.n}`).then(p=>{shiny=false;draw(p,S,{noNarrate:true})}).catch(()=>toast('โหลดร่างนี้ไม่สำเร็จ'))}
   else if(a=='shiny'){shiny=!shiny;$('#art').src=`${SP}other/official-artwork/${shiny?'shiny/':''}${pid}.png`}
-  else if(a=='cry'){new Audio(el.dataset.u).play().catch(()=>toast('ไม่สามารถเล่นเสียงร้องได้'))}
+  else if(a=='cry'){
+    stopVoice();
+    const mode=el.dataset.mode||'latest';
+    const btnEl=el.tagName==='BUTTON'?el:null;
+    playPokemonCry({id:pid||cur,slug:P?.name||N[cur-1]||'',pObj:P,mode,btn:btnEl});
+  }
   else if(a=='say'){
     unlockVoiceEngine();
     const btn=$('#btnSay');
@@ -1967,13 +2401,13 @@ $('#dlg').addEventListener('click',e=>{
   else if(a=='cmp'){
     const targetSlot=(!cmpIds[0]||cmpIds[0]===cur)?0:(!cmpIds[1]?1:0);
     setCmpSlot(targetSlot,cur);
-    d.close();tab('cmp');
+    safeCloseModal(d);tab('cmp');
     if(cmpIds[0]&&cmpIds[1])runCmp();
     else toast(`เลือก ${nm(cur)} เป็นตัวที่ ${targetSlot+1} แล้ว แตะเลือกอีกตัวได้เลย`);
   }
 });
 
-// ---------- เปรียบเทียบค่าพลัง ชนะธาตุ-แพ้ธาตุ และท่าโจมตี (เลือก/เปลี่ยนตัวได้ตลอดเวลา) ----------
+// ---------- เปรียบเทียบค่าพลัง ชนะธาตุ-แพ้ธาตุ เสียงร้อง และท่าโจมตี ----------
 let cmpIds=[0,0],pickSlot=0,pickOnlyFav=false;
 
 function renderCmpSlots(){
@@ -2022,8 +2456,8 @@ function openPickModal(slotIdx){
   $('#pickTitle').textContent=`เลือกโปเกมอนตัวที่ ${slotIdx+1}${cmpIds[slotIdx]?` (ปัจจุบัน: ${nm(cmpIds[slotIdx])})`:''}`;
   $('#pickQ').value='';
   renderPickGrid();
-  $('#pickDlg').showModal();
-  setTimeout(()=>$('#pickQ').focus(),60);
+  safeShowModal($('#pickDlg'));
+  setTimeout(()=>{try{$('#pickQ').focus()}catch(e){}},60);
 }
 
 [0,1].forEach(idx=>{
@@ -2041,22 +2475,22 @@ function openPickModal(slotIdx){
   wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPickModal(idx)}});
 });
 
-$('#pickClose').onclick=()=>$('#pickDlg').close();
-$('#pickDlg').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+$('#pickClose').onclick=()=>safeCloseModal($('#pickDlg'));
+$('#pickDlg').onclick=e=>{if(e.target===e.currentTarget)safeCloseModal(e.currentTarget)};
 $('#pickQ').addEventListener('input',renderPickGrid);
 $('#pickAll').onclick=()=>{pickOnlyFav=false;$('#pickAll').classList.add('on');$('#pickFav').classList.remove('on');renderPickGrid()};
 $('#pickFav').onclick=()=>{pickOnlyFav=true;$('#pickFav').classList.add('on');$('#pickAll').classList.remove('on');renderPickGrid()};
 $('#pickRnd').onclick=()=>{
   const rnd=Math.floor(Math.random()*MAX)+1;
   setCmpSlot(pickSlot,rnd);
-  $('#pickDlg').close();
+  safeCloseModal($('#pickDlg'));
   if(cmpIds[0]&&cmpIds[1])runCmp();
 };
 $('#pickGrid').onclick=e=>{
   const btn=e.target.closest('[data-pid]');
   if(!btn)return;
   setCmpSlot(pickSlot,+btn.dataset.pid);
-  $('#pickDlg').close();
+  safeCloseModal($('#pickDlg'));
   if(cmpIds[0]&&cmpIds[1])runCmp();
 };
 
@@ -2066,7 +2500,6 @@ $('#swp').onclick=()=>{
   if(cmpIds[0]&&cmpIds[1])runCmp();
 };
 
-// คำนวณตัวคูณความเสียหายเมื่อธาตุ atkT โจมตีใส่ฝ่ายป้องกัน defTypes
 function typeMult(atkT,defTypes){
   const c=CH[atkT];
   if(!c)return 1;
@@ -2151,7 +2584,7 @@ async function runCmp(){
     const nameA=normalizeEnTermsInThai(thNameByEn(a.name)),nameB=normalizeEnTermsInThai(thNameByEn(b.name));
     const tsA=a.types.map(t=>t.type.name),tsB=b.types.map(t=>t.type.name);
 
-    const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${normalizeEnTermsInThai(thNameByEn(p.name))}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div></div>`;
+    const head=p=>`<div class="top"><img style="width:116px;height:116px" src="${SP}other/official-artwork/${p.id}.png" alt=""><h2 style="font-size:1.1rem">${normalizeEnTermsInThai(thNameByEn(p.name))}</h2><div>${p.types.map(t=>chip(t.type.name)).join('')}</div><button type="button" class="cmp-cry-btn" data-cmp-cry="${p.id}">🔊 เสียงร้อง</button></div>`;
 
     const atkA=tsA.map(t=>({type:t,mult:typeMult(t,tsB)}));
     const atkB=tsB.map(t=>({type:t,mult:typeMult(t,tsA)}));
@@ -2169,7 +2602,7 @@ async function runCmp(){
     const ln=(who,tgt,x,isWin)=>{
       const[l,c]=multLabel(x.mult);
       const cls=isWin===1?'li-win':isWin===-1?'li-lose':'';
-      return `<li class="${cls}"><b>${who}</b> ใช้ธาตุ${TY[x.type][0]} โจมตีใส่ <b>${tgt}</b> ได้ความเสียหาย ×${x.mult} <span style="color:${c};font-weight:700">(${l})</span></li>`;
+      return `<li class="${cls}"><b>${who}</b> ใช้ธาตุ${getTy(x.type)[0]} โจมตีใส่ <b>${tgt}</b> ได้ความเสียหาย ×${x.mult} <span style="color:${c};font-weight:700">(${l})</span></li>`;
     };
 
     const overallText=winner
@@ -2210,7 +2643,7 @@ async function runCmp(){
     let ta=0,tb=0;
     const rows=a.stats.map((x,k)=>{
       const y=b.stats[k],u=x.base_stat,v=y.base_stat;ta+=u;tb+=v;
-      return `<div class="cmpS"><b class="${u>v?'win':''}">${u}</b><div class="bar"><i style="width:${u/2.55}%;background:#38bdf8;margin-left:auto"></i></div><em style="font-style:normal;color:var(--mut)">${SN[x.stat.name]}</em><div class="bar" style="direction:ltr"><i style="width:${v/2.55}%;background:#fb7185"></i></div><b class="${v>u?'win':''}">${v}</b></div>`;
+      return `<div class="cmpS"><b class="${u>v?'win':''}">${u}</b><div class="bar"><i style="width:${u/2.55}%;background:#38bdf8;margin-left:auto"></i></div><em style="font-style:normal;color:var(--mut)">${SN[x.stat.name]||cap(x.stat.name)}</em><div class="bar" style="direction:ltr"><i style="width:${v/2.55}%;background:#fb7185"></i></div><b class="${v>u?'win':''}">${v}</b></div>`;
     }).join('');
     const statsHtml=`<div class="box"><h3>📊 เปรียบเทียบค่าพลังพื้นฐาน</h3>${rows}<div class="cmpS"><b class="${ta>tb?'win':''}">${ta}</b><span></span><em style="font-style:normal">รวมทั้งหมด</em><span></span><b class="${tb>ta?'win':''}">${tb}</b></div></div>`;
 
@@ -2237,7 +2670,7 @@ async function runCmp(){
       const makeCol=(title,list)=>list.length
         ?`<div class="cmp-mv-col"><div class="cmp-mv-head">${title} (${list.length})</div>${list.map(m=>{
             let badge='';
-            if(mode==='eff')badge=`<em class="mv-lv" style="font-style:normal;color:#4ade80">×${m.mult} ${TY[m.type][0]}</em>`;
+            if(mode==='eff')badge=`<em class="mv-lv" style="font-style:normal;color:#4ade80">×${m.mult} ${getTy(m.type)[0]}</em>`;
             else if(mode==='lv')badge=`<em class="mv-lv" style="font-style:normal">${m.level>0?'Lv.'+m.level:'เริ่มต้น'}</em>`;
             return `<button type="button" class="mv-item" data-cmv="${m.name}" data-curl="${m.url}"><span>${moveTh(m.name)}</span>${badge}</button>`;
           }).join('')}</div>`
@@ -2282,9 +2715,16 @@ async function runCmp(){
     };
   }catch(e){out.innerHTML='<p class="ld">โหลดข้อมูลไม่สำเร็จ โปรดลองใหม่อีกครั้ง</p>'}
 }
+$('#cr').addEventListener('click',e=>{
+  const cryBtn=e.target.closest('[data-cmp-cry]');
+  if(cryBtn){
+    const cid=+cryBtn.dataset.cmpCry;
+    playPokemonCry({id:cid,slug:N[cid-1]||'',btn:cryBtn});
+  }
+});
 $('#go').onclick=runCmp;
 
-// ---------- สแกนโปเกมอนด้วยกล้องหรือรูปภาพ (สแกนเจอแล้วอ่านบรรยายข้อมูลโปเกเด็คทันที) ----------
+// ---------- สแกนโปเกมอนด้วยกล้องหรือรูปภาพ ----------
 const dot=()=>$('#kd').style.background=getKey()?'#4ade80':'#fbbf24';dot();
 
 function openKeyDialog(){
@@ -2293,10 +2733,10 @@ function openKeyDialog(){
   $('#kStatus').innerHTML=curK
     ?`<span style="color:#4ade80">✅ มีรหัสเชื่อมต่อในระบบแล้ว (${curK.slice(0,6)}...${curK.slice(-4)})</span>`
     :'ยังไม่ได้บันทึกรหัสเชื่อมต่อ สามารถขอรับฟรีได้ที่ Google AI Studio';
-  $('#kdlg').showModal();
+  safeShowModal($('#kdlg'));
 }
 $('#bKey').onclick=openKeyDialog;
-$('#kdlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
+$('#kdlg').onclick=e=>{if(e.target==e.currentTarget)safeCloseModal(e.currentTarget)};
 
 const DEFAULT_VISION_MODELS=[
   'gemini-2.5-flash-lite',
@@ -2379,7 +2819,7 @@ $('#ks').onclick=async()=>{
   if(chk.ok){
     $('#kStatus').innerHTML=`<span style="color:#4ade80">✅ บันทึกสำเร็จ! คีย์พร้อมใช้งาน (โหมดประหยัดโควตา: ${chk.model})</span>`;
     toast('บันทึกและยืนยัน API Key สำเร็จ');
-    setTimeout(()=>$('#kdlg').close(),650);
+    setTimeout(()=>safeCloseModal($('#kdlg')),650);
   }else{
     $('#kStatus').innerHTML=`<span style="color:#fb7185">❌ คีย์ไม่ถูกต้องหรือถูกจำกัดสิทธิ์: ${chk.msg}</span>`;
   }
@@ -2436,12 +2876,12 @@ function resolvePokemonFromAI(rawText){
   if(!cleaned||/\bnone\b|no pok[eé]mon|not a pok[eé]mon/.test(cleaned))return'none';
   const slug=cleaned.replace(/[^a-z0-9-]/g,'');
   if(N.includes(slug))return slug;
-  const baseSlug=slug.split('-')[0];
+  const baseSlug=getBaseSpeciesSlug(slug);
   if(baseSlug&&N.includes(baseSlug))return baseSlug;
   for(const tok of cleaned.split(/[\s,;:()\/]+/)){
     const t=tok.replace(/[^a-z0-9-]/g,'');
     if(t&&N.includes(t))return t;
-    const tb=t.split('-')[0];
+    const tb=getBaseSpeciesSlug(t);
     if(tb&&N.includes(tb))return tb;
   }
   const thEntry=Object.entries(TH_PK).find(([,th])=>cleaned.includes(th.toLowerCase()));
@@ -2585,7 +3025,7 @@ async function scanDataUrl(d){
   try{
     const r=await recognize(d,30000);
     if(r.none)return sr.innerHTML='ไม่พบโปเกมอนในภาพ ลองถ่ายให้ใกล้และชัดเจนขึ้น<br><button type="button" id="reScanBtn" style="margin-top:8px">🔄 ลองสแกนอีกครั้ง</button>';
-    if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${normalizeEnTermsInThai(enToThPhonetic(r.unknown))}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
+    if(r.unknown)return sr.innerHTML=`ระบบวิเคราะห์ได้ชื่อ "${cap(r.unknown)}" แต่ไม่พบในฐานข้อมูล ลองถ่ายใหม่หรือค้นหาชื่อเอง`;
     scanCache.set(d,r.id);
     sr.textContent='ตรวจพบโปเกมอน: '+normalizeEnTermsInThai(thNameByEn(r.name));
     show(r.id,true);
