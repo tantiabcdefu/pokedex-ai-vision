@@ -7,9 +7,16 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#dc2626">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Pokédex ไทย">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pokédex ไทย">
 <meta name="referrer" content="no-referrer">
+<link id="favSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f19'/%3E%3Ccircle cx='50' cy='50' r='38' fill='%23fff' stroke='%230f172a' stroke-width='6'/%3E%3Cpath d='M12 50a38 38 0 0 1 76 0z' fill='%23dc2626'/%3E%3Crect x='12' y='46' width='76' height='8' fill='%230f172a'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%23fff' stroke='%230f172a' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link id="favPng" rel="icon" type="image/png">
+<link id="appleIcon" rel="apple-touch-icon" sizes="180x180">
+<link id="appManifest" rel="manifest">
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://pokeapi.co" crossorigin>
@@ -484,12 +491,139 @@ dialog#unkDlg,dialog#backupDlg{width:min(460px,94vw);background:#0d1424;border:1
 </dialog>
 <div id="toast" hidden></div>
 <script>
+// สร้างไอคอนแอปพลิเคชันรูปโปเกบอลความละเอียดสูง (PNG) และ Web App Manifest สำหรับปักหมุดลงหน้าจอหลัก
+(()=>{
+  try{
+    const drawIcon=size=>{
+      const c=document.createElement('canvas');
+      c.width=size;c.height=size;
+      const g=c.getContext('2d');
+      if(!g)return'';
+      // พื้นหลังทึบแบบไล่เฉด (ป้องกันขอบดำเวลา iOS ตัดมุมไอคอนแอป)
+      const bg=g.createLinearGradient(0,0,size,size);
+      bg.addColorStop(0,'#1e293b');
+      bg.addColorStop(0.55,'#0f172a');
+      bg.addColorStop(1,'#070b14');
+      g.fillStyle=bg;
+      g.fillRect(0,0,size,size);
+
+      // แสงเรืองด้านหลังลูกโปเกบอล
+      const cx=size/2,cy=size/2,r=size*0.37;
+      const halo=g.createRadialGradient(cx,cy,r*0.2,cx,cy,r*1.32);
+      halo.addColorStop(0,'rgba(56,189,248,0.28)');
+      halo.addColorStop(0.6,'rgba(220,38,38,0.15)');
+      halo.addColorStop(1,'rgba(7,11,20,0)');
+      g.fillStyle=halo;
+      g.beginPath();g.arc(cx,cy,r*1.32,0,Math.PI*2);g.fill();
+
+      // เงาใต้ลูกโปเกบอล
+      g.save();
+      g.shadowColor='rgba(0,0,0,0.65)';
+      g.shadowBlur=size*0.06;
+      g.shadowOffsetY=size*0.025;
+      g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);
+      g.fillStyle='#0f172a';g.fill();
+      g.restore();
+
+      // ซีกบนสีแดงไล่เฉด
+      g.save();
+      g.beginPath();g.arc(cx,cy,r,Math.PI,0,false);g.closePath();
+      const topG=g.createLinearGradient(cx,cy-r,cx,cy);
+      topG.addColorStop(0,'#f87171');
+      topG.addColorStop(0.45,'#ef4444');
+      topG.addColorStop(1,'#b91c1c');
+      g.fillStyle=topG;g.fill();
+      g.restore();
+
+      // ซีกล่างสีขาวมุก
+      g.save();
+      g.beginPath();g.arc(cx,cy,r,0,Math.PI,false);g.closePath();
+      const botG=g.createLinearGradient(cx,cy,cx,cy+r);
+      botG.addColorStop(0,'#ffffff');
+      botG.addColorStop(0.75,'#f1f5f9');
+      botG.addColorStop(1,'#cbd5e1');
+      g.fillStyle=botG;g.fill();
+      g.restore();
+
+      // แสงสะท้อนเงาบนซีกสีแดง
+      g.save();
+      g.beginPath();g.arc(cx,cy,r*0.92,Math.PI*1.12,Math.PI*1.48,false);
+      g.strokeStyle='rgba(255,255,255,0.42)';
+      g.lineWidth=size*0.026;
+      g.lineCap='round';
+      g.stroke();
+      g.restore();
+
+      // แถบคาดกลางและเส้นขอบรอบลูกบอล
+      const bandH=size*0.068;
+      g.save();
+      g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.clip();
+      g.fillStyle='#0f172a';
+      g.fillRect(cx-r,cy-bandH/2,r*2,bandH);
+      g.restore();
+
+      g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);
+      g.lineWidth=size*0.042;
+      g.strokeStyle='#0f172a';
+      g.stroke();
+
+      // ปุ่มกดตรงกลางโปเกบอล
+      const btnOuter=r*0.33,btnInner=r*0.21,btnCore=r*0.10;
+      g.beginPath();g.arc(cx,cy,btnOuter,0,Math.PI*2);
+      g.fillStyle='#0f172a';g.fill();
+
+      g.beginPath();g.arc(cx,cy,btnInner,0,Math.PI*2);
+      g.fillStyle='#f8fafc';g.fill();
+
+      const coreG=g.createRadialGradient(cx-btnCore*0.3,cy-btnCore*0.3,btnCore*0.1,cx,cy,btnCore);
+      coreG.addColorStop(0,'#bae6fd');
+      coreG.addColorStop(0.55,'#38bdf8');
+      coreG.addColorStop(1,'#0284c7');
+      g.beginPath();g.arc(cx,cy,btnCore,0,Math.PI*2);
+      g.fillStyle=coreG;g.fill();
+
+      return c.toDataURL('image/png');
+    };
+
+    const png512=drawIcon(512);
+    const png192=drawIcon(192);
+    if(png512){
+      const aIcon=document.getElementById('appleIcon');
+      const fPng=document.getElementById('favPng');
+      if(aIcon)aIcon.href=png512;
+      if(fPng)fPng.href=png512;
+    }
+    const mLink=document.getElementById('appManifest');
+    if(mLink&&png192&&png512&&/^https?:/i.test(location.protocol)){
+      const startUrl=location.href.split('#')[0];
+      const scopeUrl=startUrl.replace(/[^/]*$/,'');
+      const manifest={
+        name:'สมุดภาพโปเกมอน ฉบับภาษาไทย',
+        short_name:'Pokédex ไทย',
+        description:'สมุดภาพโปเกมอนภาษาไทยครบ 1,025 ตัว พร้อมสแกนกล้อง เสียงร้อง และเสียงบรรยาย',
+        start_url:startUrl,
+        scope:scopeUrl,
+        display:'standalone',
+        orientation:'portrait',
+        background_color:'#0b0f19',
+        theme_color:'#dc2626',
+        icons:[
+          {src:png192,sizes:'192x192',type:'image/png',purpose:'any'},
+          {src:png512,sizes:'512x512',type:'image/png',purpose:'any'}
+        ]
+      };
+      const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+      mLink.href=URL.createObjectURL(blob);
+    }
+  }catch(e){}
+})();
+
 // ป้องกัน Promise ที่ยังไม่ถูกดักจับทำให้หน้าเว็บแจ้งเตือนข้อผิดพลาดโดยไม่จำเป็น
 window.addEventListener('unhandledrejection',e=>{try{e.preventDefault()}catch(err){}});
 
 // ล้าง Service Worker และ Cache เก่าเมื่อเปิดเวอร์ชันใหม่ (ป้องกัน SecurityError ใน iframe)
 (async()=>{
-  const APP_VER='3.9.1';
+  const APP_VER='3.9.2';
   try{
     if('serviceWorker' in navigator&&navigator.serviceWorker?.getRegistrations){
       const regs=await navigator.serviceWorker.getRegistrations();
